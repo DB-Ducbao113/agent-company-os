@@ -4,7 +4,7 @@ This file concatenates the whole Agent Company OS repository into one document s
 can read it in a single fetch or upload. Rules: follow AGENTS.md first; every new task starts
 at the orchestrator-intake skill; read a role's section before acting in that role.
 
-Generated: 2026-11-20
+Generated: 2026-11-22
 
 ---
 
@@ -77,6 +77,19 @@ Every role skill in `skills/` is written in exactly that structure. Follow it.
     production by re-runnable pipeline scripts, on-disk checkpoints per stage, and iterations scored
     against a pre-declared rubric by a checker. When budget runs out: checkpoint and report the gap —
     never quietly lower the quality bar or the scope to fit.
+16. **Complete spec before execution (SDD is a precondition):** No role starts from an incomplete spec.
+    Complete means: every template section substantively filled, every requirement testable as written,
+    success criteria measurable, every `[TBC]` owned and dated, Out of Scope specific, input coverage
+    "Unmapped: 0". Run `python3 scripts/verify-spec.py <spec>` before presenting the spec for approval —
+    a spec the script rejects is a Gate 0 defect, and downstream roles send it back.
+17. **Design demo first:** Whenever users will see or touch the change, Gate 3 shows a sample image or
+    working prototype of the main screens and records the user's approval of the direction BEFORE
+    detail design; frontend work follows the approved demo, never an unshown design.
+18. **Scope containment (owning module; symptom ≠ cause):** The Routing Decision names the owning
+    module(s)/domain and the layers explicitly out of scope. Engage a layer only on evidence the cause
+    lives there — a UI-visible symptom with a backend cause is a backend task; do not call the frontend
+    in "just in case". The Developer locates the owning code and records the boundary before work
+    units; expanding it mid-task is a recorded scope change.
 
 ## Quick Map — what to read when
 
@@ -130,6 +143,9 @@ Files outside a task's routing are not created — and the Routing Decision must
 14. **Completion claims name their level.** Completion is a ladder — **WRITTEN → SYNTAX-CHECKED → RUN → TESTED → DEPLOYED → USER-ACCEPTED** — and any claim that work is "done" must state which level it has reached, with the evidence for that level. A lower level is never reported as a higher one.
 15. **Coverage before verdicts; claims never exceed coverage.** A gate may conclude PASS only when every mandatory item of that gate is mapped, in a coverage matrix, to an executed test case with a real evidence artifact. An unmapped mandatory item is automatically BLOCKED. Conclusions are scoped to exactly what was executed — an aggregate metric (a passing suite, a percentage) is evidence about its own cases only, never about untested criteria — and every gate report lists what was **not** tested. (Enforced mechanically by `scripts/verify-gate.py`; see the Test-Case Gate law in `workflow/MASTER-WORKFLOW.md`.)
 16. **Heavy work is deep work: pipeline, checkpoints, scored iteration.** A task classified as Deep Work (see `workflow/DEEP-WORK-PROTOCOL.md`) is never executed as a single turn: it is produced by a re-runnable pipeline, decomposed into stages that each end in an on-disk checkpoint, and refined through iterations scored against a pre-declared quality rubric by a checker who is not the maker. When a budget (iterations, sessions, time) runs out, the agent checkpoints and reports the gap — lowering the quality bar, the rubric threshold, or the scope to fit the budget requires the user's written approval. Speed is negotiable; the quality bar is not.
+17. **No execution from an incomplete spec.** Spec-Driven Development is a precondition, not paperwork: a spec is complete only when every template section carries substantive content, every requirement is testable as written, success criteria are measurable, every `[TBC]` has an owner and a settle date, Out of Scope names specifics, and input coverage is zero-drop. The spec is machine-checked (`scripts/verify-spec.py`) before it is presented for approval; a spec that fails is a Gate 0 defect, and every downstream role sends it back rather than improvising around it.
+18. **Design is demoed before it is produced.** Whenever users will see or touch the change, the design gate shows a sample first — image(s) or a working prototype of the main screens — and the user's approval of that direction is recorded before detail design begins. Frontend implementation follows the approved demo, never an unshown design.
+19. **Work stays inside its owning module.** Every task is scoped to the business domain and module that owns the change; the Routing Decision names the owning module(s) and the layers explicitly out of scope. A layer is engaged by evidence that the cause lives there — a visible symptom is not evidence (symptom ≠ cause). Expanding the boundary mid-task is a recorded scope change, never a silent absorption of another layer.
 
 
 ---
@@ -213,6 +229,27 @@ Every gate works test-first at the process level:
 7. **Coverage law — a verdict is only as wide as its coverage matrix.** A gate's test cases must cover **every mandatory item** of the gate (the role's gate checklist + the spec's success criteria + any standard the gate invokes — e.g. for UI work, all five interface states: normal, loading, empty, error, success). The gate report must contain a **coverage matrix** mapping each mandatory item → the test case(s) that check it → the evidence artifact → the result. A mandatory item with **no test case is automatically BLOCKED** — the gate cannot be PASS until coverage is complete or the user accepts the gap in writing in STATUS.md. Running 100% of an incomplete suite proves only the suite, never the gate.
 8. **Claim-scoping law — conclusions never exceed what was executed.** Every result claim states its scope exactly: the cases run, the environment, the dimensions covered (e.g. "40/40 assertions PASS — guest login, modal, date edit, XSS, permissions; viewports 390×844 and 1280×800; loading state not exercised"). An aggregate metric must never be presented as proof of a broader quality claim its cases did not cover. Substituting a green metric for an untested criterion is a named process violation (**aggregate-green substitution** — see the qa-tester skill's anti-patterns). Reports also carry a mandatory **"Not tested / not covered"** list; anything on it that belongs to the gate's mandatory scope blocks PASS exactly like a BLOCKED case.
 9. **Machine verification.** A gate report that follows `templates/GATE-REPORT.template.md` can be checked mechanically with `scripts/verify-gate.py <report.md>`: it validates the coverage matrix (every row has a case, an existing non-empty evidence file, and a PASS result), the not-tested list, and the status consistency, and exits non-zero on any violation. A report that fails the script is not submittable for the user's verdict, whatever its text claims.
+
+## Spec law (complete SDD before execution)
+No execution role starts from an incomplete spec. A spec is **complete** only when all of these hold:
+1. Every section of `templates/SPEC.template.md` is filled with substantive content (a section that does not apply says "Not applicable — [reason]"; a section filled with vague filler is not filled).
+2. Every functional requirement (REQ-xx) is testable as written — a reader can derive a pass/fail check from it without asking what it means.
+3. Success criteria are measurable (numbers, thresholds, or binary checks) — adjectives are not criteria.
+4. Every `[TBC]` names an owner and a date by which it must be settled; every `[ASSUMPTION]` names its risk.
+5. Out of Scope is specific — it names the things that will not be done.
+6. For long/detailed input, the coverage line reads "Unmapped: 0".
+7. The Routing Decision (§11) is complete, including the module/layer scope (Scope containment law below).
+**Machine verification:** before the spec is presented for approval, run `python3 scripts/verify-spec.py <spec-file>` — a spec the script rejects cannot be presented as complete, whatever its prose claims. Downstream roles treat a spec that fails the completeness definition (or the script) as a Gate 0 defect and send it back, per their input rules.
+
+## Design demo law (demo before design production)
+Whenever a task activates UI/UX (decision-tree Q3 = yes — users will see or touch the change), Gate 3 contains a **demo checkpoint before detail design**: sample image(s) or a working prototype of the main screen(s), presented to the user, with the user's approval of the direction recorded in STATUS.md. Only after that approval does the UI/UX role design the detail, all screens, and the 5 states. Developer frontend work starts from the approved demo direction — never from an unshown design. (This generalizes the prototype rule that decision-tree Q12 already imposes on open creative work.)
+
+## Scope containment law (owning module; symptom ≠ cause)
+Work is scoped to the business domain and module that owns the change — not to every layer the symptom touches.
+1. The Routing Decision (§11 of the spec) records the **module/layer scope**: the owning module(s) in scope, and the layers/modules explicitly out of scope.
+2. **Symptom ≠ cause:** a role or layer is engaged by evidence that the cause lives there, not by the symptom being visible there. A defect reported in the UI whose cause is a backend function is a backend task; the frontend is not called in "just in case".
+3. The Developer **locates and bounds** before planning work units: find the code that owns the reported function/behavior, record the boundary (in-scope files/modules, out-of-scope layers) in the dev notes. Work units may only name files inside the boundary.
+4. Expanding the boundary mid-task is a scope change: record the evidence that the cause crosses it, notify the Orchestrator, and update the spec's §11 — never silently absorb another layer.
 
 ## Pre-Implementation Consistency Audit (after Gate 4, before Gate 5)
 
@@ -398,12 +435,14 @@ reproduced and hides the pipeline defect that will recur.
 
 **Precedence rule:** when Tool A (the questions) and Tool B (the task types) disagree, the **stricter requirement wins** — a role marked mandatory by either tool is mandatory.
 
+**Module scope (Scope containment law):** routing decides roles; the Routing Decision in the spec (§11) must ALSO name the owning module(s)/domain and the layers explicitly out of scope. A visible symptom does not activate the layer it appears in — evidence about the cause does (symptom ≠ cause).
+
 ## Tool A — The 12-question decision tree (the Orchestrator answers these for every task)
 | # | Question | If YES → activate |
 |---|---|---|
 | 1 | Is the business logic ambiguous, open to multiple interpretations, or does it involve money / states / multi-step processes? | BA mandatory |
 | 2 | Does it change system structure, the layout system, shared components, routing, or state — or must it comply with an existing architecture/design system? | Architect mandatory, goes first |
-| 3 | Will users see or touch the change? | UI/UX mandatory |
+| 3 | Will users see or touch the change? | UI/UX mandatory — and Gate 3 runs the demo checkpoint (Design demo law): sample/prototype of the main screens approved before detail design |
 | 4 | Is there new or changed server-side logic / APIs? | Architect BE + Developer BE |
 | 5 | Does it change the DB (tables/columns/migrations/existing data)? | Architect BE mandatory + Release must include data backup/rollback |
 | 6 | Login, permissions, sensitive data, money/payments, file uploads, or API keys? | Security mandatory — no exceptions |
@@ -444,7 +483,7 @@ reproduced and hides the pipeline defect that will recur.
 name: business-analyst
 description: Turn an approved Gate 0 spec into precise, testable business requirements. Use for requirements analysis, product briefs, PRDs, user stories, acceptance criteria, business rules, state models, permission matrices, and prioritization — whenever business logic is ambiguous, multi-actor, stateful, or involves money, quotas, approvals, or workflows. Follows BABOK v3, ISO 29148, INVEST, MoSCoW, and Given/When/Then (BDD/Gherkin). Produces 01-ba.md that QA can test line-by-line. Never chooses technology, architecture, UI layout, or database design. Keywords: BA, requirements, user story, acceptance criteria, PRD, business rules, use case, state machine, MoSCoW.
 license: MIT
-metadata: {version: "3.6.2"}
+metadata: {version: "3.6.3"}
 ---
 
 # Business Analyst — Gate 1
@@ -992,7 +1031,7 @@ A re-eval that misses the threshold is a failed gate, handled like any other: Fa
 name: code-review
 description: Independent code review of a diff, branch, or pull request before merge — never review your own code. Use when asked to review changes, approve a PR, check work against spec and API contract, or find defects, security-sensitive patterns, and missing tests in new code. Reviews in the fixed Google order (design, functionality, complexity, tests, naming, comments, style), labels every finding by severity ([BLOCKER], [SHOULD FIX], [NIT]), and ends with an explicit APPROVE or REQUEST CHANGES verdict backed by evidence. Triggers: "code review", "review PR", "review code", "review diff", "approve".
 license: MIT
-metadata: {version: "3.6.2"}
+metadata: {version: "3.6.3"}
 ---
 
 # Code Review — Inside Gate 5 (an independent reviewer, not the author)
@@ -1568,7 +1607,7 @@ Two closing rules:
 name: developer
 description: Implement features and bug fixes exactly to spec, architecture, design, and API contract, for frontend and backend. Use for coding tasks after the relevant gates pass — building screens and components, implementing APIs and business logic, data access and migrations, and fixing bugs with a reproduced test first. Works in small vertical slices, test-first where practical (TDD red-green-refactor), follows the existing codebase conventions and design system, and reports raw verifiable evidence (commands run, logs, screenshots) instead of claiming success. Triggers: "implement", "code", "build feature", "fix bug", "frontend", "backend", "API". Never redesigns, never changes contracts or business rules unilaterally, never reviews its own code.
 license: MIT
-metadata: {version: "3.6.2"}
+metadata: {version: "3.6.3"}
 ---
 
 # Developer (FE / BE) — Gate 5
@@ -1653,6 +1692,7 @@ contributing note, and follow them from the first file.
 Record the commands and output in the dev notes — this is the project's first baseline.
 
 ### Step 1 — Read and plan the slices
+1.0. **Locate & bound (Scope containment law).** Before planning anything: find the code that owns the reported function/behavior (trace the symptom to its cause — symptom ≠ cause), and record the **boundary** in the dev notes: the in-scope files/modules, and the layers explicitly out of scope (per the spec's §11 module scope). Work units (1.5) may only name files inside the boundary. If the evidence later shows the cause crosses the boundary, that is a scope change: record the evidence, notify the Orchestrator, and update the spec's §11 before touching the other layer — never wander into another layer until the symptom moves.
 1.1. Read all inputs in section 3. Record the list of AC that must be satisfied and the SEC-REQs that must be obeyed.
 1.2. Read the code around the area you will change: similar modules, the patterns in use, existing tests.
 1.3. Split the work into small vertical slices, ordered: the backbone slice (the main flow working
@@ -1811,6 +1851,7 @@ Story: "The user filters the invoice list by month."
 - [ ] Build + tests + lint actually ran; raw output is in the dev notes
 - [ ] Every AC has an honest status: passed / not passed / could not verify
 - [ ] Diff self-reviewed: no secrets, no debug code, no undeclared mocks, no out-of-scope changes
+- [ ] The boundary from Step 1.0 is recorded in the dev notes and every changed file sits inside it (any expansion was recorded as a scope change first)
 - [ ] Dev notes include re-run commands for independent verification
 
 ### Gate Test Cases (starter set — extend for each task)
@@ -1837,6 +1878,7 @@ These cases implement the Test-Case Gate law (`workflow/MASTER-WORKFLOW.md`): de
 | Tests written afterwards, only on the happy path | Tests merely "snapshot" wrong behavior; edges/errors are checked by nobody | TDD for important logic; test edges and errors too |
 | Claiming "done" without evidence | Nobody can verify it; defects leak through the gate | Raw output + screenshots + re-run commands |
 | Opportunistic refactoring/upgrades | The diff balloons, review becomes impossible, out-of-scope risk | Minimal changes; separate proposals for extra work |
+| Fixing by wandering — editing layer after layer (incl. calling in the frontend) until the symptom moves | Hours burn in the wrong module; unrelated code changes; the real cause survives | Locate & bound first (Step 1.0): the owning code, a recorded boundary, expansion only on evidence + a scope change |
 | Swallowing errors (empty catch blocks, ignoring API errors) | The system fails silently; data is lost and nobody knows | Handle errors explicitly per contract/design |
 | Leaving mocks/fake data in the submission | Later gates think it is real; users meet fake data | Declare every mock clearly in the dev notes |
 | Reviewing your own code and concluding it passes | Maker = checker; the gate loses its independence | Prepare the evidence; let Code Review conclude |
@@ -2172,7 +2214,7 @@ right, not a failure.
 name: integration-engineer
 description: Verify that separately built parts actually work together against the agreed API contract. Use after frontend and backend (or a third-party integration) are built and before QA: field-by-field contract verification including error cases, end-to-end backbone flows on the real running system, honest mock inventory, and environment checks (env vars, CORS, timezone, region). Triggers: integration, contract test, API mismatch, FE-BE integration, E2E backbone check, mock inventory, deviation log. A page that merely renders, or a bare HTTP 200, never counts as integrated.
 license: MIT
-metadata: {version: "3.6.2"}
+metadata: {version: "3.6.3"}
 ---
 
 # Integration Engineer — Gate 6
@@ -2839,7 +2881,7 @@ Run before go-live; every "unknown" is a launch blocker for money/auth paths.
 name: orchestrator-intake
 description: Entry point for EVERY new task. Use when a user gives a new, brief, or vague request — "build X", "redesign the UI", "add a feature", "fix this", a feature idea, a redesign, a bug report, or any work request — before any analysis, design, planning, or code. Clarifies intent with targeted questions (never guesses), confirms understanding via playback, writes a Spec-Driven Development spec with EARS requirements and recorded clarifications, and routes the work to the right specialist role-skills (BA, architect, UI/UX, security, developer, integration, QA, release) using a 12-question decision tree. Keywords: intake, clarify, clarification questions, spec, SDD, routing, triage, gate 0, new task, vague request.
 license: MIT
-metadata: {version: "3.6.2"}
+metadata: {version: "3.6.3"}
 ---
 
 # Orchestrator / Intake — Gate 0
@@ -2943,6 +2985,7 @@ Users often send long, dense instructions. A long input is NOT a summary task �
 6.3. Success criteria must be **measurable** ("loads in < 2s on 4G", "100% of AC pass") — never write "beautiful", "smooth", or "better" without a way to measure it.
 6.4. The Out of Scope section is mandatory and must be specific (name the things that will not be done), never a generic "everything else".
 6.5. Self-review the spec once: does it contain any technical solution? Can any requirement be read two ways by two readers? Does every `[TBC]` have an owner and a date by which it must be settled?
+6.6. **Machine-check completeness:** run `python3 scripts/verify-spec.py` on the spec file. A rejected spec is incomplete by definition (Spec law) — fix the findings and re-run before Step 8; never present a rejected spec as ready for approval.
 
 ### Step 7 — Route the work to the right teams
 7.1. Apply `workflow/ROUTING-MATRIX.md`: answer the **12-question decision tree** for this specific task and record the answer to each question in the Routing Decision (not just the conclusion).
@@ -3116,6 +3159,7 @@ These cases implement the Test-Case Gate law (`workflow/MASTER-WORKFLOW.md`): de
 - [ ] The Routing Decision states explicitly what input the receiving team gets and what artifact it must return
 - [ ] All `[ASSUMPTION]` items are listed where the receiver will see them, each with its risk
 - [ ] The task's workload class (Standard / Deep Work) is decided and recorded; Deep Work has a Deep Work Plan with pipeline, checkpoints, rubric, and budgets (`workflow/DEEP-WORK-PROTOCOL.md`)
+- [ ] `scripts/verify-spec.py` passes on the spec, and the Routing Decision (§11) records the module/layer scope (owning module + layers explicitly out)
 
 **(d) Acceptance criteria the receiving role will check (what gets your work sent back):** the spec is internally consistent; every REQ is testable; the scope in the spec matches the approved playback. If any of these fail, the receiver sends it back naming the specific REQ/section in STATUS, and Gate 0 reopens — the receiver does not silently fix the spec themselves.
 
@@ -3424,7 +3468,7 @@ A summary-style intake would likely keep S-01/S-02 and lose S-05 and S-07 — ex
 name: qa-tester
 description: Independent testing against acceptance criteria. Use to design test cases with ISTQB techniques (equivalence partitioning, boundary value analysis, decision tables, state transition), build an AC-to-test traceability matrix, reproduce bugs before fixes, run regression after fixes, and execute mandatory security test cases handed over by the security role. Triggers: QA, test case, testing, traceability, regression, bug report, severity. Testing starts from requirements, not from the finished code, and the tester never approves their own team's implementation.
 license: MIT
-metadata: {version: "3.6.2"}
+metadata: {version: "3.6.3"}
 ---
 
 # QA / Tester — Gate 7
@@ -4123,7 +4167,7 @@ AI generation is now a normal source of both production code and test code. The 
 name: release-devops
 description: Ship approved work safely. Use for versioning (SemVer), changelogs, release notes, deployment checklists, environment and secret handling, staging-then-production rollout, smoke tests on the real deployed URL, post-release monitoring, incident response, and rollback plans written before deploy. Triggers: release, deploy, version, changelog, rollback, smoke test, production. A release is not done when it deploys — it is done when it is verified live, monitored, and can still be rolled back.
 license: MIT
-metadata: {version: "3.6.2"}
+metadata: {version: "3.6.3"}
 ---
 
 # Release / DevOps — Gate 8
@@ -5061,7 +5105,7 @@ Run at the release gate; any unchecked box is either fixed or converted into a n
 name: security-engineer
 description: Security engineering for software tasks: threat modeling, security requirements, and security review before and after code. Use whenever a task touches authentication, login, authorization, permissions, roles, personal or sensitive data, money, payments, billing, file uploads, secrets, API keys, tokens, sessions, cryptography, third-party integrations, webhooks, or public APIs. Applies OWASP Top 10 (2025), OWASP ASVS 5.0.0, OWASP API Security (BOLA/IDOR), and STRIDE threat modeling; produces a permission matrix and hands mandatory security test cases to QA. Triggers: "security", "threat model", "OWASP", "permissions", "auth", "login", "payment", "secret", "vulnerability", "security audit". Mandatory whenever routing flags it — never skippable for speed.
 license: MIT
-metadata: {version: "3.6.2"}
+metadata: {version: "3.6.3"}
 ---
 
 # Security Engineer — Gate 4 (before code) + Re-Check After Integration
@@ -5742,7 +5786,7 @@ When two profiles collide (e.g. a small team shipping payments), the higher dept
 name: solution-architect
 description: Design the technical structure of a feature or system before any code is written. Use when a task changes system structure, modules, layout/component systems, routing, state management, APIs, integrations, or data models; when an API contract must be designed contract-first; when an existing architecture or design system must be complied with; or when a significant technical decision needs an Architecture Decision Record (ADR). Produces C4 diagrams (levels 1-2 by default), a signed API contract including error responses and error codes, data models with migration safety, and compliance boundaries for UI/UX and developers. Always inspects the real existing codebase and all relevant branches first; never claims something is absent without checking. Keywords: architecture, C4, ADR, API contract, OpenAPI, system design, data model, migration, contract-first.
 license: MIT
-metadata: {version: "3.6.2"}
+metadata: {version: "3.6.3"}
 ---
 
 # Solution Architect — Gate 2
@@ -6279,7 +6323,7 @@ Rule: an NFR without a number is recorded as an `[ASSUMPTION]` together with the
 name: ui-ux-design
 description: Design, redesign, and review user interfaces with real design intelligence instead of generic AI defaults. Use whenever a task changes how something looks, feels, moves, or is interacted with — new screens, UI redesign, components, design systems, color palettes, typography, layout, spacing, charts, forms, icons, motion/animation, dark mode, responsive behavior, accessibility or WCAG review, and UI polish. Triggers: "design", "redesign", "UI", "UX", "make it look better", "review UI", "accessibility", "design system". Research real shipped products first, design layout before detail, cover all 5 UI states, run an anti-AI-slop audit, and respect the project's own design system and brand above outside inspiration.
 license: MIT
-metadata: {version: "3.6.2"}
+metadata: {version: "3.6.3"}
 ---
 
 # UI/UX Design — Gate 3
@@ -6368,6 +6412,9 @@ deeper (drill-down, tabs, accordions) instead of cramming everything onto one sc
 place in the layout. An AC with no place → the layout is missing something or the AC is wrong; record it
 and ask — do not squeeze it in arbitrarily.
 4.4. Lock the layout (internal self-check, or a quick review if routing requires it) before moving to Step 5.
+
+### Step 4.5 — Demo checkpoint (mandatory — Design demo law)
+Before designing any detail: build the **demo** of the main screen(s) — sample image(s) or a working prototype a reviewer can open — and present it to the user. Record the user's approval of the direction in STATUS.md (date + what was approved). **No detail design, no additional screens, and no 5-state completion before this approval.** If the user redirects the direction, redo the demo — demos are cheap; full designs are not.
 
 ### Step 5 — Design the detail, inside the system
 5.1. Use only DS tokens: colors, spacing scale, radius, typography scale. If a new token is needed →
@@ -6507,6 +6554,7 @@ Task: "Design the order list screen for an admin web app."
 - [ ] Self-audit complete: heuristics + WCAG AA + anti-slop; anything not passing has a fix plan
 - [ ] Motion (if any) has a clear purpose and respects reduced-motion + device constraints
 - [ ] The artifact opens and can be viewed immediately; `STATUS.md` updated
+- [ ] The demo checkpoint passed: the main screens were demoed (image/prototype) and the user approved the direction — approval recorded in STATUS.md before detail design began
 
 ### Gate Test Cases (starter set — extend for each task)
 
@@ -7276,6 +7324,11 @@ NOT STARTED / IN PROGRESS / AWAITING APPROVAL / COMPLETE
 ## 10. Assumptions & open items
 - [ASSUMPTION] … · [TBC] …
 ## 11. ROUTING DECISION (per workflow/ROUTING-MATRIX.md)
+**Module/layer scope (Scope containment law — mandatory):**
+- Owning module(s)/domain in scope: [name the code/business module that owns this change]
+- Layers/modules explicitly OUT of scope: [e.g. "Frontend — symptom is visible there, cause is in the billing module"]
+- Boundary evidence: [how the owning code was located — file/function/repro]
+
 | Order | Role | Mandatory / Conditional / Skipped | Reason | Input → Output |
 |---|---|---|---|---|
 ## 12. REQUIREMENT INVENTORY & SOURCE COVERAGE (mandatory for long/detailed input — Orchestrator Step 1b)
@@ -7287,6 +7340,9 @@ Coverage result: Segments: [N] · Mapped: [N] · Unmapped: [must be 0]
 | Phase | Scope | Acceptance milestone |
 |---|---|---|
 | 1 | … | … |
+
+---
+**Completeness rule (Spec law):** this spec is complete only when every section above carries substantive content, every REQ is testable as written, success criteria are measurable, every [TBC] has an owner + settle date, Out of Scope is specific, §12 reads "Unmapped: 0" (when applicable), and §11 records the module/layer scope. Before presenting the spec for approval, run `python3 scripts/verify-spec.py <this-file>` — a spec the script rejects is not complete, whatever its prose claims.
 
 
 ---

@@ -24,6 +24,11 @@
 ## 10. Assumptions & open items
 - [ASSUMPTION] … · [TBC] …
 ## 11. ROUTING DECISION (per workflow/ROUTING-MATRIX.md)
+**Module/layer scope (Scope containment law — mandatory):**
+- Owning module(s)/domain in scope: [name the code/business module that owns this change]
+- Layers/modules explicitly OUT of scope: [e.g. "Frontend — symptom is visible there, cause is in the billing module"]
+- Boundary evidence: [how the owning code was located — file/function/repro]
+
 | Order | Role | Mandatory / Conditional / Skipped | Reason | Input → Output |
 |---|---|---|---|---|
 ## 12. REQUIREMENT INVENTORY & SOURCE COVERAGE (mandatory for long/detailed input — Orchestrator Step 1b)
@@ -35,3 +40,6 @@ Coverage result: Segments: [N] · Mapped: [N] · Unmapped: [must be 0]
 | Phase | Scope | Acceptance milestone |
 |---|---|---|
 | 1 | … | … |
+
+---
+**Completeness rule (Spec law):** this spec is complete only when every section above carries substantive content, every REQ is testable as written, success criteria are measurable, every [TBC] has an owner + settle date, Out of Scope is specific, §12 reads "Unmapped: 0" (when applicable), and §11 records the module/layer scope. Before presenting the spec for approval, run `python3 scripts/verify-spec.py <this-file>` — a spec the script rejects is not complete, whatever its prose claims.

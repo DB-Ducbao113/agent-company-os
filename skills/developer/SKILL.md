@@ -2,7 +2,7 @@
 name: developer
 description: Implement features and bug fixes exactly to spec, architecture, design, and API contract, for frontend and backend. Use for coding tasks after the relevant gates pass — building screens and components, implementing APIs and business logic, data access and migrations, and fixing bugs with a reproduced test first. Works in small vertical slices, test-first where practical (TDD red-green-refactor), follows the existing codebase conventions and design system, and reports raw verifiable evidence (commands run, logs, screenshots) instead of claiming success. Triggers: "implement", "code", "build feature", "fix bug", "frontend", "backend", "API". Never redesigns, never changes contracts or business rules unilaterally, never reviews its own code.
 license: MIT
-metadata: {version: "3.6.2"}
+metadata: {version: "3.6.3"}
 ---
 
 # Developer (FE / BE) — Gate 5
@@ -87,6 +87,7 @@ contributing note, and follow them from the first file.
 Record the commands and output in the dev notes — this is the project's first baseline.
 
 ### Step 1 — Read and plan the slices
+1.0. **Locate & bound (Scope containment law).** Before planning anything: find the code that owns the reported function/behavior (trace the symptom to its cause — symptom ≠ cause), and record the **boundary** in the dev notes: the in-scope files/modules, and the layers explicitly out of scope (per the spec's §11 module scope). Work units (1.5) may only name files inside the boundary. If the evidence later shows the cause crosses the boundary, that is a scope change: record the evidence, notify the Orchestrator, and update the spec's §11 before touching the other layer — never wander into another layer until the symptom moves.
 1.1. Read all inputs in section 3. Record the list of AC that must be satisfied and the SEC-REQs that must be obeyed.
 1.2. Read the code around the area you will change: similar modules, the patterns in use, existing tests.
 1.3. Split the work into small vertical slices, ordered: the backbone slice (the main flow working
@@ -245,6 +246,7 @@ Story: "The user filters the invoice list by month."
 - [ ] Build + tests + lint actually ran; raw output is in the dev notes
 - [ ] Every AC has an honest status: passed / not passed / could not verify
 - [ ] Diff self-reviewed: no secrets, no debug code, no undeclared mocks, no out-of-scope changes
+- [ ] The boundary from Step 1.0 is recorded in the dev notes and every changed file sits inside it (any expansion was recorded as a scope change first)
 - [ ] Dev notes include re-run commands for independent verification
 
 ### Gate Test Cases (starter set — extend for each task)
@@ -271,6 +273,7 @@ These cases implement the Test-Case Gate law (`workflow/MASTER-WORKFLOW.md`): de
 | Tests written afterwards, only on the happy path | Tests merely "snapshot" wrong behavior; edges/errors are checked by nobody | TDD for important logic; test edges and errors too |
 | Claiming "done" without evidence | Nobody can verify it; defects leak through the gate | Raw output + screenshots + re-run commands |
 | Opportunistic refactoring/upgrades | The diff balloons, review becomes impossible, out-of-scope risk | Minimal changes; separate proposals for extra work |
+| Fixing by wandering — editing layer after layer (incl. calling in the frontend) until the symptom moves | Hours burn in the wrong module; unrelated code changes; the real cause survives | Locate & bound first (Step 1.0): the owning code, a recorded boundary, expansion only on evidence + a scope change |
 | Swallowing errors (empty catch blocks, ignoring API errors) | The system fails silently; data is lost and nobody knows | Handle errors explicitly per contract/design |
 | Leaving mocks/fake data in the submission | Later gates think it is real; users meet fake data | Declare every mock clearly in the dev notes |
 | Reviewing your own code and concluding it passes | Maker = checker; the gate loses its independence | Prepare the evidence; let Code Review conclude |

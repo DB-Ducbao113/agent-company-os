@@ -2,12 +2,14 @@
 
 **Precedence rule:** when Tool A (the questions) and Tool B (the task types) disagree, the **stricter requirement wins** — a role marked mandatory by either tool is mandatory.
 
+**Module scope (Scope containment law):** routing decides roles; the Routing Decision in the spec (§11) must ALSO name the owning module(s)/domain and the layers explicitly out of scope. A visible symptom does not activate the layer it appears in — evidence about the cause does (symptom ≠ cause).
+
 ## Tool A — The 12-question decision tree (the Orchestrator answers these for every task)
 | # | Question | If YES → activate |
 |---|---|---|
 | 1 | Is the business logic ambiguous, open to multiple interpretations, or does it involve money / states / multi-step processes? | BA mandatory |
 | 2 | Does it change system structure, the layout system, shared components, routing, or state — or must it comply with an existing architecture/design system? | Architect mandatory, goes first |
-| 3 | Will users see or touch the change? | UI/UX mandatory |
+| 3 | Will users see or touch the change? | UI/UX mandatory — and Gate 3 runs the demo checkpoint (Design demo law): sample/prototype of the main screens approved before detail design |
 | 4 | Is there new or changed server-side logic / APIs? | Architect BE + Developer BE |
 | 5 | Does it change the DB (tables/columns/migrations/existing data)? | Architect BE mandatory + Release must include data backup/rollback |
 | 6 | Login, permissions, sensitive data, money/payments, file uploads, or API keys? | Security mandatory — no exceptions |

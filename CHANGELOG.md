@@ -3,6 +3,14 @@
 All notable changes to this project are documented here.
 The format is based on Keep a Changelog, and this project adheres to Semantic Versioning.
 
+## [3.6.3] — 2026-11-22
+### Added — three enforcement laws (owner audit, 2026-11-22)
+The owner audited the OS against three expectations and all three had the frame but not the final block; this patch adds the blocks, following the 3.6.1 pattern (law + template + machine check + regression eval):
+- **Spec law — complete SDD before execution** (Constitution §17, AGENTS rule 16, MASTER-WORKFLOW): "complete" is now defined substantively (every section substantive, every REQ testable, success criteria measurable, every [TBC] owned + dated, Out of Scope specific, coverage zero-drop). New `scripts/verify-spec.py` machine-checks a spec (14 sections, substance, REQ IDs, measurable criteria, TBC ownership, module scope, Unmapped: 0) and Gate 0 cannot present a rejected spec for approval. Worked examples in `examples/spec-verification/` (the good one is the scope-containment case below). Orchestrator Step 6.6 + checklist.
+- **Design demo law** (Constitution §18, AGENTS rule 17): any task activating UI/UX (Q3) runs a **demo checkpoint** inside Gate 3 — sample image(s) or a working prototype of the main screens, user approval of the direction recorded in STATUS.md — BEFORE detail design, remaining screens, and 5-state completion. Generalizes the Q12 creative-work prototype rule to all design. UI/UX gains Step 4.5 + checklist line; Q3 annotated.
+- **Scope containment law** (Constitution §19, AGENTS rule 18): the Routing Decision (spec §11, template updated) must name the **owning module(s)** and the layers explicitly out of scope; **symptom ≠ cause** — a layer is engaged by evidence about the cause, not by a visible symptom, so a backend function fix no longer drags in the frontend via Q3. Developer gains **Step 1.0 Locate ## [3.6.2] — 2026-11-20 Bound** (find the owning code, record the boundary before work units; expansion = recorded scope change) + anti-pattern + checklist line.
+- **WT-13 / WT-14 / WT-15** added to the workflow test suite and `docs/EVALS.md`, one per law.
+
 ## [3.6.2] — 2026-11-20
 ### Added — Deep Work Protocol (heavy tasks)
 Owner requirement: agents must work in depth and detail — however long it takes — with top-tier output; heavy tasks (a 3D scene was the example) cannot reach that bar inside a single 5–15-minute turn. New `workflow/DEEP-WORK-PROTOCOL.md` makes heavy work a different execution class:

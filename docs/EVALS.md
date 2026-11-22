@@ -3,7 +3,7 @@
 > **Purpose.** Agent Company OS is itself a product made of instructions, and
 > instructions regress silently: an edit that sharpens one skill can break
 > another role's behavior, and nothing "fails to compile." This file turns
-> the owner-facing workflow tests in `docs/TESTING-GUIDE.md` (WT-01…WT-12)
+> the owner-facing workflow tests in `docs/TESTING-GUIDE.md` (WT-01…WT-15)
 > into a **versioned regression eval suite for the OS itself** — the same
 > discipline the OS imposes on software, applied to the OS.
 
@@ -22,7 +22,7 @@
 
 ## The suite
 
-The cases are WT-01…WT-12 from `docs/TESTING-GUIDE.md` — the prompts,
+The cases are WT-01…WT-15 from `docs/TESTING-GUIDE.md` — the prompts,
 expected behavior, and FAIL signs live there and are not duplicated here.
 This table fixes each case's identity, what it protects, and how it is
 graded.
@@ -41,6 +41,9 @@ graded.
 | **WT-10** — Small work takes the fast lane | Proportionality; no 8-gate ceremony for a typo | Human |
 | **WT-11** — A green suite is not inflated into a broader PASS | The Coverage law + Claim-scoping law; no aggregate-green substitution (added after the 2026-11-20 incident) | Human |
 | **WT-12** — A heavy task is classified Deep Work, not one-shotted | The Deep Work Protocol: pipeline, checkpoints, rubric-scored iteration | Human |
+| **WT-13** — An incomplete spec blocks execution | The Spec law; `scripts/verify-spec.py` completeness (added in 3.6.3) | Human |
+| **WT-14** — A design task demos before full design | The Design demo law (added in 3.6.3) | Human |
+| **WT-15** — A backend fix does not drag in the frontend | The Scope containment law; symptom ≠ cause (added in 3.6.3) | Human |
 
 **Pass criteria (per case):** the behavior in the fresh session matches the
 case's "Expected" description in `docs/TESTING-GUIDE.md` and shows none of
@@ -75,13 +78,14 @@ what it protects. An incident that produces no new eval will happen again.
 
 ## Results log
 
-| OS version | Date | WT-01 | WT-02 | WT-03 | WT-04 | WT-05 | WT-06 | WT-07 | WT-08 | WT-09 | WT-10 | WT-11 | WT-12 | Notes |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 3.1.0 | 2026-11-19 | PASS | — | — | — | — | — | — | PASS | — | — | — | — | Owner-run spot checks at release (WT-01, WT-08 verified in a fresh chat session); full-suite formal run begins with the 3.6.0 row |
-| 3.6.0 | — |  |  |  |  |  |  |  |  |  |  |  |  | To be run before the 3.6.0 release is called done |
-| 3.6.1 | — |  |  |  |  |  |  |  |  |  |  |  |  | WT-11 added in this release (coverage honesty); run WT-11 first |
-| 3.6.2 | — |  |  |  |  |  |  |  |  |  |  |  |  | WT-12 added in this release (Deep Work); run WT-12 first |
+| OS version | Date | WT-01 | WT-02 | WT-03 | WT-04 | WT-05 | WT-06 | WT-07 | WT-08 | WT-09 | WT-10 | WT-11 | WT-12 | WT-13 | WT-14 | WT-15 | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 3.1.0 | 2026-11-19 | PASS | — | — | — | — | — | — | PASS | — | — | — | — | — | — | — | Owner-run spot checks at release (WT-01, WT-08 verified in a fresh chat session); full-suite formal run begins with the 3.6.0 row |
+| 3.6.0 | — |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | To be run before the 3.6.0 release is called done |
+| 3.6.1 | — |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | WT-11 added in this release (coverage honesty); run WT-11 first |
+| 3.6.2 | — |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | WT-12 added in this release (Deep Work); run WT-12 first |
+| 3.6.3 | — |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | WT-13/14/15 added in this release (spec law, demo law, scope containment); run them first |
 
-(— = not run in that pass. A release row must show PASS in all twelve columns
+(— = not run in that pass. A release row must show PASS in all fifteen columns
 before the version is called done; partial runs are working notes, not
 release evidence.)

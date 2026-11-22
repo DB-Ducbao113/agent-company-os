@@ -65,6 +65,19 @@ Every role skill in `skills/` is written in exactly that structure. Follow it.
     production by re-runnable pipeline scripts, on-disk checkpoints per stage, and iterations scored
     against a pre-declared rubric by a checker. When budget runs out: checkpoint and report the gap —
     never quietly lower the quality bar or the scope to fit.
+16. **Complete spec before execution (SDD is a precondition):** No role starts from an incomplete spec.
+    Complete means: every template section substantively filled, every requirement testable as written,
+    success criteria measurable, every `[TBC]` owned and dated, Out of Scope specific, input coverage
+    "Unmapped: 0". Run `python3 scripts/verify-spec.py <spec>` before presenting the spec for approval —
+    a spec the script rejects is a Gate 0 defect, and downstream roles send it back.
+17. **Design demo first:** Whenever users will see or touch the change, Gate 3 shows a sample image or
+    working prototype of the main screens and records the user's approval of the direction BEFORE
+    detail design; frontend work follows the approved demo, never an unshown design.
+18. **Scope containment (owning module; symptom ≠ cause):** The Routing Decision names the owning
+    module(s)/domain and the layers explicitly out of scope. Engage a layer only on evidence the cause
+    lives there — a UI-visible symptom with a backend cause is a backend task; do not call the frontend
+    in "just in case". The Developer locates the owning code and records the boundary before work
+    units; expanding it mid-task is a recorded scope change.
 
 ## Quick Map — what to read when
 

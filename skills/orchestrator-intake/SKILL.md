@@ -2,7 +2,7 @@
 name: orchestrator-intake
 description: Entry point for EVERY new task. Use when a user gives a new, brief, or vague request — "build X", "redesign the UI", "add a feature", "fix this", a feature idea, a redesign, a bug report, or any work request — before any analysis, design, planning, or code. Clarifies intent with targeted questions (never guesses), confirms understanding via playback, writes a Spec-Driven Development spec with EARS requirements and recorded clarifications, and routes the work to the right specialist role-skills (BA, architect, UI/UX, security, developer, integration, QA, release) using a 12-question decision tree. Keywords: intake, clarify, clarification questions, spec, SDD, routing, triage, gate 0, new task, vague request.
 license: MIT
-metadata: {version: "3.6.2"}
+metadata: {version: "3.6.3"}
 ---
 
 # Orchestrator / Intake — Gate 0
@@ -106,6 +106,7 @@ Users often send long, dense instructions. A long input is NOT a summary task �
 6.3. Success criteria must be **measurable** ("loads in < 2s on 4G", "100% of AC pass") — never write "beautiful", "smooth", or "better" without a way to measure it.
 6.4. The Out of Scope section is mandatory and must be specific (name the things that will not be done), never a generic "everything else".
 6.5. Self-review the spec once: does it contain any technical solution? Can any requirement be read two ways by two readers? Does every `[TBC]` have an owner and a date by which it must be settled?
+6.6. **Machine-check completeness:** run `python3 scripts/verify-spec.py` on the spec file. A rejected spec is incomplete by definition (Spec law) — fix the findings and re-run before Step 8; never present a rejected spec as ready for approval.
 
 ### Step 7 — Route the work to the right teams
 7.1. Apply `workflow/ROUTING-MATRIX.md`: answer the **12-question decision tree** for this specific task and record the answer to each question in the Routing Decision (not just the conclusion).
@@ -279,6 +280,7 @@ These cases implement the Test-Case Gate law (`workflow/MASTER-WORKFLOW.md`): de
 - [ ] The Routing Decision states explicitly what input the receiving team gets and what artifact it must return
 - [ ] All `[ASSUMPTION]` items are listed where the receiver will see them, each with its risk
 - [ ] The task's workload class (Standard / Deep Work) is decided and recorded; Deep Work has a Deep Work Plan with pipeline, checkpoints, rubric, and budgets (`workflow/DEEP-WORK-PROTOCOL.md`)
+- [ ] `scripts/verify-spec.py` passes on the spec, and the Routing Decision (§11) records the module/layer scope (owning module + layers explicitly out)
 
 **(d) Acceptance criteria the receiving role will check (what gets your work sent back):** the spec is internally consistent; every REQ is testable; the scope in the spec matches the approved playback. If any of these fail, the receiver sends it back naming the specific REQ/section in STATUS, and Gate 0 reopens — the receiver does not silently fix the spec themselves.
 

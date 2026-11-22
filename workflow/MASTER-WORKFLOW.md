@@ -28,6 +28,27 @@ Every gate works test-first at the process level:
 8. **Claim-scoping law — conclusions never exceed what was executed.** Every result claim states its scope exactly: the cases run, the environment, the dimensions covered (e.g. "40/40 assertions PASS — guest login, modal, date edit, XSS, permissions; viewports 390×844 and 1280×800; loading state not exercised"). An aggregate metric must never be presented as proof of a broader quality claim its cases did not cover. Substituting a green metric for an untested criterion is a named process violation (**aggregate-green substitution** — see the qa-tester skill's anti-patterns). Reports also carry a mandatory **"Not tested / not covered"** list; anything on it that belongs to the gate's mandatory scope blocks PASS exactly like a BLOCKED case.
 9. **Machine verification.** A gate report that follows `templates/GATE-REPORT.template.md` can be checked mechanically with `scripts/verify-gate.py <report.md>`: it validates the coverage matrix (every row has a case, an existing non-empty evidence file, and a PASS result), the not-tested list, and the status consistency, and exits non-zero on any violation. A report that fails the script is not submittable for the user's verdict, whatever its text claims.
 
+## Spec law (complete SDD before execution)
+No execution role starts from an incomplete spec. A spec is **complete** only when all of these hold:
+1. Every section of `templates/SPEC.template.md` is filled with substantive content (a section that does not apply says "Not applicable — [reason]"; a section filled with vague filler is not filled).
+2. Every functional requirement (REQ-xx) is testable as written — a reader can derive a pass/fail check from it without asking what it means.
+3. Success criteria are measurable (numbers, thresholds, or binary checks) — adjectives are not criteria.
+4. Every `[TBC]` names an owner and a date by which it must be settled; every `[ASSUMPTION]` names its risk.
+5. Out of Scope is specific — it names the things that will not be done.
+6. For long/detailed input, the coverage line reads "Unmapped: 0".
+7. The Routing Decision (§11) is complete, including the module/layer scope (Scope containment law below).
+**Machine verification:** before the spec is presented for approval, run `python3 scripts/verify-spec.py <spec-file>` — a spec the script rejects cannot be presented as complete, whatever its prose claims. Downstream roles treat a spec that fails the completeness definition (or the script) as a Gate 0 defect and send it back, per their input rules.
+
+## Design demo law (demo before design production)
+Whenever a task activates UI/UX (decision-tree Q3 = yes — users will see or touch the change), Gate 3 contains a **demo checkpoint before detail design**: sample image(s) or a working prototype of the main screen(s), presented to the user, with the user's approval of the direction recorded in STATUS.md. Only after that approval does the UI/UX role design the detail, all screens, and the 5 states. Developer frontend work starts from the approved demo direction — never from an unshown design. (This generalizes the prototype rule that decision-tree Q12 already imposes on open creative work.)
+
+## Scope containment law (owning module; symptom ≠ cause)
+Work is scoped to the business domain and module that owns the change — not to every layer the symptom touches.
+1. The Routing Decision (§11 of the spec) records the **module/layer scope**: the owning module(s) in scope, and the layers/modules explicitly out of scope.
+2. **Symptom ≠ cause:** a role or layer is engaged by evidence that the cause lives there, not by the symptom being visible there. A defect reported in the UI whose cause is a backend function is a backend task; the frontend is not called in "just in case".
+3. The Developer **locates and bounds** before planning work units: find the code that owns the reported function/behavior, record the boundary (in-scope files/modules, out-of-scope layers) in the dev notes. Work units may only name files inside the boundary.
+4. Expanding the boundary mid-task is a scope change: record the evidence that the cause crosses it, notify the Orchestrator, and update the spec's §11 — never silently absorb another layer.
+
 ## Pre-Implementation Consistency Audit (after Gate 4, before Gate 5)
 
 Before any code is written, the complete planning set gets one cross-check as a set — per-gate checks only ever see one artifact at a time. (Modeled on Spec Kit's `analyze` step and BMAD's implementation-readiness gate.)

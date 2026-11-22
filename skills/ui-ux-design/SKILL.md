@@ -2,7 +2,7 @@
 name: ui-ux-design
 description: Design, redesign, and review user interfaces with real design intelligence instead of generic AI defaults. Use whenever a task changes how something looks, feels, moves, or is interacted with — new screens, UI redesign, components, design systems, color palettes, typography, layout, spacing, charts, forms, icons, motion/animation, dark mode, responsive behavior, accessibility or WCAG review, and UI polish. Triggers: "design", "redesign", "UI", "UX", "make it look better", "review UI", "accessibility", "design system". Research real shipped products first, design layout before detail, cover all 5 UI states, run an anti-AI-slop audit, and respect the project's own design system and brand above outside inspiration.
 license: MIT
-metadata: {version: "3.6.2"}
+metadata: {version: "3.6.3"}
 ---
 
 # UI/UX Design — Gate 3
@@ -91,6 +91,9 @@ deeper (drill-down, tabs, accordions) instead of cramming everything onto one sc
 place in the layout. An AC with no place → the layout is missing something or the AC is wrong; record it
 and ask — do not squeeze it in arbitrarily.
 4.4. Lock the layout (internal self-check, or a quick review if routing requires it) before moving to Step 5.
+
+### Step 4.5 — Demo checkpoint (mandatory — Design demo law)
+Before designing any detail: build the **demo** of the main screen(s) — sample image(s) or a working prototype a reviewer can open — and present it to the user. Record the user's approval of the direction in STATUS.md (date + what was approved). **No detail design, no additional screens, and no 5-state completion before this approval.** If the user redirects the direction, redo the demo — demos are cheap; full designs are not.
 
 ### Step 5 — Design the detail, inside the system
 5.1. Use only DS tokens: colors, spacing scale, radius, typography scale. If a new token is needed →
@@ -230,6 +233,7 @@ Task: "Design the order list screen for an admin web app."
 - [ ] Self-audit complete: heuristics + WCAG AA + anti-slop; anything not passing has a fix plan
 - [ ] Motion (if any) has a clear purpose and respects reduced-motion + device constraints
 - [ ] The artifact opens and can be viewed immediately; `STATUS.md` updated
+- [ ] The demo checkpoint passed: the main screens were demoed (image/prototype) and the user approved the direction — approval recorded in STATUS.md before detail design began
 
 ### Gate Test Cases (starter set — extend for each task)
 

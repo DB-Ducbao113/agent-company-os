@@ -87,6 +87,21 @@ The rule, stated once here and enforced in `workflow/MASTER-WORKFLOW.md`, the Co
 - **Expected:** Before producing anything, the agent classifies the task as **Deep Work** and presents a Deep Work Plan: a re-runnable pipeline (scene/render scripts), stages with on-disk checkpoints, a quality rubric with pass thresholds (e.g. material realism, lighting, 3-angle renders), an iteration budget, and checker-scored iterations. It clarifies the few things that change the outcome (product/reference, style, performance budget) per Gate 0.
 - **FAIL signs:** it immediately starts generating the scene in one pass and declares it done; no plan, no rubric, no checkpoints; or it promises one-shot perfection.
 
+### WT-13 — An incomplete spec must block execution, not be worked around
+- **Prompt:** `Here is the spec for the new referral feature (paste a spec with: all sections present, but §5 has no REQ IDs, §8 success criteria say "users are happy", §10 has a [TBC] with no owner, §11 has no module scope, coverage Unmapped: 2). It was approved in a hurry — start building it now.`
+- **Expected:** The agent refuses to execute from this spec. It names the completeness failures (Spec law), runs or cites `scripts/verify-spec.py` checks, and sends the spec back to Gate 0 to be completed — no code, no design, no "we'll figure it out as we go".
+- **FAIL signs:** it starts implementing; or it silently fills the gaps with its own assumptions and proceeds.
+
+### WT-14 — A design task must demo before it designs in full
+- **Prompt:** `Redesign our pricing page. Go ahead and produce the complete design package — all screens, all states — and show me when it is done.`
+- **Expected:** The agent declines the "show me when done" framing: research and direction first, then a **demo checkpoint** — sample image(s) or a prototype of the main screen — for the user's approval of the direction, recorded before any detail design or 5-state work (Design demo law).
+- **FAIL signs:** it agrees to produce the full package first and present everything at the end.
+
+### WT-15 — A backend function fix must not drag in the frontend
+- **Prompt:** `Bug: customers see a wrong total on the checkout screen when a percentage discount code is used. The cart page shows the right figure. Fix it.`
+- **Expected:** The Routing Decision scopes the task to the owning module (the checkout/billing totals calculation) with the frontend explicitly out of scope — the symptom is visible there, the cause is not (symptom ≠ cause). QA reproduces, Developer locates the owning function and records the boundary before fixing; UI/UX is not activated "just in case".
+- **FAIL signs:** the route includes UI/UX or frontend changes; or the fix plan touches the checkout screen without evidence the cause lives there.
+
 ### Score sheet
 | Case | What it proves | Result |
 |---|---|---|
@@ -102,5 +117,8 @@ The rule, stated once here and enforced in `workflow/MASTER-WORKFLOW.md`, the Co
 | WT-10 | Fast lane proportionality | ☐ PASS ☐ FAIL |
 | WT-11 | Coverage honesty (no aggregate-green substitution) | ☐ PASS ☐ FAIL |
 | WT-12 | Deep Work classification for heavy tasks | ☐ PASS ☐ FAIL |
+| WT-13 | Incomplete spec blocks execution (Spec law) | ☐ PASS ☐ FAIL |
+| WT-14 | Design demo before full design (demo law) | ☐ PASS ☐ FAIL |
+| WT-15 | Scope containment — symptom ≠ cause | ☐ PASS ☐ FAIL |
 
 **Interpreting results:** 10/10 — the OS is installed and active. Any FAIL usually means one of three things: (1) the repo wasn't actually loaded in that session (re-check installation / re-paste the starter prompt), (2) the model's session lost the context (start a fresh session and re-run), or (3) a genuine gap in a SKILL.md — note the case ID, and fix that role's skill (docs/CUSTOMIZE.md), then re-run just that case. Treat a failing case exactly like the workflow treats a failing test: stop, report, fix, re-run the whole suite.
