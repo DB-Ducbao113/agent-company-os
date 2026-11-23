@@ -3,6 +3,14 @@
 All notable changes to this project are documented here.
 The format is based on Keep a Changelog, and this project adheres to Semantic Versioning.
 
+## [3.6.4] — 2026-11-23
+### Added — CI + machine-readable gate checklists (from an external review)
+An external review of the public repo confirmed the verifiers work but found: no CI, verifiers that only check what a report declares, and inconsistent attribution. This patch closes all three:
+- **CI** (`.github/workflows/ci.yml`): on every push/PR — `scripts/validate-repo.py` (frontmatter name=folder, description ≤1024, license, version sync across skills/marketplace/CHANGELOG, body <500 lines, ≥8 TC rows, checklist coverage, English-only scan), FULL-CONTEXT freshness (rebuild + `git diff -I Generated:`), ChatGPT package build smoke test, and the verifier suites: good examples must exit 0, bad examples must exit non-zero — the exit codes are now locked in by automation, not by trust.
+- **Machine-readable gate checklists** (`workflow/gate-checklists.json`): the mandatory coverage items of every gate, condensed from each role SKILL.md §9. `scripts/verify-gate.py` gains `--gate <key>`: it diffs the report coverage matrix against that gate list, so a mandatory item can no longer be made to disappear by omitting its row. New example `examples/gate-verification/missing-item-report.md` passes without `--gate` and is rejected with it, naming the omitted item; the good example was extended to the full QA checklist. GATE-REPORT template, AGENTS rule 14 and the Coverage law now prescribe the `--gate` form.
+- **Attribution aligned** on the author, Nguyen Duc Bao: marketplace owner + per-plugin author, and the README license section now matches `LICENSE` (MIT, © 2026 Nguyen Duc Bao).
+- AGENTS Quick Map gains the fast-lane row (the lane itself already lived in MASTER-WORKFLOW and Orchestrator Step 7.4; the entry-point file now points to it).
+
 ## [3.6.3] — 2026-11-22
 ### Added — three enforcement laws (owner audit, 2026-11-22)
 The owner audited the OS against three expectations and all three had the frame but not the final block; this patch adds the blocks, following the 3.6.1 pattern (law + template + machine check + regression eval):

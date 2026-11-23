@@ -153,5 +153,5 @@ LICENSE · CONTRIBUTING.md · SECURITY.md ← MIT license, contribution rules, s
 - **The OS is a harness, not a prompt** (context engineering, in current terms): the model is interchangeable; what makes behavior reliable is the control system around it — **feedforward** elements that guide the agent before it acts (AGENTS.md, the Constitution, the specs, the role skills) and **feedback** elements that catch it after it acts (per-gate test cases, the Test-Case Gate law, and the OS's own regression evals in `docs/EVALS.md`). Improve the harness and every model you plug into it gets better; the roles themselves are context partitions worn by one agent by default — see `docs/HOW-AGENTS-USE-THIS-REPO.md` for when splitting into separate agents is actually justified.
 
 ## License & attribution
-This repo's original structure and content: free to use for personal and commercial projects; attribution appreciated when redistributing.
+© 2026 Nguyen Duc Bao. This repo's original structure and content are licensed under MIT (see `LICENSE`): free to use for personal and commercial projects; attribution appreciated when redistributing.
 External skills *linked* in the skills index keep their own authors' licenses — this repo does not copy their content.

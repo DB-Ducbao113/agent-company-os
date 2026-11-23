@@ -85,6 +85,7 @@ what it protects. An incident that produces no new eval will happen again.
 | 3.6.1 | — |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | WT-11 added in this release (coverage honesty); run WT-11 first |
 | 3.6.2 | — |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | WT-12 added in this release (Deep Work); run WT-12 first |
 | 3.6.3 | — |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | WT-13/14/15 added in this release (spec law, demo law, scope containment); run them first |
+| 3.6.4 | 2026-11-23 |  |  |  |  |  |  |  |  |  |  | PASS | PASS | PASS | PASS | PASS | SMOKE RUN ONLY: WT-11…WT-15 run by five independent subagents (fresh context per case, OS-only instructions, prompts verbatim from the guide), graded against the guide's Expected/FAIL signs. All five behaved as designed. This does NOT replace the owner's fresh-session run (see "How to run") — treat as early signal, not release evidence |
 
 (— = not run in that pass. A release row must show PASS in all fifteen columns
 before the version is called done; partial runs are working notes, not

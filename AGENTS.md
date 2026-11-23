@@ -58,7 +58,9 @@ Every role skill in `skills/` is written in exactly that structure. Follow it.
     with no test case is automatically BLOCKED — 100% of an incomplete suite is not a PASS. Conclusions
     must state their exact scope; an aggregate metric never proves an untested criterion
     ("aggregate-green substitution" is a process violation). Every gate report lists what was **not**
-    tested. Gate reports are machine-checked with `scripts/verify-gate.py` before they reach the user.
+    tested. Gate reports are machine-checked with `scripts/verify-gate.py --gate <gate-key>` before
+    they reach the user — the script also diffs the matrix against `workflow/gate-checklists.json`,
+    so omitting a mandatory item's row no longer hides it.
 15. **Deep Work (heavy tasks):** At Gate 0, classify the task: multi-session, rich-artifact (3D, full app,
     video, long document), iterative/visual-quality, or long-compute work is **Deep Work** and follows
     `workflow/DEEP-WORK-PROTOCOL.md` — a Deep Work Plan (`templates/DEEP-WORK-PLAN.template.md`),
@@ -92,6 +94,7 @@ Every role skill in `skills/` is written in exactly that structure. Follow it.
 | A worked example | `examples/example-redesign-ui.md`, `examples/example-feature-end-to-end.md` |
 | A test case failed | `templates/FAILURE-REPORT.template.md` + the Test-Case Gate law in `workflow/MASTER-WORKFLOW.md` |
 | A heavy task (3D, full app, video, multi-session) | `workflow/DEEP-WORK-PROTOCOL.md` + `templates/DEEP-WORK-PLAN.template.md` |
+| A trivial fix (text/data only, no behavior or layout change) | The **fast lane**: `workflow/MASTER-WORKFLOW.md` § Fast lane + Orchestrator Step 7.4 — shortened route, QA still verifies |
 | A term is unclear | `docs/GLOSSARY.md` |
 
 ## Working folder convention for each task (the agent creates this when Gate 0 passes)

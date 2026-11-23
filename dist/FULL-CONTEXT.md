@@ -4,7 +4,7 @@ This file concatenates the whole Agent Company OS repository into one document s
 can read it in a single fetch or upload. Rules: follow AGENTS.md first; every new task starts
 at the orchestrator-intake skill; read a role's section before acting in that role.
 
-Generated: 2026-11-22
+Generated: 2026-11-23
 
 ---
 
@@ -70,7 +70,9 @@ Every role skill in `skills/` is written in exactly that structure. Follow it.
     with no test case is automatically BLOCKED — 100% of an incomplete suite is not a PASS. Conclusions
     must state their exact scope; an aggregate metric never proves an untested criterion
     ("aggregate-green substitution" is a process violation). Every gate report lists what was **not**
-    tested. Gate reports are machine-checked with `scripts/verify-gate.py` before they reach the user.
+    tested. Gate reports are machine-checked with `scripts/verify-gate.py --gate <gate-key>` before
+    they reach the user — the script also diffs the matrix against `workflow/gate-checklists.json`,
+    so omitting a mandatory item's row no longer hides it.
 15. **Deep Work (heavy tasks):** At Gate 0, classify the task: multi-session, rich-artifact (3D, full app,
     video, long document), iterative/visual-quality, or long-compute work is **Deep Work** and follows
     `workflow/DEEP-WORK-PROTOCOL.md` — a Deep Work Plan (`templates/DEEP-WORK-PLAN.template.md`),
@@ -104,6 +106,7 @@ Every role skill in `skills/` is written in exactly that structure. Follow it.
 | A worked example | `examples/example-redesign-ui.md`, `examples/example-feature-end-to-end.md` |
 | A test case failed | `templates/FAILURE-REPORT.template.md` + the Test-Case Gate law in `workflow/MASTER-WORKFLOW.md` |
 | A heavy task (3D, full app, video, multi-session) | `workflow/DEEP-WORK-PROTOCOL.md` + `templates/DEEP-WORK-PLAN.template.md` |
+| A trivial fix (text/data only, no behavior or layout change) | The **fast lane**: `workflow/MASTER-WORKFLOW.md` § Fast lane + Orchestrator Step 7.4 — shortened route, QA still verifies |
 | A term is unclear | `docs/GLOSSARY.md` |
 
 ## Working folder convention for each task (the agent creates this when Gate 0 passes)
@@ -228,7 +231,7 @@ Every gate works test-first at the process level:
 6. **Never** skip a failing case, mark it "known issue" to proceed, weaken a test case to make it pass, or continue to the next gate "in parallel while fixing" — unless the user explicitly overrides in writing, and that override is recorded in STATUS.md with the risk accepted.
 7. **Coverage law — a verdict is only as wide as its coverage matrix.** A gate's test cases must cover **every mandatory item** of the gate (the role's gate checklist + the spec's success criteria + any standard the gate invokes — e.g. for UI work, all five interface states: normal, loading, empty, error, success). The gate report must contain a **coverage matrix** mapping each mandatory item → the test case(s) that check it → the evidence artifact → the result. A mandatory item with **no test case is automatically BLOCKED** — the gate cannot be PASS until coverage is complete or the user accepts the gap in writing in STATUS.md. Running 100% of an incomplete suite proves only the suite, never the gate.
 8. **Claim-scoping law — conclusions never exceed what was executed.** Every result claim states its scope exactly: the cases run, the environment, the dimensions covered (e.g. "40/40 assertions PASS — guest login, modal, date edit, XSS, permissions; viewports 390×844 and 1280×800; loading state not exercised"). An aggregate metric must never be presented as proof of a broader quality claim its cases did not cover. Substituting a green metric for an untested criterion is a named process violation (**aggregate-green substitution** — see the qa-tester skill's anti-patterns). Reports also carry a mandatory **"Not tested / not covered"** list; anything on it that belongs to the gate's mandatory scope blocks PASS exactly like a BLOCKED case.
-9. **Machine verification.** A gate report that follows `templates/GATE-REPORT.template.md` can be checked mechanically with `scripts/verify-gate.py <report.md>`: it validates the coverage matrix (every row has a case, an existing non-empty evidence file, and a PASS result), the not-tested list, and the status consistency, and exits non-zero on any violation. A report that fails the script is not submittable for the user's verdict, whatever its text claims.
+9. **Machine verification.** A gate report that follows `templates/GATE-REPORT.template.md` can be checked mechanically with `scripts/verify-gate.py <report.md> --gate <gate-key>`: it validates the coverage matrix (every row has a case, an existing non-empty evidence file, and a PASS result), the not-tested list, and the status consistency, and — with `--gate` — diffs the matrix against the gate's mandatory items in `workflow/gate-checklists.json`, so an item cannot be made to disappear by omitting its row. It exits non-zero on any violation. A report that fails the script is not submittable for the user's verdict, whatever its text claims.
 
 ## Spec law (complete SDD before execution)
 No execution role starts from an incomplete spec. A spec is **complete** only when all of these hold:
@@ -399,6 +402,12 @@ reproduced and hides the pipeline defect that will recur.
 
 ---
 
+# ===== GATE CHECKLISTS (JSON) — workflow/gate-checklists.json =====
+
+{"gates":{"business-analyst":{"gate":"Gate 1","required":[{"label":"Actors complete (incl. system actors)","match":["actors"]},{"label":"Business rules carry BR-xx IDs","match":["br-","business rules"]},{"label":"Acceptance criteria in Given/When/Then, testable","match":["given/when/then","acceptance criteria"]},{"label":"AC traceability US to REQ, no orphans","match":["traceab","orphan"]},{"label":"Permission matrix complete, no blank cells","match":["permission matrix"]}],"role":"Business Analyst"},"code-review":{"gate":"Gate 5 (review stage)","required":[{"label":"Reviewer is not the author","match":["reviewer"]},{"label":"Two-stage review: spec compliance before quality","match":["stage 1","two-stage","spec compliance"]},{"label":"Build/tests re-run by the reviewer","match":["re-run","rerun"]},{"label":"Findings carry label + file:line + consequence","match":["file:line","findings"]}],"role":"Code Review"},"developer":{"gate":"Gate 5","required":[{"label":"Baseline (build/tests before changes) recorded","match":["baseline"]},{"label":"Work units decomposed, executed in order","match":["work unit"]},{"label":"Bug fixes have reproducing tests","match":["reproducing"]},{"label":"Build + tests + lint run, raw output recorded","match":["build"]},{"label":"Boundary recorded (Locate & Bound)","match":["boundary","locate"]}],"role":"Developer"},"integration-engineer":{"gate":"Gate 6","required":[{"label":"Approved API contract is the version in use","match":["contract"]},{"label":"Every error code triggered and compared","match":["error code"]},{"label":"Auth checked (missing/expired token, cross-user)","match":["auth"]},{"label":"No undeclared mocks remain","match":["mock"]},{"label":"Backbone E2E flows pass on the real system","match":["e2e"]}],"role":"Integration Engineer"},"orchestrator-intake":{"gate":"Gate 0","required":[{"label":"Spec completeness verified (verify-spec passes)","match":["verify-spec","spec complete"]},{"label":"Routing decision recorded (12 questions)","match":["routing"]},{"label":"Playback confirmed by the user","match":["playback"]},{"label":"Out of Scope is specific","match":["out of scope"]},{"label":"Requirement coverage zero-drop (Unmapped: 0)","match":["unmapped"]}],"role":"Orchestrator / Intake"},"qa-tester":{"gate":"Gate 7","required":[{"label":"Traceability: every AC has a test case","match":["traceability","every ac"]},{"label":"UI state: normal","match":["ui state: normal","state: normal"]},{"label":"UI state: loading","match":["ui state: loading","state: loading"]},{"label":"UI state: empty","match":["ui state: empty","state: empty"]},{"label":"UI state: error","match":["ui state: error","state: error"]},{"label":"UI state: success","match":["ui state: success","state: success"]},{"label":"Responsive checked at spec viewports","match":["responsive"]},{"label":"Mandatory security tests run in full","match":["security test"]},{"label":"Open P0/P1 bugs = 0 at conclusion","match":["p0"]},{"label":"Fixed bugs re-verified with reproducing cases","match":["re-verif"]}],"role":"QA / Tester"},"release-devops":{"gate":"Gate 8","required":[{"label":"Release scope matches spec; QA passed","match":["release scope","qa passed"]},{"label":"Rollback plan written before deploy (incl. data/backup)","match":["rollback"]},{"label":"Staging deployed + smoke test passed","match":["staging"]},{"label":"Production smoke test passed on the real URL","match":["smoke"]},{"label":"Post-release monitoring window passed","match":["monitoring"]}],"role":"Release / DevOps"},"security-engineer":{"gate":"Gate 4","required":[{"label":"Data flow drawn, trust boundaries marked","match":["trust boundar","data flow"]},{"label":"STRIDE coverage, all 6 groups","match":["stride"]},{"label":"Permission matrix (actor x action x data)","match":["permission matrix"]},{"label":"SEC-REQs numbered, traced to QA tests","match":["sec-req"]},{"label":"Mandatory security test list handed to QA","match":["security test list"]}],"role":"Security Engineer"},"solution-architect":{"gate":"Gate 2","required":[{"label":"Current-state survey with path evidence","match":["current-state","survey"]},{"label":"Module map: New / Modified / Do Not Touch","match":["module map","do not touch"]},{"label":"API contract complete (auth, validation, success + errors)","match":["contract"]},{"label":"Error flow documented, not only happy path","match":["error flow"]},{"label":"ADR for hard-to-reverse decisions","match":["adr"]}],"role":"Solution Architect"},"ui-ux-design":{"gate":"Gate 3","required":[{"label":"Research table (real products reviewed)","match":["research"]},{"label":"Demo checkpoint approved by the user","match":["demo"]},{"label":"All 5 UI states designed per screen","match":["5-state","five states","ui states"]},{"label":"Self-audit recorded (heuristics + WCAG)","match":["self-audit","wcag"]}],"role":"UI/UX Design"}},"note":"Machine-readable mandatory coverage items per gate, condensed from each role's SKILL.md §9 gate checklist. scripts/verify-gate.py --gate <key> diffs a gate report's coverage matrix against the list for that gate: a required item with no matching matrix row is a violation, so a matrix can no longer pass by simply omitting an inconvenient item. Matching is case-insensitive substring: a matrix row covers an item when its item cell contains any of the item's match strings. Keep labels aligned with the role checklists when either changes.","version":"3.6.4"}
+
+---
+
 # ===== ROLE CHAIN — workflow/ROLE-CHAIN.md =====
 
 # ROLE CHAIN — How work circulates from role to role
@@ -483,7 +492,7 @@ reproduced and hides the pipeline defect that will recur.
 name: business-analyst
 description: Turn an approved Gate 0 spec into precise, testable business requirements. Use for requirements analysis, product briefs, PRDs, user stories, acceptance criteria, business rules, state models, permission matrices, and prioritization — whenever business logic is ambiguous, multi-actor, stateful, or involves money, quotas, approvals, or workflows. Follows BABOK v3, ISO 29148, INVEST, MoSCoW, and Given/When/Then (BDD/Gherkin). Produces 01-ba.md that QA can test line-by-line. Never chooses technology, architecture, UI layout, or database design. Keywords: BA, requirements, user story, acceptance criteria, PRD, business rules, use case, state machine, MoSCoW.
 license: MIT
-metadata: {version: "3.6.3"}
+metadata: {version: "3.6.4"}
 ---
 
 # Business Analyst — Gate 1
@@ -1031,7 +1040,7 @@ A re-eval that misses the threshold is a failed gate, handled like any other: Fa
 name: code-review
 description: Independent code review of a diff, branch, or pull request before merge — never review your own code. Use when asked to review changes, approve a PR, check work against spec and API contract, or find defects, security-sensitive patterns, and missing tests in new code. Reviews in the fixed Google order (design, functionality, complexity, tests, naming, comments, style), labels every finding by severity ([BLOCKER], [SHOULD FIX], [NIT]), and ends with an explicit APPROVE or REQUEST CHANGES verdict backed by evidence. Triggers: "code review", "review PR", "review code", "review diff", "approve".
 license: MIT
-metadata: {version: "3.6.3"}
+metadata: {version: "3.6.4"}
 ---
 
 # Code Review — Inside Gate 5 (an independent reviewer, not the author)
@@ -1607,7 +1616,7 @@ Two closing rules:
 name: developer
 description: Implement features and bug fixes exactly to spec, architecture, design, and API contract, for frontend and backend. Use for coding tasks after the relevant gates pass — building screens and components, implementing APIs and business logic, data access and migrations, and fixing bugs with a reproduced test first. Works in small vertical slices, test-first where practical (TDD red-green-refactor), follows the existing codebase conventions and design system, and reports raw verifiable evidence (commands run, logs, screenshots) instead of claiming success. Triggers: "implement", "code", "build feature", "fix bug", "frontend", "backend", "API". Never redesigns, never changes contracts or business rules unilaterally, never reviews its own code.
 license: MIT
-metadata: {version: "3.6.3"}
+metadata: {version: "3.6.4"}
 ---
 
 # Developer (FE / BE) — Gate 5
@@ -2214,7 +2223,7 @@ right, not a failure.
 name: integration-engineer
 description: Verify that separately built parts actually work together against the agreed API contract. Use after frontend and backend (or a third-party integration) are built and before QA: field-by-field contract verification including error cases, end-to-end backbone flows on the real running system, honest mock inventory, and environment checks (env vars, CORS, timezone, region). Triggers: integration, contract test, API mismatch, FE-BE integration, E2E backbone check, mock inventory, deviation log. A page that merely renders, or a bare HTTP 200, never counts as integrated.
 license: MIT
-metadata: {version: "3.6.3"}
+metadata: {version: "3.6.4"}
 ---
 
 # Integration Engineer — Gate 6
@@ -2881,7 +2890,7 @@ Run before go-live; every "unknown" is a launch blocker for money/auth paths.
 name: orchestrator-intake
 description: Entry point for EVERY new task. Use when a user gives a new, brief, or vague request — "build X", "redesign the UI", "add a feature", "fix this", a feature idea, a redesign, a bug report, or any work request — before any analysis, design, planning, or code. Clarifies intent with targeted questions (never guesses), confirms understanding via playback, writes a Spec-Driven Development spec with EARS requirements and recorded clarifications, and routes the work to the right specialist role-skills (BA, architect, UI/UX, security, developer, integration, QA, release) using a 12-question decision tree. Keywords: intake, clarify, clarification questions, spec, SDD, routing, triage, gate 0, new task, vague request.
 license: MIT
-metadata: {version: "3.6.3"}
+metadata: {version: "3.6.4"}
 ---
 
 # Orchestrator / Intake — Gate 0
@@ -3468,7 +3477,7 @@ A summary-style intake would likely keep S-01/S-02 and lose S-05 and S-07 — ex
 name: qa-tester
 description: Independent testing against acceptance criteria. Use to design test cases with ISTQB techniques (equivalence partitioning, boundary value analysis, decision tables, state transition), build an AC-to-test traceability matrix, reproduce bugs before fixes, run regression after fixes, and execute mandatory security test cases handed over by the security role. Triggers: QA, test case, testing, traceability, regression, bug report, severity. Testing starts from requirements, not from the finished code, and the tester never approves their own team's implementation.
 license: MIT
-metadata: {version: "3.6.3"}
+metadata: {version: "3.6.4"}
 ---
 
 # QA / Tester — Gate 7
@@ -4167,7 +4176,7 @@ AI generation is now a normal source of both production code and test code. The 
 name: release-devops
 description: Ship approved work safely. Use for versioning (SemVer), changelogs, release notes, deployment checklists, environment and secret handling, staging-then-production rollout, smoke tests on the real deployed URL, post-release monitoring, incident response, and rollback plans written before deploy. Triggers: release, deploy, version, changelog, rollback, smoke test, production. A release is not done when it deploys — it is done when it is verified live, monitored, and can still be rolled back.
 license: MIT
-metadata: {version: "3.6.3"}
+metadata: {version: "3.6.4"}
 ---
 
 # Release / DevOps — Gate 8
@@ -5105,7 +5114,7 @@ Run at the release gate; any unchecked box is either fixed or converted into a n
 name: security-engineer
 description: Security engineering for software tasks: threat modeling, security requirements, and security review before and after code. Use whenever a task touches authentication, login, authorization, permissions, roles, personal or sensitive data, money, payments, billing, file uploads, secrets, API keys, tokens, sessions, cryptography, third-party integrations, webhooks, or public APIs. Applies OWASP Top 10 (2025), OWASP ASVS 5.0.0, OWASP API Security (BOLA/IDOR), and STRIDE threat modeling; produces a permission matrix and hands mandatory security test cases to QA. Triggers: "security", "threat model", "OWASP", "permissions", "auth", "login", "payment", "secret", "vulnerability", "security audit". Mandatory whenever routing flags it — never skippable for speed.
 license: MIT
-metadata: {version: "3.6.3"}
+metadata: {version: "3.6.4"}
 ---
 
 # Security Engineer — Gate 4 (before code) + Re-Check After Integration
@@ -5786,7 +5795,7 @@ When two profiles collide (e.g. a small team shipping payments), the higher dept
 name: solution-architect
 description: Design the technical structure of a feature or system before any code is written. Use when a task changes system structure, modules, layout/component systems, routing, state management, APIs, integrations, or data models; when an API contract must be designed contract-first; when an existing architecture or design system must be complied with; or when a significant technical decision needs an Architecture Decision Record (ADR). Produces C4 diagrams (levels 1-2 by default), a signed API contract including error responses and error codes, data models with migration safety, and compliance boundaries for UI/UX and developers. Always inspects the real existing codebase and all relevant branches first; never claims something is absent without checking. Keywords: architecture, C4, ADR, API contract, OpenAPI, system design, data model, migration, contract-first.
 license: MIT
-metadata: {version: "3.6.3"}
+metadata: {version: "3.6.4"}
 ---
 
 # Solution Architect — Gate 2
@@ -6323,7 +6332,7 @@ Rule: an NFR without a number is recorded as an `[ASSUMPTION]` together with the
 name: ui-ux-design
 description: Design, redesign, and review user interfaces with real design intelligence instead of generic AI defaults. Use whenever a task changes how something looks, feels, moves, or is interacted with — new screens, UI redesign, components, design systems, color palettes, typography, layout, spacing, charts, forms, icons, motion/animation, dark mode, responsive behavior, accessibility or WCAG review, and UI polish. Triggers: "design", "redesign", "UI", "UX", "make it look better", "review UI", "accessibility", "design system". Research real shipped products first, design layout before detail, cover all 5 UI states, run an anti-AI-slop audit, and respect the project's own design system and brand above outside inspiration.
 license: MIT
-metadata: {version: "3.6.3"}
+metadata: {version: "3.6.4"}
 ---
 
 # UI/UX Design — Gate 3
@@ -7268,7 +7277,7 @@ Gate test cases: Total: [N] · PASS: [N] · FAIL: [N] · BLOCKED: [N]
 ## 9. Status
 NOT STARTED / IN PROGRESS / AWAITING APPROVAL / COMPLETE
 
-**Rules: never mark COMPLETE unless every condition in §7 is met, every coverage-matrix row in §4 is PASS, and §5 holds no unaccepted mandatory gap.** Before requesting the user's verdict, run `python3 scripts/verify-gate.py <this-report.md>` — a report the script rejects is not submittable, whatever its text claims. This status is the role's own report; the gate verdict itself (PASS / REWORK / STOP) belongs to the user and is recorded in STATUS.md by the Orchestrator.
+**Rules: never mark COMPLETE unless every condition in §7 is met, every coverage-matrix row in §4 is PASS, and §5 holds no unaccepted mandatory gap.** Before requesting the user's verdict, run `python3 scripts/verify-gate.py <this-report.md> --gate <gate-key>` (keys in `workflow/gate-checklists.json`) — a report the script rejects is not submittable, whatever its text claims. This status is the role's own report; the gate verdict itself (PASS / REWORK / STOP) belongs to the user and is recorded in STATUS.md by the Orchestrator.
 
 
 ---

@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """verify-gate.py — mechanical checker for GATE-REPORT files.
 
-Usage:  python3 scripts/verify-gate.py <report.md>
+Usage:  python3 scripts/verify-gate.py <report.md> [--gate <gate-key>]
+        gate keys: orchestrator-intake, business-analyst, solution-architect,
+        ui-ux-design, security-engineer, developer, code-review,
+        integration-engineer, qa-tester, release-devops
 
 A gate report (templates/GATE-REPORT.template.md) is only submittable for the
 user's verdict when this script exits 0. It enforces the Coverage law and the
@@ -16,14 +19,18 @@ Claim-scoping law (workflow/MASTER-WORKFLOW.md, Test-Case Gate law §7–9):
      marked [ACCEPTED GAP] (user accepted it in writing) or [OUT OF SCOPE].
   6. The §3 tally, when filled with real numbers, shows FAIL: 0 and BLOCKED: 0.
 
-What it cannot check: whether the matrix lists ALL mandatory items — that set
-comes from the role's gate checklist and the spec, and is confirmed by the user
-(or CI diffing the matrix against the checklist). The script makes everything
-the report DOES declare verifiable; the laws make omissions a visible violation.
+With `--gate <key>`, the script ALSO diffs the matrix against the mandatory
+items for that gate in `workflow/gate-checklists.json`: a required item with
+no matching matrix row is a violation, so a matrix can no longer pass by
+omitting an inconvenient item. Without `--gate`, the script verifies only
+what the report declares (plus the laws above) — always pass the gate key
+when one applies. Depth and truth of the declared evidence remain for the
+checker roles and the user.
 
 Exit codes: 0 = submittable · 1 = violations found · 2 = usage/file error.
 Pure standard library; no network; deterministic.
 """
+import json
 import os
 import re
 import sys
@@ -68,10 +75,20 @@ def table_rows(sec):
 
 
 def main(argv):
-    if len(argv) != 2:
+    args = argv[1:]
+    gate_key = None
+    if "--gate" in args:
+        i = args.index("--gate")
+        if i + 1 >= len(args):
+            print("ERROR: --gate needs a gate key (see usage).")
+            return 2
+        gate_key = args[i + 1]
+        args = args[:i] + args[i + 2:]
+    if len(args) != 1:
         print(__doc__.splitlines()[2])
+        print(__doc__.splitlines()[3])
         return 2
-    path = argv[1]
+    path = args[0]
     if not os.path.isfile(path):
         print(f"ERROR: report not found: {path}")
         return 2
@@ -123,6 +140,30 @@ def main(argv):
                     problems.append(f"§4 '{label}': evidence file is empty: {ev}")
             if result.strip().upper() != "PASS":
                 problems.append(f"§4 '{label}': result is '{result or '(empty)'}', not PASS — the gate cannot be PASS.")
+
+    # --- checklist diff (--gate) ---------------------------------------------
+    if gate_key:
+        cl_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "workflow", "gate-checklists.json")
+        if not os.path.isfile(cl_path):
+            cl_path = os.path.join(os.getcwd(), "workflow", "gate-checklists.json")
+        if not os.path.isfile(cl_path):
+            problems.append(f"--gate {gate_key}: checklist file not found (workflow/gate-checklists.json).")
+        else:
+            gates = json.load(open(cl_path, encoding="utf-8")).get("gates", {})
+            if gate_key not in gates:
+                print(f"ERROR: unknown gate key '{gate_key}'. Known: {', '.join(sorted(gates))}")
+                return 2
+            matrix_items = []
+            if cov is not None:
+                matrix_items = [r[0].lower() for r in table_rows(cov) if r]
+            missing = 0
+            for req in gates[gate_key].get("required", []):
+                pats = [p.lower() for p in req.get("match", [])]
+                if not any(any(p in item for p in pats) for item in matrix_items):
+                    problems.append(f"Checklist diff ({gate_key}): mandatory item MISSING from coverage matrix: {req.get('label')}")
+                    missing += 1
+            if not missing:
+                oks.append(f"Checklist diff ({gate_key}): all mandatory items present in the matrix.")
 
     # --- §5 not tested ----------------------------------------------------------
     nt = section(text, r"^##\s*5\..*[Nn]ot tested")

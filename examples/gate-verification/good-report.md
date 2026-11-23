@@ -10,7 +10,7 @@ Verify the guest login screen against its acceptance criteria, including all fiv
 ## 3. Verification results
 Browser suite: 40/40 assertions PASS — scope: guest login, modal behavior, date edit, XSS escaping, edit permissions; viewports 390×844 and 1280×800. State checks below were executed separately, including a forced slow-network pass for the loading state.
 
-Gate test cases: Total: 6 · PASS: 6 · FAIL: 0 · BLOCKED: 0
+Gate test cases: Total: 10 · PASS: 10 · FAIL: 0 · BLOCKED: 0
 
 | ID | Result (PASS / FAIL / BLOCKED) | Evidence |
 |---|---|---|
@@ -20,6 +20,10 @@ Gate test cases: Total: 6 · PASS: 6 · FAIL: 0 · BLOCKED: 0
 | TC-07-04 | PASS | evidence/error-state.log |
 | TC-07-05 | PASS | evidence/success-state.log |
 | TC-07-06 | PASS | evidence/responsive-2vp.log |
+| TC-07-07 | PASS | evidence/traceability.log |
+| TC-07-08 | PASS | evidence/security-tests.log |
+| TC-07-09 | PASS | evidence/p0p1-zero.log |
+| TC-07-10 | PASS | evidence/reverification.log |
 
 ## 4. Coverage matrix (mandatory)
 
@@ -31,6 +35,10 @@ Gate test cases: Total: 6 · PASS: 6 · FAIL: 0 · BLOCKED: 0
 | UI state: error | TC-07-04 | evidence/error-state.log | PASS |
 | UI state: success | TC-07-05 | evidence/success-state.log | PASS |
 | Responsive: no horizontal overflow at 390×844 and 1280×800 | TC-07-06 | evidence/responsive-2vp.log | PASS |
+| Traceability: every AC has a test case | TC-07-07 | evidence/traceability.log | PASS |
+| Mandatory security tests run in full | TC-07-08 | evidence/security-tests.log | PASS |
+| Open P0/P1 bugs = 0 at conclusion | TC-07-09 | evidence/p0p1-zero.log | PASS |
+| Fixed bugs re-verified with reproducing cases | TC-07-10 | evidence/reverification.log | PASS |
 
 ## 5. Not tested / not covered (mandatory)
 None.

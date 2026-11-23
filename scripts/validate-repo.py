@@ -1,0 +1,127 @@
+#!/usr/bin/env python3
+"""validate-repo.py — structural validation of this repository.
+
+Usage:  python3 scripts/validate-repo.py   (run from anywhere; repo root is
+        resolved from this script's location)
+
+Checks (all mechanical, all must pass):
+  1. Every skills/<name>/SKILL.md: frontmatter `name` equals the folder name;
+     `description` is present and <= 1024 characters; `license` present;
+     `metadata.version` equals the marketplace version; body < 500 lines;
+     at least 8 gate test-case rows (TC-).
+  2. .claude-plugin/marketplace.json parses and its version equals the
+     latest CHANGELOG.md entry version.
+  3. workflow/gate-checklists.json parses and has an entry for every skill.
+  4. No Vietnamese text anywhere in .md/.json/.py files (the repo is
+     English-only; the single allowed exception is the quoted UI label in
+     chat/CHATGPT-SETUP.md).
+
+Exit codes: 0 = valid · 1 = violations · 2 = usage error.
+Pure standard library; run by CI (.github/workflows/ci.yml) on every push.
+"""
+import json
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+VN = re.compile(r"[\u0102\u0103\u0110\u0111\u01a0\u01a1\u01af\u01b0\u1ea0-\u1ef9]")
+
+
+def frontmatter(text):
+    if not text.startswith("---"):
+        return {}
+    end = text.find("\n---", 3)
+    if end == -1:
+        return {}
+    fm = {}
+    for ln in text[3:end].splitlines():
+        m = re.match(r"^([A-Za-z_-]+):\s*(.*)$", ln)
+        if m:
+            fm[m.group(1)] = m.group(2).strip().strip('"')
+    return fm
+
+
+def main():
+    problems, oks = [], []
+
+    mp_path = os.path.join(ROOT, ".claude-plugin", "marketplace.json")
+    try:
+        mp_version = json.load(open(mp_path, encoding="utf-8"))["metadata"]["version"]
+    except Exception as e:
+        print(f"ERROR: cannot read marketplace version: {e}")
+        return 2
+
+    changelog = open(os.path.join(ROOT, "CHANGELOG.md"), encoding="utf-8").read()
+    m = re.search(r"^## \[(\d+\.\d+\.\d+)\]", changelog, re.M)
+    if not m:
+        problems.append("CHANGELOG.md: no '## [x.y.z]' release heading found.")
+    elif m.group(1) != mp_version:
+        problems.append(f"Version drift: CHANGELOG latest is {m.group(1)}, marketplace is {mp_version}.")
+
+    skills_dir = os.path.join(ROOT, "skills")
+    skill_names = sorted(d for d in os.listdir(skills_dir) if os.path.isdir(os.path.join(skills_dir, d)))
+    for name in skill_names:
+        p = os.path.join(skills_dir, name, "SKILL.md")
+        t = open(p, encoding="utf-8").read()
+        fm = frontmatter(t)
+        if fm.get("name") != name:
+            problems.append(f"{name}: frontmatter name '{fm.get('name')}' != folder name.")
+        desc = fm.get("description", "")
+        if not desc:
+            problems.append(f"{name}: description missing.")
+        elif len(desc) > 1024:
+            problems.append(f"{name}: description is {len(desc)} chars (> 1024).")
+        if "license" not in fm:
+            problems.append(f"{name}: license missing from frontmatter.")
+        if f'version: "{mp_version}"' not in t:
+            problems.append(f"{name}: metadata version != marketplace version {mp_version}.")
+        lines = t.count("\n") + 1
+        if lines >= 500:
+            problems.append(f"{name}: body is {lines} lines (>= 500).")
+        tcs = len(re.findall(r"\| TC-\d", t))
+        if tcs < 8:
+            problems.append(f"{name}: only {tcs} gate test-case rows (< 8).")
+    if not problems:
+        oks.append(f"{len(skill_names)} skills valid at version {mp_version}.")
+
+    cl_path = os.path.join(ROOT, "workflow", "gate-checklists.json")
+    try:
+        gates = json.load(open(cl_path, encoding="utf-8")).get("gates", {})
+        for name in skill_names:
+            if name not in gates:
+                problems.append(f"gate-checklists.json: no entry for skill '{name}'.")
+            elif not gates[name].get("required"):
+                problems.append(f"gate-checklists.json: '{name}' has no required items.")
+        if not problems:
+            oks.append("gate-checklists.json covers every skill.")
+    except Exception as e:
+        problems.append(f"gate-checklists.json does not parse: {e}")
+
+    for r, _, files in os.walk(ROOT):
+        if ".git" in r or "dist" in r.split(os.sep):
+            continue
+        for f in files:
+            if f.endswith((".md", ".json", ".py")):
+                p = os.path.join(r, f)
+                rel = os.path.relpath(p, ROOT)
+                if rel == os.path.join("chat", "CHATGPT-SETUP.md"):
+                    continue
+                if VN.search(open(p, encoding="utf-8", errors="ignore").read()):
+                    problems.append(f"Vietnamese text found in {rel} (repo is English-only).")
+    if not problems:
+        oks.append("No Vietnamese text outside the one allowed exception.")
+
+    for o in oks:
+        print(f"  OK   {o}")
+    for p in problems:
+        print(f"  FAIL {p}")
+    if problems:
+        print(f"VALIDATE-REPO: FAIL — {len(problems)} violation(s).")
+        return 1
+    print("VALIDATE-REPO: PASS — structure, versions, checklists and language all consistent.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
