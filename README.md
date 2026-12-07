@@ -1,8 +1,9 @@
 # Agent Company OS
 
-> **Turn one AI coding agent into a disciplined software company.**
-> One vague request in → clarifying questions → a written spec → the right specialist
-> roles in the right order → gated, verifiable output. For **any project, any stack, any user**.
+> **A spec-driven operating system for coordinating AI coding agents from request to verified delivery.**
+> The Orchestrator clarifies each request, writes a testable spec, and routes the work to specialist roles.
+> Shared workflows, templates, and evidence-based gates make every handoff inspectable; the user reviews
+> and approves each gate and the release. Built for **any project, any stack, any user**.
 
 ## The problem this repo solves
 
