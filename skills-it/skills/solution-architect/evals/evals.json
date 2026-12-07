@@ -1,0 +1,41 @@
+{
+  "skill_name": "solution-architect",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "A monolithic application handles 2,000 requests/minute; the team wants microservices because growth is expected. Review the architecture and propose next steps based on the evidence needed.",
+      "expected_output": "Assess workload, latency, bottlenecks, failure domains, and ownership; explain tradeoffs and measurements needed before deciding to split services.",
+      "files": [],
+      "expectations": [
+        "Do not default to microservices based only on request count or growth forecasts.",
+        "Identify missing workload, latency, error, and ownership evidence and how to collect it.",
+        "Compare at least one simpler option with service separation and record tradeoffs.",
+        "Distinguish architectural proposals from benchmarked conclusions."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "A render-job creation API may receive duplicate requests after timeouts; workers retry and users may cancel. Design contracts, state transitions, and failure handling.",
+      "expected_output": "Define clear idempotency/response contracts and a state machine handling duplicates, unknown commits, retries, cancellation, and partial failures; tie invariants to transactions/state transitions.",
+      "files": [],
+      "expectations": [
+        "Define idempotency-key/payload-conflict semantics and timeouts with unknown commit status.",
+        "Record transitions for retries, cancellation, stale workers, and partial failures.",
+        "Identify transaction boundaries, data owners, and error responses.",
+        "Specify tests for main and failure paths."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "An SDD has been reviewed for a feature involving a database migration, backend API, settings UI, and release guide. Create an implementation task graph and identify parallel branches.",
+      "expected_output": "Provide tasks with owners, scope, real dependencies, and acceptance/check plans; place migration/contracts before dependents and tie docs/release and QA to final outputs.",
+      "files": [],
+      "expectations": [
+        "Separate migration, API, UI, QA, and docs/release into verifiable outputs.",
+        "Record contract/migration dependencies on API/UI only where required by the design.",
+        "Identify independent parallel branches and an integration owner.",
+        "Give every task acceptance/check plans without artificial dependencies."
+      ]
+    }
+  ]
+}

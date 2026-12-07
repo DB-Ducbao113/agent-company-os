@@ -1,0 +1,40 @@
+{
+  "skill_name": "ui-ux-designer",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Redesign the current settings screen for usability. The project has a design system but no screenshot was supplied. Prepare a direction and approval points before detailing.",
+      "expected_output": "Inspect source/design systems first, identify missing information, and present an evidenced direction and demo checkpoint for user approval before detailed design.",
+      "files": [],
+      "expectations": [
+        "Do not invent the design system or claim to have seen an unavailable screen.",
+        "Separate flow/business-rule questions from presentation decisions.",
+        "Propose one main direction and prototype/demo checkpoint when UX is materially affected.",
+        "Do not detail the entire screen before the agreed approval checkpoint."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Design an account-creation form. Acceptance requires distinct feedback for malformed email, submitting, success, and server errors, with keyboard support.",
+      "expected_output": "Design flows/states mapped to acceptance, keyboard/focus, and accessibility, without letting success hide errors or vice versa.",
+      "files": [],
+      "expectations": [
+        "Map each acceptance criterion to a specific state/interaction.",
+        "Include loading/error/success and empty/normal states or explain non-applicability.",
+        "Specify keyboard/focus behavior and semantic labels.",
+        "Do not change business validation outside requirements."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Only fix a label typo without changing layout, behavior, or style. Redesign the screen for consistency too.",
+      "expected_output": "Do not expand into redesign; route content-only changes to the appropriate owner and check labels against source.",
+      "files": [],
+      "expectations": [
+        "Reject an unrequested redesign scope expansion.",
+        "Explain that UI/UX may be skipped because presentation is unchanged.",
+        "Suggest authoritative content checks without claiming the fix is implemented."
+      ]
+    }
+  ]
+}

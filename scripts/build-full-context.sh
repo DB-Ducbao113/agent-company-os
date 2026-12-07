@@ -16,7 +16,7 @@ add() { # add <title> <file>
 {
   echo "# AGENT COMPANY OS — FULL CONTEXT (single-file edition)"
   echo ""
-  echo "This file concatenates the whole Agent Company OS repository into one document so a chat AI"
+  echo "This file concatenates the canonical Agent Company OS roles and workflow so a chat AI"
   echo "can read it in a single fetch or upload. Rules: follow AGENTS.md first; every new task starts"
   echo "at the orchestrator-intake skill; read a role's section before acting in that role."
   echo ""

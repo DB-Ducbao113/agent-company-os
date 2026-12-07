@@ -1,0 +1,214 @@
+[
+  {
+    "source": {
+      "label": "Brembo: ventilation des freins",
+      "pageUrl": "https://www.brembo.com/en/motorsport/formula1/ventilation-holes",
+      "assetUrl": "https://brem-p-001.sitecorecontenthub.cloud/api/public/content/7ec2c7ebf9fc4f5f980aa07e8a229ec2?v=a10e163e",
+      "usage": "Brembo | Reference locale",
+      "view": "ventilation des freins"
+    },
+    "finalUrl": "https://brem-p-001.sitecorecontenthub.cloud/api/public/content/7ec2c7ebf9fc4f5f980aa07e8a229ec2?v=a10e163e",
+    "contentType": "image/jpeg",
+    "width": 4000,
+    "height": 1784,
+    "format": "JPEG",
+    "orientation": 1,
+    "bytes": 7099894,
+    "sha256": "7a06324cbaa82bcf7a416daafc2ad17561f1d4a4581d2a191a9244b124236ee0",
+    "file": "7a06324cbaa82bcf7a416daafc2ad17561f1d4a4581d2a191a9244b124236ee0.jpeg",
+    "purpose": "Vehicle and event context"
+  },
+  {
+    "source": {
+      "label": "Sauber C30: wheel corner",
+      "pageUrl": "https://commons.wikimedia.org/wiki/File:2011_Canadian_GP_Sauber_brakes.jpg",
+      "assetUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cb/2011_Canadian_GP_Sauber_brakes.jpg",
+      "usage": "Mark McArdle | CC BY-SA 2.0",
+      "view": "wheel corner"
+    },
+    "originalDownload": "HTTP Error 403: Forbidden",
+    "finalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/2011_Canadian_GP_Sauber_brakes.jpg/960px-2011_Canadian_GP_Sauber_brakes.jpg",
+    "contentType": "image/jpeg",
+    "width": 960,
+    "height": 640,
+    "format": "JPEG",
+    "bytes": 128209,
+    "sha256": "4b4f806de1bd795587f97c2f859591606349385565dcd5a5418a35899f63cb86",
+    "file": "sauber-wheel-preview.jpg",
+    "version": "Publisher preview",
+    "purpose": "Local geometry reference"
+  },
+  {
+    "source": {
+      "label": "Toyota TF103: rotor",
+      "pageUrl": "https://commons.wikimedia.org/wiki/File:Toyota_TF103_Front_Brake_Disc_01.JPG",
+      "assetUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Toyota_TF103_Front_Brake_Disc_01.JPG",
+      "usage": "Hatsukari715 | Public domain",
+      "view": "rotor"
+    },
+    "originalDownload": "HTTP Error 403: Forbidden",
+    "finalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Toyota_TF103_Front_Brake_Disc_01.JPG/960px-Toyota_TF103_Front_Brake_Disc_01.JPG",
+    "contentType": "image/jpeg",
+    "width": 960,
+    "height": 889,
+    "format": "JPEG",
+    "bytes": 235170,
+    "sha256": "6086de22340df488d9fc7c699ddb656c78fc6c1bd985b6950fc7aad5831f3de9",
+    "file": "toyota-rotor-preview.jpg",
+    "version": "Publisher preview",
+    "purpose": "Local geometry reference"
+  },
+  {
+    "source": {
+      "label": "McLaren MP4-14: exploded wheel corner",
+      "pageUrl": "https://commons.wikimedia.org/wiki/File:McLaren_MP4-14_(exploded_view)_front_brake_Mercedes-Benz_Museum.jpg",
+      "assetUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f4/McLaren_MP4-14_%28exploded_view%29_front_brake_Mercedes-Benz_Museum.jpg",
+      "usage": "Morio | CC BY-SA 3.0",
+      "view": "exploded wheel corner"
+    },
+    "originalDownload": "HTTP Error 403: Forbidden",
+    "finalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/McLaren_MP4-14_%28exploded_view%29_front_brake_Mercedes-Benz_Museum.jpg/960px-McLaren_MP4-14_%28exploded_view%29_front_brake_Mercedes-Benz_Museum.jpg",
+    "contentType": "image/jpeg",
+    "width": 960,
+    "height": 640,
+    "format": "JPEG",
+    "bytes": 116702,
+    "sha256": "ec387319d4b313470de845fd66185ad4d15bfd4626a73b52dfd32655cce52f26",
+    "file": "mclaren-brake-preview.jpg",
+    "version": "Publisher preview",
+    "purpose": "Local geometry reference"
+  },
+  {
+    "source": {
+      "label": "Honda: compact V6 assembly top",
+      "pageUrl": "https://global.honda/en/POWEREDbyHONDA/2021_ra621h/",
+      "assetUrl": "https://global.honda/en/POWEREDbyHONDA/2021_ra621h/img/main.jpg",
+      "usage": "Honda | Reference locale",
+      "view": "compact V6 assembly top"
+    },
+    "finalUrl": "https://global.honda/en/POWEREDbyHONDA/2021_ra621h/img/main.jpg",
+    "contentType": "image/jpeg",
+    "width": 1320,
+    "height": 880,
+    "format": "JPEG",
+    "orientation": 1,
+    "bytes": 211282,
+    "sha256": "61ad1f657801c0d8063e51dfcdff7cf19209c9348b9b79b88632727c1620d50f",
+    "file": "61ad1f657801c0d8063e51dfcdff7cf19209c9348b9b79b88632727c1620d50f.jpeg",
+    "purpose": "Local geometry reference"
+  },
+  {
+    "source": {
+      "label": "Audi: AFR 26 Hybrid infographic",
+      "pageUrl": "https://www.audi.com/en/images/detail/audi-f1-power-unit-129002",
+      "assetUrl": "https://uploads.audi.com/system/production/media/129002/images_file_en/8212f582969b96c2e198106da5f92f22e9eabe2c/A251802_web_2880.png?1770905838",
+      "usage": "Audi | Reference locale",
+      "view": "AFR 26 Hybrid infographic"
+    },
+    "finalUrl": "https://uploads.audi.com/system/production/media/129002/images_file_en/8212f582969b96c2e198106da5f92f22e9eabe2c/A251802_web_2880.png?1770905838",
+    "contentType": "image/png",
+    "width": 2560,
+    "height": 1440,
+    "format": "PNG",
+    "orientation": 1,
+    "bytes": 3436028,
+    "sha256": "9549984e947e9591d342e7569e9615d4cbdbfb9998b6b44db4525190e1381430",
+    "file": "9549984e947e9591d342e7569e9615d4cbdbfb9998b6b44db4525190e1381430.png",
+    "purpose": "2026 hybrid architecture"
+  },
+  {
+    "source": {
+      "label": "Honda V6 power unit: figure 01",
+      "pageUrl": "https://global.honda/en/tech/motorsports/Formula-1/Powertrain_V6_power_unit/",
+      "assetUrl": "https://global.honda/en/tech/motorsports/Formula-1/Powertrain_V6_power_unit/images/01.webp",
+      "usage": "Honda | Reference locale",
+      "view": "figure 01"
+    },
+    "finalUrl": "https://global.honda/en/tech/motorsports/Formula-1/Powertrain_V6_power_unit/images/01.webp",
+    "contentType": "image/webp",
+    "width": 920,
+    "height": 648,
+    "format": "WEBP",
+    "orientation": 1,
+    "bytes": 112174,
+    "sha256": "a74526b718aa9150c7e5e04805b8d2b0a161fddb299a25b3e1734819e8ec02bc",
+    "file": "a74526b718aa9150c7e5e04805b8d2b0a161fddb299a25b3e1734819e8ec02bc.webp",
+    "purpose": "Local geometry reference"
+  },
+  {
+    "source": {
+      "label": "Honda V6 power unit: figure 24",
+      "pageUrl": "https://global.honda/en/tech/motorsports/Formula-1/Powertrain_V6_power_unit/",
+      "assetUrl": "https://global.honda/en/tech/motorsports/Formula-1/Powertrain_V6_power_unit/images/24.webp",
+      "usage": "Honda | Reference locale",
+      "view": "figure 24"
+    },
+    "finalUrl": "https://global.honda/en/tech/motorsports/Formula-1/Powertrain_V6_power_unit/images/24.webp",
+    "contentType": "image/webp",
+    "width": 900,
+    "height": 600,
+    "format": "WEBP",
+    "orientation": 1,
+    "bytes": 117854,
+    "sha256": "d037f56c649a8c2f83d74c8baaaad4cef1cceeeca9dd71fb445e88383884dc06",
+    "file": "d037f56c649a8c2f83d74c8baaaad4cef1cceeeca9dd71fb445e88383884dc06.webp",
+    "purpose": "Local geometry reference"
+  },
+  {
+    "source": {
+      "label": "Honda V6 power unit: figure 25",
+      "pageUrl": "https://global.honda/en/tech/motorsports/Formula-1/Powertrain_V6_power_unit/",
+      "assetUrl": "https://global.honda/en/tech/motorsports/Formula-1/Powertrain_V6_power_unit/images/25.webp",
+      "usage": "Honda | Reference locale",
+      "view": "figure 25"
+    },
+    "finalUrl": "https://global.honda/en/tech/motorsports/Formula-1/Powertrain_V6_power_unit/images/25.webp",
+    "contentType": "image/webp",
+    "width": 900,
+    "height": 600,
+    "format": "WEBP",
+    "orientation": 1,
+    "bytes": 126772,
+    "sha256": "40027451f8e132619a82bd4052527f9295d8b63a63a77c70e8261ea1a69fa0dc",
+    "file": "40027451f8e132619a82bd4052527f9295d8b63a63a77c70e8261ea1a69fa0dc.webp",
+    "purpose": "Vehicle and event context"
+  },
+  {
+    "source": {
+      "label": "Honda V6 power unit: figure 26",
+      "pageUrl": "https://global.honda/en/tech/motorsports/Formula-1/Powertrain_V6_power_unit/",
+      "assetUrl": "https://global.honda/en/tech/motorsports/Formula-1/Powertrain_V6_power_unit/images/26.webp",
+      "usage": "Honda | Reference locale",
+      "view": "figure 26"
+    },
+    "finalUrl": "https://global.honda/en/tech/motorsports/Formula-1/Powertrain_V6_power_unit/images/26.webp",
+    "contentType": "image/webp",
+    "width": 900,
+    "height": 600,
+    "format": "WEBP",
+    "orientation": 1,
+    "bytes": 86154,
+    "sha256": "7bf40fd857189ea64fa63529a19ef7b86db7216bedc20829c096bb1e9174e1d3",
+    "file": "7bf40fd857189ea64fa63529a19ef7b86db7216bedc20829c096bb1e9174e1d3.webp",
+    "purpose": "Vehicle and event context"
+  },
+  {
+    "source": {
+      "label": "Honda V6 power unit: figure 27",
+      "pageUrl": "https://global.honda/en/tech/motorsports/Formula-1/Powertrain_V6_power_unit/",
+      "assetUrl": "https://global.honda/en/tech/motorsports/Formula-1/Powertrain_V6_power_unit/images/27.webp",
+      "usage": "Honda | Reference locale",
+      "view": "figure 27"
+    },
+    "finalUrl": "https://global.honda/en/tech/motorsports/Formula-1/Powertrain_V6_power_unit/images/27.webp",
+    "contentType": "image/webp",
+    "width": 900,
+    "height": 515,
+    "format": "WEBP",
+    "orientation": 1,
+    "bytes": 158036,
+    "sha256": "695871e1d58a6b628823ec78198705170bc3a0dc82be521650b6e3cc53fcbb2b",
+    "file": "695871e1d58a6b628823ec78198705170bc3a0dc82be521650b6e3cc53fcbb2b.webp",
+    "purpose": "Local geometry reference"
+  }
+]

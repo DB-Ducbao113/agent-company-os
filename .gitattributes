@@ -1,0 +1,5 @@
+# Captured, content-addressed evidence must preserve original bytes.
+skills-it/animejs-site-local/snapshot/objects/** -text -diff
+skills-it/animejs-site-local/source/animejs-source-extraction/browser-source/** -text -diff
+# Retain upstream license text exactly, including original whitespace.
+skills-it/animejs-site-local/source/animejs-public-assets/licenses/** -text -whitespace

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Skills IT</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="brand"><span class="brand-mark" aria-hidden="true"><i></i></span><div><strong>Skills IT</strong><span>Ghi lại để dựng lại.</span></div><span class="version">BẢN THỬ</span></header>
+  <main>
+    <div id="capture-actions">
+    <h1>Chụp giao diện</h1>
+    <p class="intro">Tiếp tục với tab hiện tại để chụp vùng, kiểm tra bản dựng và tải gói ZIP.</p>
+    <button id="open-workspace" class="primary" type="button" disabled>Mở Studio</button>
+    <details id="quick-capture">
+    <summary>Thao tác nhanh</summary>
+    <button id="pick" class="secondary"><span class="button-icon" aria-hidden="true">⌖</span><span>Chọn một thành phần<small>Di chuột để chọn · Esc để hủy</small></span></button>
+    <button id="page" class="secondary"><span class="button-icon" aria-hidden="true">▣</span><span>Ghi giao diện trang<small>Dữ liệu trang · ảnh phần đang nhìn thấy</small></span></button>
+    <button id="latest" class="text-button">Mở bản chụp gần nhất</button>
+    </details>
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+    </div>
+    <details id="quick-audit">
+    <summary>Phân tích và mốc ảnh</summary>
+    <section class="site-settings" aria-labelledby="site-heading">
+      <h2 id="site-heading">Phân tích trang</h2>
+      <p id="site-origin" class="site-origin" hidden></p>
+      <p id="site-scope" class="site-scope" hidden></p>
+      <p id="site-state" class="site-state" role="status">Đang kiểm tra tab hiện tại…</p>
+      <button id="site-toggle" class="site-toggle" type="button" aria-describedby="site-origin site-scope site-state" disabled>Bật cho trang này</button>
+    </section>
+    <div class="audit-actions" aria-label="Phân tích trang">
+      <button id="audit-scan" class="site-toggle" type="button">Quét trang</button>
+      <button id="audit-open" class="text-button" type="button">Xem phân tích</button>
+    </div>
+    <button id="observation-image-marker" class="site-toggle observation-image-marker" type="button" hidden>Đánh dấu kèm ảnh</button>
+    </details>
+  </main>
+  <footer>Chạy trên máy · Kiểm tra nội dung trước khi chia sẻ</footer>
+  <script type="module" src="popup.js"></script>
+  <script type="module" src="audit/popup-site.js"></script>
+</body>
+</html>

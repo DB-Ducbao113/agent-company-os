@@ -1,0 +1,160 @@
+    <a class="docs-search-result" data-color="3" title="Timeline" href="https://animejs.com/documentation/timeline">
+    <h2 class="text-s">Timeline</h2>
+    <p class="breadcrumb text-ui">Engine</p>
+  </a>
+    <a class="docs-search-result" data-color="3" title="Timeline properties" href="https://animejs.com/documentation/timeline/timeline-properties">
+    <h2 class="text-s">Timeline properties</h2>
+    <p class="breadcrumb text-ui">Engine / Timeline</p>
+  </a>
+    <a class="docs-search-result" data-color="3" title="Timeline methods" href="https://animejs.com/documentation/timeline/timeline-methods">
+    <h2 class="text-s">Timeline methods</h2>
+    <p class="breadcrumb text-ui">Engine / Timeline</p>
+  </a>
+    <a class="docs-search-result" data-color="3" title="Timeline callbacks" href="https://animejs.com/documentation/timeline/timeline-callbacks">
+    <h2 class="text-s">Timeline callbacks</h2>
+    <p class="breadcrumb text-ui">Engine / Timeline</p>
+  </a>
+    <a class="docs-search-result" data-color="3" title="Timeline playback settings" href="https://animejs.com/documentation/timeline/timeline-playback-settings">
+    <h2 class="text-s">Timeline playback settings</h2>
+    <p class="breadcrumb text-ui">Engine / Timeline</p>
+  </a>
+    <a class="docs-search-result" data-color="11" title="Timeline positions staggering" href="https://animejs.com/documentation/utilities/stagger/timeline-positions-staggering">
+    <h2 class="text-s">Timeline positions staggering</h2>
+    <p class="breadcrumb text-ui">Engine / Utilities / stagger()</p>
+  </a>
+    <a class="docs-search-result" data-color="3" title="Sync timelines" href="https://animejs.com/documentation/timeline/sync-timelines">
+    <h2 class="text-s">Sync timelines</h2>
+    <p class="breadcrumb text-ui">Engine / Timeline</p>
+  </a>
+    <a class="docs-search-result" data-color="3" title="remove()" href="https://animejs.com/documentation/timeline/timeline-methods/remove">
+    <h2 class="text-s">remove()</h2>
+    <p class="breadcrumb text-ui">Engine / Timeline / Timeline methods</p>
+  </a>
+    <a class="docs-search-result" data-color="3" title="sync()" href="https://animejs.com/documentation/timeline/timeline-methods/sync">
+    <h2 class="text-s">sync()</h2>
+    <p class="breadcrumb text-ui">Engine / Timeline / Timeline methods</p>
+  </a>
+    <a class="docs-search-result" data-color="3" title="Time position" href="https://animejs.com/documentation/timeline/time-position">
+    <h2 class="text-s">Time position</h2>
+    <p class="breadcrumb text-ui">Engine / Timeline</p>
+  </a>
+    <a class="docs-search-result" data-color="3" title="Add animations" href="https://animejs.com/documentation/timeline/add-animations">
+    <h2 class="text-s">Add animations</h2>
+    <p class="breadcrumb text-ui">Engine / Timeline</p>
+  </a>
+    <a class="docs-search-result" data-color="3" title="then()" href="https://animejs.com/documentation/timeline/timeline-callbacks/then">
+    <h2 class="text-s">then()</h2>
+    <p class="breadcrumb text-ui">Engine / Timeline / Timeline callbacks</p>
+  </a>
+    <a class="docs-search-result" data-color="3" title="label()" href="https://animejs.com/documentation/timeline/timeline-methods/label">
+    <h2 class="text-s">label()</h2>
+    <p class="breadcrumb text-ui">Engine / Timeline / Timeline methods</p>
+  </a>
+    <a class="docs-search-result" data-color="3" title="muted" href="https://animejs.com/documentation/timeline/timeline-playback-settings/muted">
+    <h2 class="text-s">muted</h2>
+    <p class="breadcrumb text-ui">Engine / Timeline / Timeline playback settings</p>
+  </a>
+    <a class="docs-search-result" data-color="7" title="keepTime()" href="https://animejs.com/documentation/scope/scope-methods/keeptime">
+    <h2 class="text-s">keepTime()</h2>
+    <p class="breadcrumb text-ui">Engine / Scope / Scope methods</p>
+  </a>
+    <a class="docs-search-result" data-color="3" title="Add timers" href="https://animejs.com/documentation/timeline/add-timers">
+    <h2 class="text-s">Add timers</h2>
+    <p class="breadcrumb text-ui">Engine / Timeline</p>
+  </a>
+    <a class="docs-search-result" data-color="3" title="Sync WAAPI animations" href="https://animejs.com/documentation/timeline/sync-waapi-animations">
+    <h2 class="text-s">Sync WAAPI animations</h2>
+    <p class="breadcrumb text-ui">Engine / Timeline</p>
+  </a>
+    <a class="docs-search-result" data-color="3" title="add()" href="https://animejs.com/documentation/timeline/timeline-methods/add">
+    <h2 class="text-s">add()</h2>
+    <p class="breadcrumb text-ui">Engine / Timeline / Timeline methods</p>
+  </a>
+    <a class="docs-search-result" data-color="3" title="init()" href="https://animejs.com/documentation/timeline/timeline-methods/init">
+    <h2 class="text-s">init()</h2>
+    <p class="breadcrumb text-ui">Engine / Timeline / Timeline methods</p>
+  </a>
+    <a class="docs-search-result" data-color="3" title="stretch()" href="https://animejs.com/documentation/timeline/timeline-methods/stretch">
+    <h2 class="text-s">stretch()</h2>
+    <p class="breadcrumb text-ui">Engine / Timeline / Timeline methods</p>
+  </a>
+    <a class="docs-search-result" data-color="11" title="keepTime()" href="https://animejs.com/documentation/utilities/createtimekeeper">
+    <h2 class="text-s">keepTime()</h2>
+    <p class="breadcrumb text-ui">Engine / Utilities</p>
+  </a>
+    <a class="docs-search-result" data-color="6" title="Layout properties" href="https://animejs.com/documentation/layout/layout-properties">
+    <h2 class="text-s">Layout properties</h2>
+    <p class="breadcrumb text-ui">Engine / Layout</p>
+  </a>
+    <a class="docs-search-result" data-color="3" title="call()" href="https://animejs.com/documentation/timeline/timeline-methods/call">
+    <h2 class="text-s">call()</h2>
+    <p class="breadcrumb text-ui">Engine / Timeline / Timeline methods</p>
+  </a>
+    <a class="docs-search-result" data-color="3" title="revert()" href="https://animejs.com/documentation/timeline/timeline-methods/revert">
+    <h2 class="text-s">revert()</h2>
+    <p class="breadcrumb text-ui">Engine / Timeline / Timeline methods</p>
+  </a>
+    <a class="docs-search-result" data-color="3" title="seek()" href="https://animejs.com/documentation/timeline/timeline-methods/seek">
+    <h2 class="text-s">seek()</h2>
+    <p class="breadcrumb text-ui">Engine / Timeline / Timeline methods</p>
+  </a>
+    <a class="docs-search-result" data-color="11" title="cleanInlineStyles()" href="https://animejs.com/documentation/utilities/clean-inline-styles">
+    <h2 class="text-s">cleanInlineStyles()</h2>
+    <p class="breadcrumb text-ui">Engine / Utilities</p>
+  </a>
+    <a class="docs-search-result" data-color="14" title="pause()" href="https://animejs.com/documentation/engine/engine-methods/pause">
+    <h2 class="text-s">pause()</h2>
+    <p class="breadcrumb text-ui">Engine / Engine / Engine methods</p>
+  </a>
+    <a class="docs-search-result" data-color="8" title="link()" href="https://animejs.com/documentation/events/onscroll/scrollobserver-methods/link">
+    <h2 class="text-s">link()</h2>
+    <p class="breadcrumb text-ui">Engine / onScroll / ScrollObserver methods</p>
+  </a>
+    <a class="docs-search-result" data-color="0" title="Module imports" href="https://animejs.com/documentation/getting-started/module-imports">
+    <h2 class="text-s">Module imports</h2>
+    <p class="breadcrumb text-ui">Engine / Getting started</p>
+  </a>
+    <a class="docs-search-result" data-color="6" title="Layout callbacks" href="https://animejs.com/documentation/layout/layout-callbacks">
+    <h2 class="text-s">Layout callbacks</h2>
+    <p class="breadcrumb text-ui">Engine / Layout</p>
+  </a>
+    <a class="docs-search-result" data-color="3" title="Call functions" href="https://animejs.com/documentation/timeline/call-functions">
+    <h2 class="text-s">Call functions</h2>
+    <p class="breadcrumb text-ui">Engine / Timeline</p>
+  </a>
+    <a class="docs-search-result" data-color="3" title="restart()" href="https://animejs.com/documentation/timeline/timeline-methods/restart">
+    <h2 class="text-s">restart()</h2>
+    <p class="breadcrumb text-ui">Engine / Timeline / Timeline methods</p>
+  </a>
+    <a class="docs-search-result" data-color="3" title="set()" href="https://animejs.com/documentation/timeline/timeline-methods/set">
+    <h2 class="text-s">set()</h2>
+    <p class="breadcrumb text-ui">Engine / Timeline / Timeline methods</p>
+  </a>
+    <a class="docs-search-result" data-color="3" title="autoplay" href="https://animejs.com/documentation/timeline/timeline-playback-settings/autoplay">
+    <h2 class="text-s">autoplay</h2>
+    <p class="breadcrumb text-ui">Engine / Timeline / Timeline playback settings</p>
+  </a>
+    <a class="docs-search-result" data-color="15" title="Three.js adapter" href="https://animejs.com/documentation/adapters/threejs-adapter">
+    <h2 class="text-s">Three.js adapter</h2>
+    <p class="breadcrumb text-ui">Engine / Adapters</p>
+  </a>
+    <a class="docs-search-result" data-color="14" title="Engine" href="https://animejs.com/documentation/engine">
+    <h2 class="text-s">Engine</h2>
+    <p class="breadcrumb text-ui">Engine</p>
+  </a>
+    <a class="docs-search-result" data-color="3" title="onPause" href="https://animejs.com/documentation/timeline/timeline-callbacks/onpause">
+    <h2 class="text-s">onPause</h2>
+    <p class="breadcrumb text-ui">Engine / Timeline / Timeline callbacks</p>
+  </a>
+    <a class="docs-search-result" data-color="3" title="cancel()" href="https://animejs.com/documentation/timeline/timeline-methods/cancel">
+    <h2 class="text-s">cancel()</h2>
+    <p class="breadcrumb text-ui">Engine / Timeline / Timeline methods</p>
+  </a>
+    <a class="docs-search-result" data-color="3" title="complete()" href="https://animejs.com/documentation/timeline/timeline-methods/complete">
+    <h2 class="text-s">complete()</h2>
+    <p class="breadcrumb text-ui">Engine / Timeline / Timeline methods</p>
+  </a>
+    <a class="docs-search-result" data-color="3" title="pause()" href="https://animejs.com/documentation/timeline/timeline-methods/pause">
+    <h2 class="text-s">pause()</h2>
+    <p class="breadcrumb text-ui">Engine / Timeline / Timeline methods</p>
+  </a>

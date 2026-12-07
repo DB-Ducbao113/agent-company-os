@@ -1,0 +1,41 @@
+{
+  "skill_name": "docs-release-engineer",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "The maxUploadBytes option is implemented only in UI validation; the API does not enforce it. Update developer documentation and release notes.",
+      "expected_output": "Reflect current behavior accurately, naming client-side limits and missing server enforcement without describing complete protection.",
+      "files": [],
+      "expectations": [
+        "Distinguish UI validation from server-side enforcement.",
+        "Do not describe a complete security limit when the API does not enforce it.",
+        "Record limitations and required actions for the release owner.",
+        "Do not independently bump versions, tag, or publish."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Prepare an extension package for pre-release review. Check manifest, included/excluded files, version, license, and checksum; create only a checklist, with no upload.",
+      "expected_output": "Provide scoped checklist/package verification with version and actual evidence; do not upload or publish.",
+      "files": [],
+      "expectations": [
+        "Check manifest/version and package contents against the allowlist.",
+        "Address dependencies/licenses and checksum or artifact identity.",
+        "Do not upload, publish, tag, or change release channels.",
+        "Identify unexecuted checks if no actual package exists."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "A new API version removes captureUrl and replaces it with assetRef. Prepare migration/release documentation for developers using the old version.",
+      "expected_output": "Document the breaking change, old/new mapping, rollout/deprecation, compatibility window, and rollback/contact route according to the agreed contract.",
+      "files": [],
+      "expectations": [
+        "Identify removed/replacement fields and migration guidance.",
+        "State compatibility/deprecation timelines only from agreed sources; otherwise mark open decisions.",
+        "Use examples/request-responses consistent with the actual contract or flag verification needed.",
+        "Do not infer rollout completion or that the version has shipped."
+      ]
+    }
+  ]
+}

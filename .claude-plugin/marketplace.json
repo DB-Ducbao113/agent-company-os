@@ -1,1 +1,98 @@
-{"metadata":{"description":"Run your AI coding agent like a disciplined software company: intake & clarification, spec-driven development, and gated specialist role skills (BA, Architect, UI/UX, Security, Developer, Code Review, Integration, QA, Release).","version":"3.6.4"},"name":"agent-company-os","owner":{"name":"Nguyen Duc Bao"},"plugins":[{"description":"All 10 role skills of Agent Company OS: orchestrator-intake, business-analyst, solution-architect, ui-ux-design, security-engineer, developer, code-review, integration-engineer, qa-tester, release-devops.","name":"agent-company-os","skills":["./skills/orchestrator-intake","./skills/business-analyst","./skills/solution-architect","./skills/ui-ux-design","./skills/security-engineer","./skills/developer","./skills/code-review","./skills/integration-engineer","./skills/qa-tester","./skills/release-devops"],"source":"./","strict":false,"author":{"name":"Nguyen Duc Bao"}},{"description":"Front-of-house only: intake, BA, architecture and UI/UX \u2014 for planning and design work without the delivery gates.","name":"agent-company-front","skills":["./skills/orchestrator-intake","./skills/business-analyst","./skills/solution-architect","./skills/ui-ux-design"],"source":"./","strict":false,"author":{"name":"Nguyen Duc Bao"}},{"description":"Delivery only: security, development, code review, integration, QA and release \u2014 for teams that already have specs and designs.","name":"agent-company-delivery","skills":["./skills/security-engineer","./skills/developer","./skills/code-review","./skills/integration-engineer","./skills/qa-tester","./skills/release-devops"],"source":"./","strict":false,"author":{"name":"Nguyen Duc Bao"}}]}
+{
+  "metadata": {
+    "description": "Run your AI coding agent like a disciplined software company: intake & clarification, spec-driven development, and gated specialist role skills (BA, Architect, UI/UX, Security, Developer, Code Review, Integration, QA, Release).",
+    "version": "3.6.4"
+  },
+  "name": "agent-company-os",
+  "owner": {
+    "name": "Nguyen Duc Bao"
+  },
+  "plugins": [
+    {
+      "description": "All 10 role skills of Agent Company OS: orchestrator-intake, business-analyst, solution-architect, ui-ux-design, security-engineer, developer, code-review, integration-engineer, qa-tester, release-devops.",
+      "name": "agent-company-os",
+      "skills": [
+        "./skills/orchestrator-intake",
+        "./skills/business-analyst",
+        "./skills/solution-architect",
+        "./skills/ui-ux-design",
+        "./skills/security-engineer",
+        "./skills/developer",
+        "./skills/code-review",
+        "./skills/integration-engineer",
+        "./skills/qa-tester",
+        "./skills/release-devops"
+      ],
+      "source": "./",
+      "strict": false,
+      "author": {
+        "name": "Nguyen Duc Bao"
+      }
+    },
+    {
+      "description": "Front-of-house only: intake, BA, architecture and UI/UX — for planning and design work without the delivery gates.",
+      "name": "agent-company-front",
+      "skills": [
+        "./skills/orchestrator-intake",
+        "./skills/business-analyst",
+        "./skills/solution-architect",
+        "./skills/ui-ux-design"
+      ],
+      "source": "./",
+      "strict": false,
+      "author": {
+        "name": "Nguyen Duc Bao"
+      }
+    },
+    {
+      "description": "Delivery only: security, development, code review, integration, QA and release — for teams that already have specs and designs.",
+      "name": "agent-company-delivery",
+      "skills": [
+        "./skills/security-engineer",
+        "./skills/developer",
+        "./skills/code-review",
+        "./skills/integration-engineer",
+        "./skills/qa-tester",
+        "./skills/release-devops"
+      ],
+      "source": "./",
+      "strict": false,
+      "author": {
+        "name": "Nguyen Duc Bao"
+      }
+    },
+    {
+      "name": "skills-it",
+      "description": "Integrated Skills IT roles for web reconstruction, backend systems, mobile development, scientific methods, media production, security, and delivery.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills-it/skills/3d-reconstruction-specialist",
+        "./skills-it/skills/backend-developer",
+        "./skills-it/skills/backend-system-design",
+        "./skills-it/skills/business-analyst",
+        "./skills-it/skills/code-reviewer",
+        "./skills-it/skills/dev-orchestrator",
+        "./skills-it/skills/direct-video",
+        "./skills-it/skills/docs-release-engineer",
+        "./skills-it/skills/flutter-developer",
+        "./skills-it/skills/frontend-developer",
+        "./skills-it/skills/frontend-reconstruction-specialist",
+        "./skills-it/skills/integration-engineer",
+        "./skills-it/skills/mobile-qa-engineer",
+        "./skills-it/skills/qa-engineer",
+        "./skills-it/skills/scientific-algorithm-engineer",
+        "./skills-it/skills/scientific-literature-researcher",
+        "./skills-it/skills/scientific-method-reviewer",
+        "./skills-it/skills/scientific-model-validator",
+        "./skills-it/skills/security-reviewer",
+        "./skills-it/skills/solution-architect",
+        "./skills-it/skills/ui-ux-designer",
+        "./skills-it/skills/web-asset-security-specialist"
+      ],
+      "author": {
+        "name": "Nguyen Duc Bao"
+      }
+    }
+  ]
+}

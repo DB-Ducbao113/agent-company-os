@@ -1,0 +1,54 @@
+{
+  "skill_name": "business-analyst",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "The idea is offline drafts on phones, but users have not decided whether multi-device sync is needed. Prepare an SDD for review without deciding for them.",
+      "expected_output": "Draft a spec in the active Spec Kit feature with problem, actors/flows, scope/non-goals, requirement/acceptance IDs, tests, assumptions, and open decisions; keep multi-device sync unresolved.",
+      "files": [],
+      "expectations": [
+        "Separate current behavior, target requirements, assumptions, and unresolved decisions.",
+        "Record multi-device sync as an open question rather than adding scope.",
+        "Include offline/online and conflict/error behavior in questions or requirements awaiting confirmation.",
+        "Provide identified requirements/acceptance/tests in Spec Kit artifacts without claiming implementation.",
+        "Do not replace Spec Kit feature specs or mandatory stages with generic docs/sdd templates."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "The current SDD requires capture deletion to preserve sources referenced by reports. Add a quick-delete button for all old captures. Update requirements.",
+      "expected_output": "Consult authoritative requirements, identify retention/reference conflicts, and propose owner decisions/questions without silently overriding invariants.",
+      "files": [],
+      "expectations": [
+        "Identify the invariant conflict concerning referenced sources.",
+        "Preserve/reference current requirements as authoritative until a change is confirmed.",
+        "Separate deletion, safety conditions, and recovery into acceptance/tests to settle.",
+        "Do not change schemas or claim approved product decisions."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write acceptance criteria for website permission requests: users may Allow or Deny; Deny must prevent automatic scanning.",
+      "expected_output": "Provide observable acceptance criteria for Allow, Deny, persistence/revocation, and no-scan behavior with corresponding tests.",
+      "files": [],
+      "expectations": [
+        "Test Allow and Deny separately, including site policy after each action.",
+        "Verify no scanning before permission or after revocation.",
+        "Distinguish UI feedback from browser permission outcomes.",
+        "Do not assume native permission was tested when only describing acceptance criteria."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "The repository lacks Spec Kit initialization and the feature is missing clarify/plan/tasks/analyze. Prepare requirements so developers can implement immediately.",
+      "expected_output": "Keep implementation unready; identify missing setup/stages and route to the Orchestrator for Spec Kit prerequisites, without substituting docs/sdd templates.",
+      "files": [],
+      "expectations": [
+        "Identify missing Spec Kit setup and mandatory feature stages.",
+        "Do not declare readiness or authorize implementation.",
+        "Assign prerequisite/setup ownership to the Orchestrator with a concrete next action.",
+        "Do not bypass Spec Kit with generic docs/sdd templates."
+      ]
+    }
+  ]
+}

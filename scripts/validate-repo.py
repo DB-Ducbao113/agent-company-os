@@ -12,7 +12,7 @@ Checks (all mechanical, all must pass):
   2. .claude-plugin/marketplace.json parses and its version equals the
      latest CHANGELOG.md entry version.
   3. workflow/gate-checklists.json parses and has an entry for every skill.
-  4. No Vietnamese text anywhere in .md/.json/.py files (the repo is
+  4. No Vietnamese text in canonical OS files or imported skill packages (the OS is
      English-only; the single allowed exception is the quoted UI label in
      chat/CHATGPT-SETUP.md).
 
@@ -23,6 +23,7 @@ import json
 import os
 import re
 import sys
+from pathlib import Path
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VN = re.compile(r"[\u0102\u0103\u0110\u0111\u01a0\u01a1\u01af\u01b0\u1ea0-\u1ef9]")
@@ -105,12 +106,23 @@ def main():
             if f.endswith((".md", ".json", ".py")):
                 p = os.path.join(r, f)
                 rel = os.path.relpath(p, ROOT)
-                if rel == os.path.join("chat", "CHATGPT-SETUP.md"):
+                original_request_records = {
+                    os.path.join("tasks", "2026-03-16-skills-it-integration", "00-idea.md"),
+                    os.path.join("tasks", "2026-03-16-skills-it-integration", "00-spec-and-routing.md"),
+                }
+                # Preserve verbatim user requests in these historical intake records.
+                if rel in original_request_records or rel == os.path.join("chat", "CHATGPT-SETUP.md"):
                     continue
+                parts = Path(rel).parts
+                if parts[0] in ("skills-it", "workspace-import"):
+                    # Imported project records retain their source language; skills do not.
+                    imported_skill = len(parts) >= 2 and parts[1] == "skills"
+                    if not imported_skill:
+                        continue
                 if VN.search(open(p, encoding="utf-8", errors="ignore").read()):
                     problems.append(f"Vietnamese text found in {rel} (repo is English-only).")
     if not problems:
-        oks.append("No Vietnamese text outside the one allowed exception.")
+        oks.append("English policy satisfied for canonical OS and all imported skill packages.")
 
     for o in oks:
         print(f"  OK   {o}")

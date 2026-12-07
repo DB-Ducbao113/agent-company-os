@@ -1,0 +1,28 @@
+/*!
+ * tweaks v1.0.0
+ * Copyright (c) Julian Garnier. All rights reserved.
+ * Distributed under the Tweaks License, see LICENSE.md. Free for non-commercial
+ * use, and it may not be copied, modified, redistributed, or reverse engineered.
+ */
+(()=>{const i="data-tweaks-docked",l="tweaks_docked",m="data-tweaks-floating",_=window.frameElement;if(_&&_.hasAttribute(i))return;let h=!1;try{const e=sessionStorage.getItem(l);h=e?e!=="0":!document.currentScript?.hasAttribute(m)}catch{}if(!h){window.tweaksDockedAvailable=!0;return}let s=history.state?.tweaksScrollKey;s||(s=Math.random().toString(36).slice(2),history.replaceState({...history.state,tweaksScrollKey:s},""));const r="tweaks_scroll:"+s;let c=sessionStorage.getItem(r);const f=document.createElement("style");f.textContent=`
+    body { margin: 0; overflow: hidden; }
+    .tweaks_docked_shell {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: row;
+      /* Stylesheets above the tag survive, stay over their body pseudo element overlays */
+      z-index: 999999;
+    }
+    .tweaks_docked_center {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .tweaks_docked_viewport_row { flex: 1 1 auto; min-width: 0; min-height: 0; display: flex; }
+    .tweaks_docked_viewport { flex: 1 1 auto; min-width: 0; min-height: 0; position: relative; }
+    .tweaks_docked_viewport > iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .tweaks_docked_cell { flex: 0 0 auto; min-width: 0; min-height: 0; display: flex; overflow: hidden; }
+    .tweaks_docked_gutter { flex: 0 0 0px; position: relative; }
+  `,document.head.appendChild(f),document.write('<script src="data:text/javascript,"><\/script>'),document.write(`<div id="tweaksDockedShell" class="tweaks_docked_shell tweaks_scope"><div id="tweaksDockedLeft" class="tweaks_docked_cell tweaks_docked_cell_x"></div><div id="tweaksDockedLeftGutter" class="tweaks_docked_gutter"></div><div id="tweaksDockedCenter" class="tweaks_docked_center"><div id="tweaksDockedViewportRow" class="tweaks_docked_viewport_row"><div id="tweaksDockedViewportLeft" class="tweaks_docked_cell tweaks_docked_cell_x"></div><div id="tweaksDockedViewportLeftGutter" class="tweaks_docked_gutter"></div><div id="tweaksDockedViewport" class="tweaks_docked_viewport"><iframe ${i} src="${location.href.replace(/&/g,"&amp;")}"></iframe></div><div id="tweaksDockedViewportRightGutter" class="tweaks_docked_gutter"></div><div id="tweaksDockedViewportRight" class="tweaks_docked_cell tweaks_docked_cell_x"></div></div><div id="tweaksDockedBottomGutter" class="tweaks_docked_gutter"></div><div id="tweaksDockedBottom" class="tweaks_docked_cell tweaks_docked_cell_y"></div></div><div id="tweaksDockedRightGutter" class="tweaks_docked_gutter"></div><div id="tweaksDockedRight" class="tweaks_docked_cell tweaks_docked_cell_x"></div></div>`),document.write('<template id="tweaksBootHold">'),document.addEventListener("DOMContentLoaded",()=>{const e=document.getElementById("tweaksBootHold");if(e){const d=e.content.querySelector("title");d&&(document.title=d.textContent||""),e.remove()}const o=document.getElementById("tweaksDockedShell");for(;o.previousSibling;)o.previousSibling.remove()}),document.addEventListener("load",e=>{const o=e.target;if(!o.hasAttribute(i))return;let d=!1,n=location.href;try{const t=o.contentWindow;if(t.location.href==="about:blank")return;n=t.location.href;const k=()=>{t.location.href!==location.href&&history.replaceState(history.state,"",t.location.href),document.title=t.document.title};if(d=!!t.tweaksDockedBooted,d){if(k(),c!==null){const[a,w]=c.split(",");t.scrollTo(+a,+w),c=null}const v=t.history;for(const a of["pushState","replaceState"]){const w=v[a];v[a]=function(...u){w.apply(this,u),k()}}t.addEventListener("popstate",k)}}catch{}if(!d){try{sessionStorage.setItem(l,"0")}catch{}n.split("#")[0]===location.href.split("#")[0]?location.reload():location.replace(n)}},!0),addEventListener("pagehide",()=>{try{if(sessionStorage.getItem(l)==="0")sessionStorage.removeItem(r);else{const o=document.querySelector(`[${i}]`).contentWindow;sessionStorage.setItem(r,c??o.scrollX+","+o.scrollY)}}catch{}})})();

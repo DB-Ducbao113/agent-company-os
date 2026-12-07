@@ -1,0 +1,41 @@
+{
+  "skill_name": "backend-system-design",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Design an asynchronous video-rendering backend. Clients may retry after timeouts, workers may crash, and users may cancel jobs. Define APIs, data, and failure flows before selecting technology.",
+      "expected_output": "A design from business invariants to API contracts, transactions, retries/idempotency, cancellation, and operations, with assumptions and limitations stated.",
+      "files": [],
+      "expectations": [
+        "Identify user flows, authoritative data, and invariants before proposing technology.",
+        "Define duplicate, ambiguous-timeout, worker-retry, and cancellation semantics.",
+        "Enforce invariants at transaction/state-transition boundaries and explain failure-path tests.",
+        "Identify relevant metrics/logs, migrations or rollout, and open assumptions."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Two workers sometimes claim one render job; an old worker may resume after its lease expires. Propose safe data and claim/completion rules with concurrency tests using a real database.",
+      "expected_output": "A lease/fencing or equivalent design with explicit invariants, stale-worker handling, contention tests, and recovery conditions.",
+      "files": [],
+      "expectations": [
+        "Analyze races and job ownership before choosing a mechanism.",
+        "Distinguish the current claim from a stale worker after lease expiry.",
+        "Test simultaneous claims, lease expiry, and stale completion.",
+        "Do not present test doubles or diagrams as production database verification."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "A media service expects growth from 500 to 20,000 users in a year. Review its architecture and identify when queues, caches, or separate services are justified rather than defaulting to microservices.",
+      "expected_output": "A review based on flows, load, latency, failures, and data ownership, with conditional decisions, tradeoffs, and needed measurements.",
+      "files": [],
+      "expectations": [
+        "State assumptions and missing workload, latency, failure-mode, and ownership evidence.",
+        "Give architectural options/tradeoffs without automatically adding queues, caches, or services for projected growth.",
+        "Identify metrics or load tests needed for decisions.",
+        "Distinguish design proposals from benchmarked results."
+      ]
+    }
+  ]
+}

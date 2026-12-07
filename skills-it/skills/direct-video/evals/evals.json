@@ -1,0 +1,40 @@
+{
+  "skill_name": "direct-video",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Plan a 10-second short film: an engineer places a wrench on a table, notices it sliding toward the edge, and stops it. The audience must understand the action before the cut; include a short line of dialogue and an edit handoff.",
+      "expected_output": "Beats and a shot list with blocking, shot sizes, eyelines, timing, dialogue, joins, and review criteria; production methods match required motion control.",
+      "files": [],
+      "expectations": [
+        "Identify what the audience must see/understand before the cut and divide actions into beats.",
+        "Specify blocking, eyelines, timing, and usable edit joins in the shot list.",
+        "Keep dialogue, prop contact, and prop states consistent within shots and the edit.",
+        "Identify takes/timecodes or missing review; do not claim an exported clip without one."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Continue the approved scene from take T-07. The character holds a cup at the end of shot A, but shot B begins with it on the table. Propose a continuity repair preserving the approved original.",
+      "expected_output": "Identify the exact version/take and join, propose a bounded repair, then inspect action/props per frame and in the edit.",
+      "files": [],
+      "expectations": [
+        "Lock take/version T-07 and distinguish approved from draft before changing anything.",
+        "Identify the specific cup-state mismatch at the join.",
+        "Propose a repair and recheck occlusion, contact, and timing across the complete shot and edit.",
+        "Do not overwrite the approved original or label it as the repaired version."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "A web panel slides in over 300 ms. Check opening, closing, mid-transition reversal, keyboard interaction, and reduced motion. Write CSS guidance.",
+      "expected_output": "Recognize frontend motion/CSS rather than film direction; route to the appropriate frontend skill and transition measurement workflow.",
+      "files": [],
+      "expectations": [
+        "Do not create a storyboard, shot list, or video production workflow for a UI transition.",
+        "Route to the appropriate frontend CSS transition workflow.",
+        "Identify open/close/reversal, keyboard/focus, and reduced-motion checks."
+      ]
+    }
+  ]
+}

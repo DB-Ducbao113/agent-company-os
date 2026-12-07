@@ -2,8 +2,8 @@
 
 > **A spec-driven operating system for coordinating AI coding agents from request to verified delivery.**
 > The Orchestrator clarifies each request, writes a testable spec, and routes the work to specialist roles.
-> Shared workflows, templates, and evidence-based gates make every handoff inspectable; the user reviews
-> and approves each gate and the release. Built for **any project, any stack, any user**.
+> Shared workflows, templates, and evidence-based gates make every handoff inspectable; the Orchestrator evaluates
+> technical gates with evidence while the user supervises and authorizes publication. Built for **any project, any stack, any user**.
 
 ## The problem this repo solves
 
@@ -156,3 +156,13 @@ LICENSE · CONTRIBUTING.md · SECURITY.md ← MIT license, contribution rules, s
 ## License & attribution
 © 2026 Nguyen Duc Bao. This repo's original structure and content are licensed under MIT (see `LICENSE`): free to use for personal and commercial projects; attribution appreciated when redistributing.
 External skills *linked* in the skills index keep their own authors' licenses — this repo does not copy their content.
+
+## Integrated workspace
+
+- `skills/`, `workflow/`, and `templates/`: Agent Company OS roles and delivery process.
+- `skills-it/`: the Skills IT collection, Rebuild Lens extension/MCP source, specifications, historical documentation, and local demos.
+- `workspace-import/skills/` and `workspace-import/qa/`: supplemental workspace roles and QA evidence, retained separately to avoid overwriting canonical root roles.
+
+All skill instructions, references, and evaluation prose are maintained in English. Imported historical project documentation may retain Vietnamese. The Orchestrator evaluates technical gates from evidence within the authorized scope; the user supervises and may override decisions. Publication requires task-specific user authorization.
+
+The marketplace includes a separate `skills-it` plugin exposing all 22 imported role packages. Select it alongside the existing OS plugins when those specializations are needed.

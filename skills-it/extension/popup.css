@@ -1,0 +1,50 @@
+:root{color-scheme:dark;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#edf2f5;background:#111b2a}*{box-sizing:border-box}body{margin:0;width:364px;max-width:100%}button{font:inherit;cursor:pointer;border:0}button:focus-visible{outline:3px solid #b7f580;outline-offset:3px}.brand{display:flex;align-items:center;gap:10px;padding:13px 24px;border-bottom:1px solid #2a3545}.brand-mark{width:33px;height:33px;border:2px solid #b7f580;border-radius:9px;display:grid;place-items:center}.brand-mark i{width:13px;height:13px;border:1.5px solid #b7f580;border-radius:3px;position:relative}.brand-mark i:after{content:"";position:absolute;right:-5px;bottom:-4px;width:6px;height:6px;background:#b7f580;border:2px solid #111b2a;border-radius:50%}.brand strong{display:block;font-size:16px;letter-spacing:-.35px}.brand div>span{display:block;color:#a4b1c3;font-size:12px}.version{font-size:11px;letter-spacing:.6px;font-weight:750;border:1px solid #46546a;color:#b8c5d5;padding:4px 6px;border-radius:4px;margin-left:auto}main{padding:16px 24px 14px}h1{font-size:26px;line-height:1.19;font-weight:650;letter-spacing:-1.1px;margin:0 0 12px}.intro{color:#aebaca;line-height:1.6;margin:0 0 14px}.primary,.secondary{width:100%;text-align:left;display:flex;align-items:center;gap:13px;padding:9px 12px;border-radius:10px;font-weight:650;transition:background .15s}.primary{background:#b7f580;color:#152021}.primary:hover{background:#cbff9e}.secondary{margin-top:10px;border:1px solid #40516a;background:#1a273a;color:#edf2f5}.secondary:hover{background:#25374f}.button-icon{font-size:23px;font-weight:400;width:26px;text-align:center;line-height:1}button small{display:block;font-weight:400;font-size:11px;margin-top:3px;opacity:.78}.text-button{display:block;width:100%;padding:9px 4px 8px;background:transparent;color:#d1dded;font-size:13px;text-align:center}.text-button:hover{text-decoration:underline}.status{padding:10px 12px;min-height:43px;border:1px solid #2b3b50;border-radius:8px;background:#152133;color:#aab9cc;font-size:12px;overflow-wrap:anywhere}.status.error{color:#ffd5cc;border-color:#854d45;background:#362428}.status.working{color:#ccf8ab;border-color:#526d42}button:disabled{cursor:wait;opacity:.5}footer{padding:9px 24px;color:#93a3b9;border-top:1px solid #2a3545;font-size:10px;text-align:center}
+.site-settings {
+  border-top: 1px solid #2a3545;
+  margin-top: 16px;
+  padding-top: 12px;
+}
+.site-settings h2 {
+  margin: 0 0 4px;
+  font-size: 14px;
+  font-weight: 650;
+}
+.site-origin {
+  margin: 0 0 5px;
+  color: #edf2f5;
+  font-size: 13px;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.site-scope, .site-state {
+  margin: 0 0 8px;
+  color: #aebaca;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.site-state[data-kind="error"] { color: #ffd5cc; }
+.site-toggle {
+  min-height: 36px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1px solid #40516a;
+  color: #edf2f5;
+  background: #1a273a;
+  font-size: 13px;
+  font-weight: 650;
+}
+.site-toggle:hover:not([aria-disabled="true"]) { background: #25374f; }
+.site-toggle[aria-disabled="true"] { opacity: .65; cursor: default; }
+.site-confirmation { margin-inline: auto; }
+.site-confirmation .site-settings { border: 0; margin-top: 0; padding-top: 0; }
+.site-confirmation .site-settings h2 { font-size: 20px; margin-bottom: 8px; }
+.audit-actions { display: flex; gap: 8px; align-items: center; margin-top: 10px; }
+.audit-actions .site-toggle, .audit-actions .text-button { width: auto; flex: 1; min-height: 40px; }
+.site-confirmation .audit-actions { display: none; }
+.observation-image-marker { margin-top: 8px; }
+.observation-image-marker[hidden], .site-confirmation .observation-image-marker { display: none; }
+#quick-capture, #quick-audit { margin-top: 12px; }
+#quick-capture summary, #quick-audit summary { cursor: pointer; padding-block: 8px; font-size: 13px; color: #d6e1ee; }
+#quick-capture summary:focus-visible, #quick-audit summary:focus-visible, #open-workspace:focus-visible { outline: 2px solid #b7f580; outline-offset: 3px; }
+#status:empty, .site-confirmation #quick-audit summary { display: none; }
+#open-workspace { min-height: 44px; }

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Editor demo / Anime.js</title>
+  <meta name="robots" content="noindex">
+    <style>
+    html, body { margin: 0; padding: 0; height: 100%; background-color: #000; overflow: hidden; }
+    html .tweaks_gui_root.tweaks_gui_panel,
+    html .tweaks_gui_root .tweaks_overscroll_y_contain { overscroll-behavior-y: auto; }
+    canvas { display: block; }
+        html.is-zooming .tweaks_gui_root.tweaks_gui_panel,
+    html.is-zooming .tweaks_docked_gutter { will-change: transform; }
+  </style>
+  <script src="https://animejs.com/assets/js/tweaks-iframe.js?v=1796143669"></script>  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <style>
+  .editor-scene {
+    --grid-line: 1px;
+    background-color: var(--ground);
+    background-image: linear-gradient(to right, var(--grid) var(--grid-line), transparent var(--grid-line)), linear-gradient(to bottom, var(--grid) var(--grid-line), transparent var(--grid-line));
+    background-size: 32px 32px;
+    background-position: center;
+  }
+
+  @media (min-resolution: 2dppx) {
+    .editor-scene {
+      --grid-line: .5px;
+    }
+  }
+</style>
+  <style>
+    #scene { height: 100%; }
+  </style>
+</head>
+<body class="editor-scene">
+<div id="scene"></div>
+<script>window.paths = { assets: 'https://animejs.com/assets/' };</script>
+<script src="https://animejs.com/assets/js/editor-demo.js?v=1796298547" type="module"></script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"ca2a4718daaa4665be9a167003670d51","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

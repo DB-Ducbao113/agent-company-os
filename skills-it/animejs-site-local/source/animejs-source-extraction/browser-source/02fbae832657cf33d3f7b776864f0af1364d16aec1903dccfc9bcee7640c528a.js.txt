@@ -1,0 +1,1 @@
+import{d as e}from"./chunk-2G6H6K3P.js";var t=n=>new IntersectionObserver(([s])=>{e.pauseOnDocumentHidden=s.isIntersecting,s.isIntersecting?e.resume():e.pause()}).observe(n);export{t as a};

@@ -13,6 +13,12 @@ This repo exists so that **whenever an agent reaches a role, it knows four thing
 
 Every role skill in `skills/` is written in exactly that structure. Follow it.
 
+## Gate authority and integrated workspace policy
+
+The Orchestrator evaluates technical gates against their checklists and evidence within the user's authorized scope. The user supervises and may override decisions. This policy supersedes older user-signoff wording in role templates and examples; missing evidence still blocks a gate. Ask only for genuinely missing decisions or permissions. Explicit task authorization to commit or push persists through the task.
+
+Skill instructions, references, and evaluation prose must be English, including the imported `skills-it/skills/` and supplemental `workspace-import/skills/` packages. Imported historical project documentation, QA records, and verbatim original user requests in task intake records may retain their source language. Do not overwrite canonical root roles with supplemental roles of the same name.
+
 ## Bootstrap Rules (mandatory, no exceptions)
 
 1. **Every new task starts at the Orchestrator.** Read `skills/orchestrator-intake/SKILL.md` and follow it:
@@ -25,11 +31,11 @@ Every role skill in `skills/` is written in exactly that structure. Follow it.
 4. **Never guess.** Anything unclear that would change the outcome must be asked. Forced assumptions are
    recorded as `[ASSUMPTION]`; unverified claims as `[TBC]` / `[UNVERIFIED]`.
 5. **Gate discipline:** Every stage ends with one artifact (a file) plus a checklist. The next stage does not
-   start until the previous gate is PASS (see `workflow/MASTER-WORKFLOW.md`). The user approves gates.
+   start until the previous gate is PASS (see `workflow/MASTER-WORKFLOW.md`). The Orchestrator evaluates and records gate verdicts with evidence within the authorized task; the user may supervise and override decisions.
 6. **Evidence over claims:** Any "done / works / safe" claim must carry independently checkable evidence
    (raw logs, screenshots, file:line references, test results including a negative control).
    Without evidence, label it "unverified".
-7. **No autonomous commit / push / deploy.** The agent prepares; the user approves irreversible actions.
+7. **Publication authorization.** Commit, push, or deploy only when authorized by the user; task-specific authorization persists.
 8. **External skills:** When a role needs deeper capability, consult `skills-index/SKILLS-INDEX.md` for the
    GitHub skill assigned to that role and its install command. Only use external skills the user has approved installing.
 9. **Handoff discipline:** Work moves between roles ONLY through artifacts. Before passing work on, complete
@@ -109,4 +115,4 @@ Files outside a task's routing are not created — and the Routing Decision must
 
 **ADRs do not live in the task folder.** Architecture Decision Records are project-durable and belong in the project repo (`docs/adr/` or `adr/`); the task folder only references them by ID.
 
-**`constitution/PROJECT-PROFILE.md` is maintained by the Orchestrator.** At task close, the Orchestrator proposes profile updates drawn from the task's retrospective; the user approves them before anything is written.
+**`constitution/PROJECT-PROFILE.md` is maintained by the Orchestrator.** At task close, the Orchestrator proposes profile updates drawn from the task's retrospective; the Orchestrator records the rationale and updates them within the authorized task.

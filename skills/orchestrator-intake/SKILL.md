@@ -117,10 +117,10 @@ Users often send long, dense instructions. A long input is NOT a summary task �
 7.6. **Condensed BA (when routing skips the BA):** the Orchestrator condenses the BA essentials — the actors, the top user stories, and acceptance criteria for the main flow — into the spec itself, in a clearly marked `[CONDENSED BA]` block. Downstream roles treat that block as the BA input (see the substitution rule in `workflow/ROUTING-MATRIX.md`); a missing `01-ba.md` must never deadlock a task whose routing skipped the BA.
 
 ### Step 8 — Present Gate 0 for approval and open STATUS
-8.1. Create `STATUS.md` from the template, with Gate 0 in "awaiting approval" state.
-8.2. Present to the user in one go: playback + spec + routing, with the `[ASSUMPTION]`/`[TBC]` list highlighted so they approve it consciously.
-8.3. Only when the user approves: mark Gate 0 PASS in STATUS and hand off to the first team per Section 11. **Before that moment, no team may start.**
-8.4. **Coordination continues after Gate 0.** The Orchestrator stays the coordinator for the whole task: it records every gate verdict in STATUS.md (roles submit their status content; only the Orchestrator marks a gate PASS, and only on the user's verdict), and it runs or schedules the **Pre-Implementation Consistency Audit** after Gate 4 — the read-only cross-check of the complete planning set that must come back clean before Gate 5 starts (see `workflow/MASTER-WORKFLOW.md`).
+8.1. Create `STATUS.md` from the template with Gate 0 pending evaluation.
+8.2. Record playback, spec, routing, and the `[ASSUMPTION]`/`[TBC]` list for user oversight.
+8.3. Evaluate Gate 0 against its checklist and evidence; record the Orchestrator verdict in STATUS and hand off only after PASS. Ask the user only when a decision or authorization is genuinely missing; the user can supervise and override.
+8.4. **Coordination continues after Gate 0.** The Orchestrator stays the coordinator for the whole task: it records every gate verdict in STATUS.md (roles submit their status content; only the Orchestrator marks a gate PASS, based on the checklist and evidence), and it runs or schedules the **Pre-Implementation Consistency Audit** after Gate 4 — the read-only cross-check of the complete planning set that must come back clean before Gate 5 starts (see `workflow/MASTER-WORKFLOW.md`).
 
 ### Handling hard cases
 

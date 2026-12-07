@@ -1,10 +1,10 @@
 # AGENT COMPANY OS — FULL CONTEXT (single-file edition)
 
-This file concatenates the whole Agent Company OS repository into one document so a chat AI
+This file concatenates the canonical Agent Company OS roles and workflow so a chat AI
 can read it in a single fetch or upload. Rules: follow AGENTS.md first; every new task starts
 at the orchestrator-intake skill; read a role's section before acting in that role.
 
-Generated: 2026-11-23
+Generated: 2026-12-08
 
 ---
 
@@ -25,6 +25,12 @@ This repo exists so that **whenever an agent reaches a role, it knows four thing
 
 Every role skill in `skills/` is written in exactly that structure. Follow it.
 
+## Gate authority and integrated workspace policy
+
+The Orchestrator evaluates technical gates against their checklists and evidence within the user's authorized scope. The user supervises and may override decisions. This policy supersedes older user-signoff wording in role templates and examples; missing evidence still blocks a gate. Ask only for genuinely missing decisions or permissions. Explicit task authorization to commit or push persists through the task.
+
+Skill instructions, references, and evaluation prose must be English, including the imported `skills-it/skills/` and supplemental `workspace-import/skills/` packages. Imported historical project documentation, QA records, and verbatim original user requests in task intake records may retain their source language. Do not overwrite canonical root roles with supplemental roles of the same name.
+
 ## Bootstrap Rules (mandatory, no exceptions)
 
 1. **Every new task starts at the Orchestrator.** Read `skills/orchestrator-intake/SKILL.md` and follow it:
@@ -37,11 +43,11 @@ Every role skill in `skills/` is written in exactly that structure. Follow it.
 4. **Never guess.** Anything unclear that would change the outcome must be asked. Forced assumptions are
    recorded as `[ASSUMPTION]`; unverified claims as `[TBC]` / `[UNVERIFIED]`.
 5. **Gate discipline:** Every stage ends with one artifact (a file) plus a checklist. The next stage does not
-   start until the previous gate is PASS (see `workflow/MASTER-WORKFLOW.md`). The user approves gates.
+   start until the previous gate is PASS (see `workflow/MASTER-WORKFLOW.md`). The Orchestrator evaluates and records gate verdicts with evidence within the authorized task; the user may supervise and override decisions.
 6. **Evidence over claims:** Any "done / works / safe" claim must carry independently checkable evidence
    (raw logs, screenshots, file:line references, test results including a negative control).
    Without evidence, label it "unverified".
-7. **No autonomous commit / push / deploy.** The agent prepares; the user approves irreversible actions.
+7. **Publication authorization.** Commit, push, or deploy only when authorized by the user; task-specific authorization persists.
 8. **External skills:** When a role needs deeper capability, consult `skills-index/SKILLS-INDEX.md` for the
    GitHub skill assigned to that role and its install command. Only use external skills the user has approved installing.
 9. **Handoff discipline:** Work moves between roles ONLY through artifacts. Before passing work on, complete
@@ -121,7 +127,7 @@ Files outside a task's routing are not created — and the Routing Decision must
 
 **ADRs do not live in the task folder.** Architecture Decision Records are project-durable and belong in the project repo (`docs/adr/` or `adr/`); the task folder only references them by ID.
 
-**`constitution/PROJECT-PROFILE.md` is maintained by the Orchestrator.** At task close, the Orchestrator proposes profile updates drawn from the task's retrospective; the user approves them before anything is written.
+**`constitution/PROJECT-PROFILE.md` is maintained by the Orchestrator.** At task close, the Orchestrator proposes profile updates drawn from the task's retrospective; the Orchestrator records the rationale and updates them within the authorized task.
 
 
 ---
@@ -215,9 +221,9 @@ Architect FE ∥ Architect BE (contract agreed at the end) · Dev FE ∥ Dev BE 
 
 ## Gate law (applies to every gate)
 - Each gate produces **one artifact** and self-checks against the checklist in that role's SKILL.md.
-- The user rules on each gate with exactly three verdicts: **PASS** (proceed) · **REWORK** (back to the same role) · **STOP** (abandon this direction).
+- The Orchestrator evaluates evidence and rules on technical gates with three verdicts: **PASS** (proceed) · **REWORK** (back to the same role) · **STOP** (abandon this direction).
 - **Maker ≠ Checker:** the next role (or Code Review / QA) is the independent check on the previous one.
-- **STATUS.md verdicts are recorded only by the Orchestrator.** Other roles submit status content (progress, evidence, open risks) for their gate; they never mark a gate PASS themselves — PASS is the user's verdict, and the Orchestrator records it.
+- **STATUS.md verdicts are recorded only by the Orchestrator.** Other roles submit status content (progress, evidence, open risks) for their gate; they never mark a gate PASS themselves — PASS is the Orchestrator's evidence-based verdict; the user supervises and may override it.
 - **STOP closes the task.** On a STOP verdict, the Orchestrator closes STATUS.md with the final state and the reason, archives the task folder as-is, and records the abandonment. The process ends there; picking the work up again later means a new Gate 0 that references the archived folder.
 - An error discovered in an old gate while working in a newer one → go back to the old gate and fix the original artifact; never patch over it downstream.
 
@@ -231,7 +237,7 @@ Every gate works test-first at the process level:
 6. **Never** skip a failing case, mark it "known issue" to proceed, weaken a test case to make it pass, or continue to the next gate "in parallel while fixing" — unless the user explicitly overrides in writing, and that override is recorded in STATUS.md with the risk accepted.
 7. **Coverage law — a verdict is only as wide as its coverage matrix.** A gate's test cases must cover **every mandatory item** of the gate (the role's gate checklist + the spec's success criteria + any standard the gate invokes — e.g. for UI work, all five interface states: normal, loading, empty, error, success). The gate report must contain a **coverage matrix** mapping each mandatory item → the test case(s) that check it → the evidence artifact → the result. A mandatory item with **no test case is automatically BLOCKED** — the gate cannot be PASS until coverage is complete or the user accepts the gap in writing in STATUS.md. Running 100% of an incomplete suite proves only the suite, never the gate.
 8. **Claim-scoping law — conclusions never exceed what was executed.** Every result claim states its scope exactly: the cases run, the environment, the dimensions covered (e.g. "40/40 assertions PASS — guest login, modal, date edit, XSS, permissions; viewports 390×844 and 1280×800; loading state not exercised"). An aggregate metric must never be presented as proof of a broader quality claim its cases did not cover. Substituting a green metric for an untested criterion is a named process violation (**aggregate-green substitution** — see the qa-tester skill's anti-patterns). Reports also carry a mandatory **"Not tested / not covered"** list; anything on it that belongs to the gate's mandatory scope blocks PASS exactly like a BLOCKED case.
-9. **Machine verification.** A gate report that follows `templates/GATE-REPORT.template.md` can be checked mechanically with `scripts/verify-gate.py <report.md> --gate <gate-key>`: it validates the coverage matrix (every row has a case, an existing non-empty evidence file, and a PASS result), the not-tested list, and the status consistency, and — with `--gate` — diffs the matrix against the gate's mandatory items in `workflow/gate-checklists.json`, so an item cannot be made to disappear by omitting its row. It exits non-zero on any violation. A report that fails the script is not submittable for the user's verdict, whatever its text claims.
+9. **Machine verification.** A gate report that follows `templates/GATE-REPORT.template.md` can be checked mechanically with `scripts/verify-gate.py <report.md> --gate <gate-key>`: it validates the coverage matrix (every row has a case, an existing non-empty evidence file, and a PASS result), the not-tested list, and the status consistency, and — with `--gate` — diffs the matrix against the gate's mandatory items in `workflow/gate-checklists.json`, so an item cannot be made to disappear by omitting its row. It exits non-zero on any violation. A report that fails the script is not eligible for an Orchestrator PASS, whatever its text claims.
 
 ## Spec law (complete SDD before execution)
 No execution role starts from an incomplete spec. A spec is **complete** only when all of these hold:
@@ -264,7 +270,7 @@ Before any code is written, the complete planning set gets one cross-check as a 
 - **Blocking verdict:** Gate 5 does not start until the audit comes back clean (no unresolved conflicts, gaps, or orphans).
 - **Ownership:** the Orchestrator runs or schedules the audit (see the orchestrator skill, Step 8.4) and records its verdict in STATUS.md.
 
-## The user's gate-review checklist (5 questions, ~5 minutes)
+## The Orchestrator's gate-review checklist (also available for user oversight) (5 questions, ~5 minutes)
 1. Does the artifact file exist and open?
 2. Does it follow the previous gate's artifact (or did the role invent extra scope)?
 3. Is anything fabricated outside the agreed scope?
@@ -283,10 +289,10 @@ Requirements changing mid-flight is normal; absorbing them silently is not.
 1. **Record the change** in the spec (new version) and in STATUS.md — what changed, who requested it, when.
 2. **Assess the blast radius:** which already-completed gates does the change touch (a changed business rule touches BA; a changed flow touches UI/UX; a changed data shape touches the Architect)?
 3. **Re-run ONLY the affected gates** — each re-checks its artifact against the changed spec and re-runs its gate test cases. Unaffected gates keep their PASS.
-4. The change is never "just handled" inside the current gate: if it alters scope, behavior, or routing, the Orchestrator re-presents the affected part for the user's approval, exactly as in the rework loop.
+4. The change is never "just handled" inside the current gate: if it alters scope, behavior, or routing, the Orchestrator records and rechecks the affected part, asking the user only when a product decision or authorization is missing.
 
 ## Retrospective (after Gate 8)
-Once a task is released (or closed), the Orchestrator appends a short lessons record to the task folder: what went well, what failed or surprised, which assumptions proved wrong, and what the company should do differently next time. Lessons that are durable (project facts, conventions, recurring pitfalls) are **proposed** as updates to `constitution/PROJECT-PROFILE.md` — the user approves them before they are written (see AGENTS.md).
+Once a task is released (or closed), the Orchestrator appends a short lessons record to the task folder: what went well, what failed or surprised, which assumptions proved wrong, and what the company should do differently next time. Lessons that are durable (project facts, conventions, recurring pitfalls) are **proposed** as updates to `constitution/PROJECT-PROFILE.md` — the Orchestrator records the rationale and updates them within the authorized task (see AGENTS.md).
 
 
 ---
@@ -433,7 +439,7 @@ reproduced and hides the pipeline defect that will recur.
 2. **Receivers check, senders prove.** Each SKILL.md states the acceptance criteria its receiver will apply; the sender completes their handoff checklist against those same criteria before passing.
 3. **Rework returns to the owner.** A defect goes back to the role that owns that decision (business rule → BA, contract → Architect, visual → UI/UX, code → Developer), never fixed silently by the finder.
 4. **The spec is the spine.** Every artifact references the spec (requirement IDs, acceptance criteria IDs) so any output can be traced back to what the user actually asked for.
-5. **STATUS.md is the board — and only the Orchestrator records verdicts in it.** The Orchestrator keeps `STATUS.md` current: which gate is active, what is waiting on whom, which risks are open. Other roles *submit* their status content (progress, evidence, risks) to the Orchestrator; they never mark their own gate PASS — PASS is the user's verdict, and the Orchestrator records it. On a STOP verdict, the Orchestrator closes STATUS.md with the final state and the reason, and archives the task folder as-is (see `workflow/MASTER-WORKFLOW.md`).
+5. **STATUS.md is the board — and only the Orchestrator records verdicts in it.** The Orchestrator keeps `STATUS.md` current: which gate is active, what is waiting on whom, which risks are open. Other roles *submit* their status content (progress, evidence, risks) to the Orchestrator; they never mark their own gate PASS — PASS is the Orchestrator's evidence-based verdict; the user supervises and may override it. On a STOP verdict, the Orchestrator closes STATUS.md with the final state and the reason, and archives the task folder as-is (see `workflow/MASTER-WORKFLOW.md`).
 
 
 ---
@@ -3005,10 +3011,10 @@ Users often send long, dense instructions. A long input is NOT a summary task �
 7.6. **Condensed BA (when routing skips the BA):** the Orchestrator condenses the BA essentials — the actors, the top user stories, and acceptance criteria for the main flow — into the spec itself, in a clearly marked `[CONDENSED BA]` block. Downstream roles treat that block as the BA input (see the substitution rule in `workflow/ROUTING-MATRIX.md`); a missing `01-ba.md` must never deadlock a task whose routing skipped the BA.
 
 ### Step 8 — Present Gate 0 for approval and open STATUS
-8.1. Create `STATUS.md` from the template, with Gate 0 in "awaiting approval" state.
-8.2. Present to the user in one go: playback + spec + routing, with the `[ASSUMPTION]`/`[TBC]` list highlighted so they approve it consciously.
-8.3. Only when the user approves: mark Gate 0 PASS in STATUS and hand off to the first team per Section 11. **Before that moment, no team may start.**
-8.4. **Coordination continues after Gate 0.** The Orchestrator stays the coordinator for the whole task: it records every gate verdict in STATUS.md (roles submit their status content; only the Orchestrator marks a gate PASS, and only on the user's verdict), and it runs or schedules the **Pre-Implementation Consistency Audit** after Gate 4 — the read-only cross-check of the complete planning set that must come back clean before Gate 5 starts (see `workflow/MASTER-WORKFLOW.md`).
+8.1. Create `STATUS.md` from the template with Gate 0 pending evaluation.
+8.2. Record playback, spec, routing, and the `[ASSUMPTION]`/`[TBC]` list for user oversight.
+8.3. Evaluate Gate 0 against its checklist and evidence; record the Orchestrator verdict in STATUS and hand off only after PASS. Ask the user only when a decision or authorization is genuinely missing; the user can supervise and override.
+8.4. **Coordination continues after Gate 0.** The Orchestrator stays the coordinator for the whole task: it records every gate verdict in STATUS.md (roles submit their status content; only the Orchestrator marks a gate PASS, based on the checklist and evidence), and it runs or schedules the **Pre-Implementation Consistency Audit** after Gate 4 — the read-only cross-check of the complete planning set that must come back clean before Gate 5 starts (see `workflow/MASTER-WORKFLOW.md`).
 
 ### Handling hard cases
 

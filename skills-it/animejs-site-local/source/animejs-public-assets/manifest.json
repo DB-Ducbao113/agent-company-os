@@ -1,0 +1,2359 @@
+{
+  "observedAt": "2026-12-03T15:13:44.759774+00:00",
+  "chrome": "158.0.8127.88",
+  "routes": {
+    "/ @ 1440x900": {
+      "status": 200,
+      "viewport": [
+        1440,
+        900
+      ],
+      "url": "https://animejs.com/",
+      "scenePositions": [
+        0,
+        650,
+        1100,
+        1485,
+        2400,
+        1485,
+        650,
+        0
+      ],
+      "contentPositions": [
+        720,
+        1440,
+        2160,
+        2880,
+        3600,
+        4320,
+        5040,
+        5760,
+        6480,
+        7200,
+        7920,
+        8640,
+        9360,
+        10080,
+        10800,
+        11520,
+        12240,
+        19657
+      ],
+      "console": [],
+      "failedRequests": [],
+      "assetsObserved": 11
+    },
+    "/learn @ 1440x900": {
+      "status": 200,
+      "viewport": [
+        1440,
+        900
+      ],
+      "url": "https://animejs.com/learn",
+      "contentPositions": [
+        720,
+        1355
+      ],
+      "console": [
+        {
+          "level": "warning",
+          "source": null,
+          "stage": "content-scroll"
+        },
+        {
+          "level": "error",
+          "source": null,
+          "stage": "content-scroll"
+        }
+      ],
+      "failedRequests": [
+        {
+          "url": "https://animejs.com/assets/videos/learn-animejs-course-teaser.mp4?v=1787698626",
+          "stage": "navigation",
+          "error": "net::ERR_ABORTED"
+        }
+      ],
+      "assetsObserved": 7
+    },
+    "/documentation @ 1440x900": {
+      "status": 200,
+      "viewport": [
+        1440,
+        900
+      ],
+      "url": "https://animejs.com/documentation",
+      "search": {
+        "query": "timeline",
+        "visible": true,
+        "responseStatus": 200
+      },
+      "contentPositions": [
+        720,
+        1440,
+        2143
+      ],
+      "console": [],
+      "failedRequests": [],
+      "assetsObserved": 9
+    },
+    "/editor @ 1440x900": {
+      "status": 200,
+      "viewport": [
+        1440,
+        900
+      ],
+      "url": "https://animejs.com/editor",
+      "demo": {
+        "iframe": "https://animejs.com/editor/demo",
+        "editorControls": 2
+      },
+      "contentPositions": [
+        720,
+        1440,
+        2160,
+        2880,
+        3600,
+        4320,
+        5040,
+        5760,
+        6480,
+        7200,
+        7587
+      ],
+      "console": [],
+      "failedRequests": [
+        {
+          "url": "https://animejs.com/assets/videos/features/feature-html-css.mp4?v=1796143670",
+          "stage": "navigation",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "url": "https://animejs.com/assets/videos/features/feature-svg.mp4?v=1796143670",
+          "stage": "content-scroll",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "url": "https://animejs.com/assets/videos/features/feature-shader.mp4?v=1796143670",
+          "stage": "content-scroll",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "url": "https://animejs.com/assets/videos/features/feature-zoom-docked.mp4?v=1796143670",
+          "stage": "content-scroll",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "url": "https://animejs.com/assets/videos/features/feature-zoom-versions.mp4?v=1796143670",
+          "stage": "content-scroll",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "url": "https://animejs.com/assets/videos/features/feature-zoom-revert.mp4?v=1796143670",
+          "stage": "content-scroll",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "url": "https://animejs.com/assets/videos/features/widget-ease-spring.mp4?v=1796143670",
+          "stage": "content-scroll",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "url": "https://animejs.com/assets/videos/features/widget-ease-steps.mp4?v=1796143670",
+          "stage": "content-scroll",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "url": "https://animejs.com/assets/videos/features/widget-gizmo.mp4?v=1796143670",
+          "stage": "content-scroll",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "url": "https://animejs.com/assets/videos/features/widget-random.mp4?v=1796143670",
+          "stage": "content-scroll",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "url": "https://animejs.com/assets/videos/features/widget-ease-irregular.mp4?v=1796143670",
+          "stage": "content-scroll",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "url": "https://animejs.com/assets/videos/features/widget-onscroll.mp4?v=1796143670",
+          "stage": "content-scroll",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "url": "https://animejs.com/assets/videos/features/widget-stagger.mp4?v=1796143670",
+          "stage": "content-scroll",
+          "error": "net::ERR_ABORTED"
+        }
+      ],
+      "assetsObserved": 48
+    },
+    "/ @ 390x844": {
+      "status": 200,
+      "viewport": [
+        390,
+        844
+      ],
+      "url": "https://animejs.com/",
+      "scenePositions": [
+        0,
+        650,
+        1100,
+        1485,
+        2400,
+        1485,
+        650,
+        0
+      ],
+      "contentPositions": [
+        675,
+        1350,
+        2025,
+        2700,
+        3375,
+        4050,
+        4725,
+        5400,
+        6075,
+        6750,
+        7425,
+        8100,
+        8775,
+        9450,
+        10125,
+        10800,
+        11475,
+        18871
+      ],
+      "console": [],
+      "failedRequests": [],
+      "assetsObserved": 31
+    }
+  },
+  "declaredMedia": {
+    "/learn": 1,
+    "/editor": 23
+  },
+  "assets": [
+    {
+      "url": "https://animejs.com/assets/audio/anime.mp3?v=1796143669",
+      "kind": "audio",
+      "scenarios": [
+        "/editor @ 1440x900",
+        "/editor @ previously observed public media"
+      ],
+      "observations": [
+        {
+          "scenario": "/editor @ 1440x900",
+          "stage": "complete-media-get",
+          "status": 200
+        },
+        {
+          "scenario": "/editor @ previously observed public media",
+          "stage": "public-media-get",
+          "status": 200
+        }
+      ],
+      "file": "files/41201f8048e8-anime.mp3",
+      "bytes": 11904,
+      "sha256": "41201f8048e83b006d1a316d84f47477bd829bba2ce549d50119f2f9d8bf61f3",
+      "mime": "audio/mpeg",
+      "transfer": "public-get-from-dom"
+    },
+    {
+      "url": "https://animejs.com/assets/draco/draco_decoder.wasm",
+      "kind": "wasm",
+      "scenarios": [
+        "/ @ 1440x900",
+        "/ @ 390x844",
+        "/documentation @ 1440x900",
+        "/editor @ 1440x900",
+        "/learn @ 1440x900"
+      ],
+      "observations": [
+        {
+          "scenario": "/ @ 1440x900",
+          "stage": "navigation",
+          "status": 200
+        },
+        {
+          "scenario": "/ @ 390x844",
+          "stage": "navigation",
+          "status": 200
+        },
+        {
+          "scenario": "/documentation @ 1440x900",
+          "stage": "search-timeline",
+          "status": 200
+        },
+        {
+          "scenario": "/editor @ 1440x900",
+          "stage": "content-scroll",
+          "status": 200
+        },
+        {
+          "scenario": "/learn @ 1440x900",
+          "stage": "content-scroll",
+          "status": 200
+        }
+      ],
+      "file": "files/c55a594e8ffd-draco_decoder.wasm",
+      "bytes": 285747,
+      "sha256": "c55a594e8ffd18426d36b27fea9618af3df5e173640a3e56d46f09d76f0574f2",
+      "mime": "application/wasm",
+      "transfer": "browser-response"
+    },
+    {
+      "url": "https://animejs.com/assets/fonts/DINish[slnt,wdth,wght].woff2",
+      "kind": "font",
+      "scenarios": [
+        "/ @ 1440x900",
+        "/ @ 390x844",
+        "/documentation @ 1440x900",
+        "/editor @ 1440x900",
+        "/learn @ 1440x900"
+      ],
+      "observations": [
+        {
+          "scenario": "/ @ 1440x900",
+          "stage": "navigation",
+          "status": 200
+        },
+        {
+          "scenario": "/ @ 390x844",
+          "stage": "navigation",
+          "status": 200
+        },
+        {
+          "scenario": "/documentation @ 1440x900",
+          "stage": "navigation",
+          "status": 200
+        },
+        {
+          "scenario": "/editor @ 1440x900",
+          "stage": "navigation",
+          "status": 200
+        },
+        {
+          "scenario": "/learn @ 1440x900",
+          "stage": "content-scroll",
+          "status": 200
+        },
+        {
+          "scenario": "/learn @ 1440x900",
+          "stage": "navigation",
+          "status": 200
+        }
+      ],
+      "file": "files/9ece3c1476e6-DINish[slnt,wdth,wght].woff2",
+      "bytes": 260281,
+      "sha256": "9ece3c1476e651b8b6815319d631289174aa037e2fa54d94e9963cfad5cd4350",
+      "mime": "",
+      "transfer": "browser-response"
+    },
+    {
+      "url": "https://animejs.com/assets/fonts/IoskeleyMonoNL-ExtraBold.woff2",
+      "kind": "font",
+      "scenarios": [
+        "/ @ 1440x900",
+        "/ @ 390x844",
+        "/documentation @ 1440x900",
+        "/editor @ 1440x900",
+        "/learn @ 1440x900"
+      ],
+      "observations": [
+        {
+          "scenario": "/ @ 1440x900",
+          "stage": "navigation",
+          "status": 200
+        },
+        {
+          "scenario": "/ @ 390x844",
+          "stage": "navigation",
+          "status": 200
+        },
+        {
+          "scenario": "/documentation @ 1440x900",
+          "stage": "navigation",
+          "status": 200
+        },
+        {
+          "scenario": "/editor @ 1440x900",
+          "stage": "navigation",
+          "status": 200
+        },
+        {
+          "scenario": "/learn @ 1440x900",
+          "stage": "navigation",
+          "status": 200
+        }
+      ],
+      "file": "files/2da57a060274-IoskeleyMonoNL-ExtraBold.woff2",
+      "bytes": 33740,
+      "sha256": "2da57a060274599a4fd82733f4cd85238cf9aeb1030532f24caf5d90380056f7",
+      "mime": "font/woff2",
+      "transfer": "browser-response"
+    },
+    {
+      "url": "https://animejs.com/assets/fonts/IoskeleyMonoNL-Regular.woff2",
+      "kind": "font",
+      "scenarios": [
+        "/ @ 1440x900",
+        "/ @ 390x844",
+        "/documentation @ 1440x900",
+        "/editor @ 1440x900"
+      ],
+      "observations": [
+        {
+          "scenario": "/ @ 1440x900",
+          "stage": "navigation",
+          "status": 200
+        },
+        {
+          "scenario": "/ @ 390x844",
+          "stage": "navigation",
+          "status": 200
+        },
+        {
+          "scenario": "/documentation @ 1440x900",
+          "stage": "search-timeline",
+          "status": 200
+        },
+        {
+          "scenario": "/editor @ 1440x900",
+          "stage": "navigation",
+          "status": 200
+        }
+      ],
+      "file": "files/4e87e5ee42d2-IoskeleyMonoNL-Regular.woff2",
+      "bytes": 33812,
+      "sha256": "4e87e5ee42d2d6ab7d4acbd151440d8bc88159a0f41790e47726fced7b982684",
+      "mime": "font/woff2",
+      "transfer": "browser-response"
+    },
+    {
+      "url": "https://animejs.com/assets/fonts/IoskeleyMonoNL-Regular.woff2?v=1796143669",
+      "kind": "font",
+      "scenarios": [
+        "/editor @ 1440x900"
+      ],
+      "observations": [
+        {
+          "scenario": "/editor @ 1440x900",
+          "stage": "content-scroll",
+          "status": 200
+        }
+      ],
+      "file": "files/4e87e5ee42d2-IoskeleyMonoNL-Regular.woff2",
+      "bytes": 33812,
+      "sha256": "4e87e5ee42d2d6ab7d4acbd151440d8bc88159a0f41790e47726fced7b982684",
+      "mime": "font/woff2",
+      "transfer": "browser-response"
+    },
+    {
+      "url": "https://animejs.com/assets/fonts/IoskeleyMonoNL-SemiBold.woff2",
+      "kind": "font",
+      "scenarios": [
+        "/ @ 1440x900",
+        "/ @ 390x844",
+        "/documentation @ 1440x900",
+        "/editor @ 1440x900",
+        "/learn @ 1440x900"
+      ],
+      "observations": [
+        {
+          "scenario": "/ @ 1440x900",
+          "stage": "navigation",
+          "status": 200
+        },
+        {
+          "scenario": "/ @ 390x844",
+          "stage": "navigation",
+          "status": 200
+        },
+        {
+          "scenario": "/documentation @ 1440x900",
+          "stage": "navigation",
+          "status": 200
+        },
+        {
+          "scenario": "/editor @ 1440x900",
+          "stage": "navigation",
+          "status": 200
+        },
+        {
+          "scenario": "/learn @ 1440x900",
+          "stage": "content-scroll",
+          "status": 200
+        },
+        {
+          "scenario": "/learn @ 1440x900",
+          "stage": "navigation",
+          "status": 200
+        }
+      ],
+      "file": "files/3dd8cd8a9498-IoskeleyMonoNL-SemiBold.woff2",
+      "bytes": 33796,
+      "sha256": "3dd8cd8a9498cf5aee46e1f156a59482f5ff6f9eacaebc50aa8b0767d3e2d748",
+      "mime": "font/woff2",
+      "transfer": "browser-response"
+    },
+    {
+      "url": "https://animejs.com/assets/images/favicon.png",
+      "kind": "image",
+      "scenarios": [
+        "/ @ 1440x900",
+        "/ @ 390x844",
+        "/documentation @ 1440x900",
+        "/editor @ 1440x900",
+        "/learn @ 1440x900"
+      ],
+      "observations": [
+        {
+          "scenario": "/ @ 1440x900",
+          "stage": "home-scroll",
+          "status": 200
+        },
+        {
+          "scenario": "/ @ 1440x900",
+          "stage": "navigation",
+          "status": 200
+        },
+        {
+          "scenario": "/ @ 390x844",
+          "stage": "home-scroll",
+          "status": 200
+        },
+        {
+          "scenario": "/ @ 390x844",
+          "stage": "navigation",
+          "status": 200
+        },
+        {
+          "scenario": "/documentation @ 1440x900",
+          "stage": "navigation",
+          "status": 200
+        },
+        {
+          "scenario": "/documentation @ 1440x900",
+          "stage": "search-timeline",
+          "status": 200
+        },
+        {
+          "scenario": "/editor @ 1440x900",
+          "stage": "content-scroll",
+          "status": 200
+        },
+        {
+          "scenario": "/editor @ 1440x900",
+          "stage": "editor-iframe",
+          "status": 200
+        },
+        {
+          "scenario": "/learn @ 1440x900",
+          "stage": "complete-media-get",
+          "status": 200
+        }
+      ],
+      "file": "files/f85cb516d39d-favicon.png",
+      "bytes": 2926,
+      "sha256": "f85cb516d39dc05b4bb3c14ea20d66ccc479e825ab05f1ebf79a12bec1df6cda",
+      "mime": "image/png",
+      "transfer": "browser-response"
+    },
+    {
+      "url": "https://animejs.com/assets/images/icons/drop-down.svg",
+      "kind": "image",
+      "scenarios": [
+        "/documentation @ 1440x900"
+      ],
+      "observations": [
+        {
+          "scenario": "/documentation @ 1440x900",
+          "stage": "navigation",
+          "status": 200
+        }
+      ],
+      "file": "files/55a9a3ca5354-drop-down.svg",
+      "bytes": 214,
+      "sha256": "55a9a3ca535437414c3aff14073dd1457644f78f22ccb1225192bc2a26ab1afa",
+      "mime": "image/svg+xml",
+      "transfer": "browser-response"
+    },
+    {
+      "url": "https://animejs.com/assets/images/og-template.png",
+      "kind": "image",
+      "scenarios": [
+        "/ @ 1440x900",
+        "/ @ 390x844",
+        "/editor @ 1440x900"
+      ],
+      "observations": [
+        {
+          "scenario": "/ @ 1440x900",
+          "stage": "content-scroll",
+          "status": 200
+        },
+        {
+          "scenario": "/ @ 390x844",
+          "stage": "content-scroll",
+          "status": 200
+        },
+        {
+          "scenario": "/editor @ 1440x900",
+          "stage": "content-scroll",
+          "status": 200
+        }
+      ],
+      "file": "files/ebcce325cf07-og-template.png",
+      "bytes": 118041,
+      "sha256": "ebcce325cf0758def12f1f437b556229ede75376291ceb42b5bb36bd1631b964",
+      "mime": "image/png",
+      "transfer": "browser-response"
+    },
+    {
+      "url": "https://animejs.com/assets/models/engine.glb",
+      "kind": "model",
+      "scenarios": [
+        "/ @ 1440x900",
+        "/ @ 390x844",
+        "/documentation @ 1440x900",
+        "/editor @ 1440x900",
+        "/learn @ 1440x900"
+      ],
+      "observations": [
+        {
+          "scenario": "/ @ 1440x900",
+          "stage": "navigation",
+          "status": 200
+        },
+        {
+          "scenario": "/ @ 390x844",
+          "stage": "navigation",
+          "status": 200
+        },
+        {
+          "scenario": "/documentation @ 1440x900",
+          "stage": "search-timeline",
+          "status": 200
+        },
+        {
+          "scenario": "/editor @ 1440x900",
+          "stage": "content-scroll",
+          "status": 200
+        },
+        {
+          "scenario": "/learn @ 1440x900",
+          "stage": "complete-media-get",
+          "status": 200
+        }
+      ],
+      "file": "files/229caab855ee-engine.glb",
+      "bytes": 196880,
+      "sha256": "229caab855eed2e124624c1067678482b2f73d579e5199b86222dd08d3dfaa4f",
+      "mime": "model/gltf-binary",
+      "transfer": "browser-response"
+    },
+    {
+      "url": "https://animejs.com/assets/videos/features/feature-auto-layout.mp4?v=1796143669",
+      "kind": "video",
+      "scenarios": [
+        "/editor @ public media in DOM"
+      ],
+      "observations": [
+        {
+          "scenario": "/editor @ public media in DOM",
+          "stage": "public-media-get",
+          "status": 200
+        }
+      ],
+      "file": "files/93b0d67c3dd9-feature-auto-layout.mp4",
+      "bytes": 4875056,
+      "sha256": "93b0d67c3dd9f4a777e3039f4bd5a9428ec1314eb8acedd9ff02c5b8af2d88e0",
+      "mime": "video/mp4",
+      "transfer": "public-get-from-dom"
+    },
+    {
+      "url": "https://animejs.com/assets/videos/features/feature-auto-layout.webp?v=1796143669",
+      "kind": "image",
+      "scenarios": [
+        "/editor @ 1440x900"
+      ],
+      "observations": [
+        {
+          "scenario": "/editor @ 1440x900",
+          "stage": "content-scroll",
+          "status": 200
+        }
+      ],
+      "file": "files/a064f66b08e8-feature-auto-layout.webp",
+      "bytes": 17270,
+      "sha256": "a064f66b08e8ed28058d2fb3a08e29582ff09c4691408cf6572cbbf33aeef5c7",
+      "mime": "image/webp",
+      "transfer": "browser-response"
+    },
+    {
+      "url": "https://animejs.com/assets/videos/features/feature-html-css.mp4?v=1796143670",
+      "kind": "video",
+      "scenarios": [
+        "/editor @ 1440x900",
+        "/editor @ public media in DOM"
+      ],
+      "observations": [
+        {
+          "scenario": "/editor @ 1440x900",
+          "stage": "complete-media-get",
+          "status": 200
+        },
+        {
+          "scenario": "/editor @ 1440x900",
+          "stage": "content-scroll",
+          "status": 206
+        },
+        {
+          "scenario": "/editor @ 1440x900",
+          "stage": "navigation",
+          "status": 206
+        }
+      ],
+      "file": "files/01439f275838-feature-html-css.mp4",
+      "bytes": 3178645,
+      "sha256": "01439f275838a2b65e0829244bedc866d309505493ba30ac29e448bc96a6bdc2",
+      "mime": "video/mp4",
+      "transfer": "complete-get-after-range"
+    },
+    {
+      "url": "https://animejs.com/assets/videos/features/feature-html-css.webp?v=1796143670",
+      "kind": "image",
+      "scenarios": [
+        "/editor @ 1440x900"
+      ],
+      "observations": [
+        {
+          "scenario": "/editor @ 1440x900",
+          "stage": "content-scroll",
+          "status": 200
+        }
+      ],
+      "file": "files/85645c5e71a7-feature-html-css.webp",
+      "bytes": 87576,
+      "sha256": "85645c5e71a7d8192f83f49a7b3bdf24b051cb4ed872df014cd5461bcb8db59b",
+      "mime": "image/webp",
+      "transfer": "browser-response"
+    },
+    {
+      "url": "https://animejs.com/assets/videos/features/feature-shader.mp4?v=1796143670",
+      "kind": "video",
+      "scenarios": [
+        "/editor @ 1440x900",
+        "/editor @ public media in DOM"
+      ],
+      "observations": [
+        {
+          "scenario": "/editor @ 1440x900",
+          "stage": "complete-media-get",
+          "status": 200
+        },
+        {
+          "scenario": "/editor @ 1440x900",
+          "stage": "content-scroll",
+          "status": 206
+        }
+      ],
+      "file": "files/c5f7af0d6191-feature-shader.mp4",
+      "bytes": 7303641,
+      "sha256": "c5f7af0d61910004441d6a2629021e6d3dcafa0af69008ef6972d1ce6c95a830",
+      "mime": "video/mp4",
+      "transfer": "complete-get-after-range"
+    },
+    {
+      "url": "https://animejs.com/assets/videos/features/feature-shader.webp?v=1796143670",
+      "kind": "image",
+      "scenarios": [
+        "/editor @ 1440x900"
+      ],
+      "observations": [
+        {
+          "scenario": "/editor @ 1440x900",
+          "stage": "content-scroll",
+          "status": 200
+        }
+      ],
+      "file": "files/7b4403ab51af-feature-shader.webp",
+      "bytes": 167658,
+      "sha256": "7b4403ab51af2ccf297730242bc6e1751433d20f8889e6225e8d8af5383b1549",
+      "mime": "image/webp",
+      "transfer": "browser-response"
+    },
+    {
+      "url": "https://animejs.com/assets/videos/features/feature-svg.mp4?v=1796143670",
+      "kind": "video",
+      "scenarios": [
+        "/editor @ 1440x900",
+        "/editor @ public media in DOM"
+      ],
+      "observations": [
+        {
+          "scenario": "/editor @ 1440x900",
+          "stage": "complete-media-get",
+          "status": 200
+        },
+        {
+          "scenario": "/editor @ 1440x900",
+          "stage": "content-scroll",
+          "status": 206
+        }
+      ],
+      "file": "files/b2d1482b261a-feature-svg.mp4",
+      "bytes": 3837284,
+      "sha256": "b2d1482b261af87789ce630194714d7ef138ffbd0544aeed7b270065ec2ade51",
+      "mime": "video/mp4",
+      "transfer": "complete-get-after-range"
+    },
+    {
+      "url": "https://animejs.com/assets/videos/features/feature-svg.webp?v=1796143670",
+      "kind": "image",
+      "scenarios": [
+        "/editor @ 1440x900"
+      ],
+      "observations": [
+        {
+          "scenario": "/editor @ 1440x900",
+          "stage": "content-scroll",
+          "status": 200
+        }
+      ],
+      "file": "files/ab8b4256641c-feature-svg.webp",
+      "bytes": 52330,
+      "sha256": "ab8b4256641c400ef32e6273667329d092533f19e5e76985d2c96d47c56125f6",
+      "mime": "image/webp",
+      "transfer": "browser-response"
+    },
+    {
+      "url": "https://animejs.com/assets/videos/features/feature-threejs.mp4?v=1796143670",
+      "kind": "video",
+      "scenarios": [
+        "/editor @ public media in DOM"
+      ],
+      "observations": [
+        {
+          "scenario": "/editor @ public media in DOM",
+          "stage": "public-media-get",
+          "status": 200
+        }
+      ],
+      "file": "files/7459aaf7cdb6-feature-threejs.mp4",
+      "bytes": 4424194,
+      "sha256": "7459aaf7cdb630670881def4c8dfe05f53710915f810c88275ffc6db7673eb42",
+      "mime": "video/mp4",
+      "transfer": "public-get-from-dom"
+    },
+    {
+      "url": "https://animejs.com/assets/videos/features/feature-threejs.webp?v=1796143670",
+      "kind": "image",
+      "scenarios": [
+        "/editor @ 1440x900"
+      ],
+      "observations": [
+        {
+          "scenario": "/editor @ 1440x900",
+          "stage": "content-scroll",
+          "status": 200
+        }
+      ],
+      "file": "files/15934a175c8c-feature-threejs.webp",
+      "bytes": 56748,
+      "sha256": "15934a175c8c14e2ce4fd57b5f55a773eb915c7619ef1a3da047b8040dd16bf7",
+      "mime": "image/webp",
+      "transfer": "browser-response"
+    },
+    {
+      "url": "https://animejs.com/assets/videos/features/feature-zoom-add-property.mp4?v=1796143670",
+      "kind": "video",
+      "scenarios": [
+        "/editor @ public media in DOM"
+      ],
+      "observations": [
+        {
+          "scenario": "/editor @ public media in DOM",
+          "stage": "public-media-get",
+          "status": 200
+        }
+      ],
+      "file": "files/6993b9938ee7-feature-zoom-add-property.mp4",
+      "bytes": 630745,
+      "sha256": "6993b9938ee707c9cb6526eb2d4ad258719aeacc1474973fde738aa4c3446ce8",
+      "mime": "video/mp4",
+      "transfer": "public-get-from-dom"
+    },
+    {
+      "url": "https://animejs.com/assets/videos/features/feature-zoom-add-property.webp?v=1796143670",
+      "kind": "image",
+      "scenarios": [
+        "/editor @ 1440x900"
+      ],
+      "observations": [
+        {
+          "scenario": "/editor @ 1440x900",
+          "stage": "content-scroll",
+          "status": 200
+        }
+      ],
+      "file": "files/c24ed1a610b9-feature-zoom-add-property.webp",
+      "bytes": 21358,
+      "sha256": "c24ed1a610b9dc57d4aaa0198f07605ad1bf91060b6109e5a2b79c8dc2e2d96e",
+      "mime": "image/webp",
+      "transfer": "browser-response"
+    },
+    {
+      "url": "https://animejs.com/assets/videos/features/feature-zoom-clamp.mp4?v=1796143670",
+      "kind": "video",
+      "scenarios": [
+        "/editor @ public media in DOM"
+      ],
+      "observations": [
+        {
+          "scenario": "/editor @ public media in DOM",
+          "stage": "public-media-get",
+          "status": 200
+        }
+      ],
+      "file": "files/70e2d5592c97-feature-zoom-clamp.mp4",
+      "bytes": 586228,
+      "sha256": "70e2d5592c9738a894bc2ae4f39afe528af2906ba7d2200873a2946b6b814f7c",
+      "mime": "video/mp4",
+      "transfer": "public-get-from-dom"
+    },
+    {
+      "url": "https://animejs.com/assets/videos/features/feature-zoom-clamp.webp?v=1796143670",
+      "kind": "image",
+      "scenarios": [
+        "/editor @ 1440x900"
+      ],
+      "observations": [
+        {
+          "scenario": "/editor @ 1440x900",
+          "stage": "content-scroll",
+          "status": 200
+        }
+      ],
+      "file": "files/70df6b5fdec0-feature-zoom-clamp.webp",
+      "bytes": 34116,
+      "sha256": "70df6b5fdec0aa5a1f87eba098248f85e178d059888f6dd7fe96d423c2d9519f",
+      "mime": "image/webp",
+      "transfer": "browser-response"
+    },
+    {
+      "url": "https://animejs.com/assets/videos/features/feature-zoom-copy-params.mp4?v=1796143670",
+      "kind": "video",
+      "scenarios": [
+        "/editor @ public media in DOM"
+      ],
+      "observations": [
+        {
+          "scenario": "/editor @ public media in DOM",
+          "stage": "public-media-get",
+          "status": 200
+        }
+      ],
+      "file": "files/257048d7de19-feature-zoom-copy-params.mp4",
+      "bytes": 308626,
+      "sha256": "257048d7de1945c704d3a7468bbd88bb8496ff7b793a7b5c0074f6997d33c55e",
+      "mime": "video/mp4",
+      "transfer": "public-get-from-dom"
+    },
+    {
+      "url": "https://animejs.com/assets/videos/features/feature-zoom-copy-params.webp?v=1796143670",
+      "kind": "image",
+      "scenarios": [
+        "/editor @ 1440x900"
+      ],
+      "observations": [
+        {
+          "scenario": "/editor @ 1440x900",
+          "stage": "content-scroll",
+          "status": 200
+        }
+      ],
+      "file": "files/742657bf48c6-feature-zoom-copy-params.webp",
+      "bytes": 25734,
+      "sha256": "742657bf48c6c69fbbb953d3c28b335092a813f23cfc9915277fdebc5691ec50",
+      "mime": "image/webp",
+      "transfer": "browser-response"
+    },
+    {
+      "url": "https://animejs.com/assets/videos/features/feature-zoom-docked.mp4?v=1796143670",
+      "kind": "video",
+      "scenarios": [
+        "/editor @ 1440x900",
+        "/editor @ public media in DOM"
+      ],
+      "observations": [
+        {
+          "scenario": "/editor @ 1440x900",
+          "stage": "complete-media-get",
+          "status": 200
+        },
+        {
+          "scenario": "/editor @ 1440x900",
+          "stage": "content-scroll",
+          "status": 206
+        }
+      ],
+      "file": "files/6234a5de67f1-feature-zoom-docked.mp4",
+      "bytes": 157555,
+      "sha256": "6234a5de67f128e152bc4d5eb402d3fb522109e6930eeb49a81a29cf6ae707a7",
+      "mime": "video/mp4",
+      "transfer": "complete-get-after-range"
+    },
+    {
+      "url": "https://animejs.com/assets/videos/features/feature-zoom-docked.webp?v=1796143670",
+      "kind": "image",
+      "scenarios": [
+        "/editor @ 1440x900"
+      ],
+      "observations": [
+        {
+          "scenario": "/editor @ 1440x900",
+          "stage": "content-scroll",
+          "status": 200
+        }
+      ],
+      "file": "files/f64b0ccfd0d7-feature-zoom-docked.webp",
+      "bytes": 15436,
+      "sha256": "f64b0ccfd0d7bd20e62b362339a7f78408f6cc6a4aa9802ff5294e34c9cdb805",
+      "mime": "image/webp",
+      "transfer": "browser-response"
+    },
+    {
+      "url": "https://animejs.com/assets/videos/features/feature-zoom-keyframes.mp4?v=1796143670",
+      "kind": "video",
+      "scenarios": [
+        "/editor @ public media in DOM"
+      ],
+      "observations": [
+        {
+          "scenario": "/editor @ public media in DOM",
+          "stage": "public-media-get",
+          "status": 200
+        }
+      ],
+      "file": "files/3ab5ac7cb473-feature-zoom-keyframes.mp4",
+      "bytes": 514355,
+      "sha256": "3ab5ac7cb47348ff7cc2e7fc9d4b41785abb5f66369227ca25fc497f25910b9e",
+      "mime": "video/mp4",
+      "transfer": "public-get-from-dom"
+    },
+    {
+      "url": "https://animejs.com/assets/videos/features/feature-zoom-keyframes.webp?v=1796143670",
+      "kind": "image",
+      "scenarios": [
+        "/editor @ 1440x900"
+      ],
+      "observations": [
+        {
+          "scenario": "/editor @ 1440x900",
+          "stage": "content-scroll",
+          "status": 200
+        }
+      ],
+      "file": "files/173bd0ee6d33-feature-zoom-keyframes.webp",
+      "bytes": 26070,
+      "sha256": "173bd0ee6d33898227daf36e3f0e2d8cb33c1074447a2086001d01e29cedcccb",
+      "mime": "image/webp",
+      "transfer": "browser-response"
+    },
+    {
+      "url": "https://animejs.com/assets/videos/features/feature-zoom-mute.mp4?v=1796143670",
+      "kind": "video",
+      "scenarios": [
+        "/editor @ public media in DOM"
+      ],
+      "observations": [
+        {
+          "scenario": "/editor @ public media in DOM",
+          "stage": "public-media-get",
+          "status": 200
+        }
+      ],
+      "file": "files/c5afd58bbaa3-feature-zoom-mute.mp4",
+      "bytes": 265702,
+      "sha256": "c5afd58bbaa33c53dadd0c48498600974398d778260b2e9efde76bdce6601c1a",
+      "mime": "video/mp4",
+      "transfer": "public-get-from-dom"
+    },
+    {
+      "url": "https://animejs.com/assets/videos/features/feature-zoom-mute.webp?v=1796143670",
+      "kind": "image",
+      "scenarios": [
+        "/editor @ 1440x900"
+      ],
+      "observations": [
+        {
+          "scenario": "/editor @ 1440x900",
+          "stage": "content-scroll",
+          "status": 200
+        }
+      ],
+      "file": "files/a3d25c64e4bb-feature-zoom-mute.webp",
+      "bytes": 26182,
+      "sha256": "a3d25c64e4bbed630a79a43cdfa4dcac591ed4c8455d0cdd1c657a6b7a86ed60",
+      "mime": "image/webp",
+      "transfer": "browser-response"
+    },
+    {
+      "url": "https://animejs.com/assets/videos/features/feature-zoom-revert.mp4?v=1796143670",
+      "kind": "video",
+      "scenarios": [
+        "/editor @ 1440x900",
+        "/editor @ public media in DOM"
+      ],
+      "observations": [
+        {
+          "scenario": "/editor @ 1440x900",
+          "stage": "complete-media-get",
+          "status": 200
+        },
+        {
+          "scenario": "/editor @ 1440x900",
+          "stage": "content-scroll",
+          "status": 206
+        }
+      ],
+      "file": "files/e583370d6eca-feature-zoom-revert.mp4",
+      "bytes": 240685,
+      "sha256": "e583370d6eca042914cecd66d2c5f62602f05d5e4fef5ac5633f78ca31ee4012",
+      "mime": "video/mp4",
+      "transfer": "complete-get-after-range"
+    },
+    {
+      "url": "https://animejs.com/assets/videos/features/feature-zoom-revert.webp?v=1796143670",
+      "kind": "image",
+      "scenarios": [
+        "/editor @ 1440x900"
+      ],
+      "observations": [
+        {
+          "scenario": "/editor @ 1440x900",
+          "stage": "content-scroll",
+          "status": 200
+        }
+      ],
+      "file": "files/3e602aa8fc30-feature-zoom-revert.webp",
+      "bytes": 20638,
+      "sha256": "3e602aa8fc305b8c51a98f6fd439756d3aacac9bf08adfd471f4f5b6911ffa11",
+      "mime": "image/webp",
+      "transfer": "browser-response"
+    },
+    {
+      "url": "https://animejs.com/assets/videos/features/feature-zoom-segments.mp4?v=1796143670",
+      "kind": "video",
+      "scenarios": [
+        "/editor @ 1440x900",
+        "/editor @ public media in DOM"
+      ],
+      "observations": [
+        {
+          "scenario": "/editor @ 1440x900",
+          "stage": "content-scroll",
+          "status": 206
+        }
+      ],
+      "file": "files/822be6aedb3c-feature-zoom-segments.mp4",
+      "bytes": 429816,
+      "sha256": "822be6aedb3cae24c3a91e9ff81a20b24ba3be1b0564d978f516c338ba53113d",
+      "mime": "video/mp4",
+      "transfer": "browser-range-covering-entire-file"
+    },
+    {
+      "url": "https://animejs.com/assets/videos/features/feature-zoom-segments.webp?v=1796143670",
+      "kind": "image",
+      "scenarios": [
+        "/editor @ 1440x900"
+      ],
+      "observations": [
+        {
+          "scenario": "/editor @ 1440x900",
+          "stage": "content-scroll",
+          "status": 200
+        }
+      ],
+      "file": "files/1bcadd28d52e-feature-zoom-segments.webp",
+      "bytes": 31314,
+      "sha256": "1bcadd28d52e5c62ed50efa49bc77d3dd813ab744153a20e54ea93b984d4ec7d",
+      "mime": "image/webp",
+      "transfer": "browser-response"
+    },
+    {
+      "url": "https://animejs.com/assets/videos/features/feature-zoom-versions.mp4?v=1796143670",
+      "kind": "video",
+      "scenarios": [
+        "/editor @ 1440x900",
+        "/editor @ public media in DOM"
+      ],
+      "observations": [
+        {
+          "scenario": "/editor @ 1440x900",
+          "stage": "complete-media-get",
+          "status": 200
+        },
+        {
+          "scenario": "/editor @ 1440x900",
+          "stage": "content-scroll",
+          "status": 206
+        }
+      ],
+      "file": "files/cd291fbf3adb-feature-zoom-versions.mp4",
+      "bytes": 1561124,
+      "sha256": "cd291fbf3adbec0328e98ac7931939616591ab98b726bd32258799a3f959c7a9",
+      "mime": "video/mp4",
+      "transfer": "complete-get-after-range"
+    },
+    {
+      "url": "https://animejs.com/assets/videos/features/feature-zoom-versions.webp?v=1796143670",
+      "kind": "image",
+      "scenarios": [
+        "/editor @ 1440x900"
+      ],
+      "observations": [
+        {
+          "scenario": "/editor @ 1440x900",
+          "stage": "content-scroll",
+          "status": 200
+        }
+      ],
+      "file": "files/f2f267e83fa0-feature-zoom-versions.webp",
+      "bytes": 90122,
+      "sha256": "f2f267e83fa0393e5ee4d1bde74eec8950977718ad40efa96d54870960641634",
+      "mime": "image/webp",
+      "transfer": "browser-response"
+    },
+    {
+      "url": "https://animejs.com/assets/videos/features/features-onscroll-animation.mp4?v=1796143670",
+      "kind": "video",
+      "scenarios": [
+        "/editor @ public media in DOM"
+      ],
+      "observations": [
+        {
+          "scenario": "/editor @ public media in DOM",
+          "stage": "public-media-get",
+          "status": 200
+        }
+      ],
+      "file": "files/2efe5d59b9a9-features-onscroll-animation.mp4",
+      "bytes": 5401984,
+      "sha256": "2efe5d59b9a9d893f25827db7dda9a27228fbc101b5592ffada70a4930b408a2",
+      "mime": "video/mp4",
+      "transfer": "public-get-from-dom"
+    },
+    {
+      "url": "https://animejs.com/assets/videos/features/features-onscroll-animation.webp?v=1796143670",
+      "kind": "image",
+      "scenarios": [
+        "/editor @ 1440x900"
+      ],
+      "observations": [
+        {
+          "scenario": "/editor @ 1440x900",
+          "stage": "content-scroll",
+          "status": 200
+        }
+      ],
+      "file": "files/d1c9364e1e5c-features-onscroll-animation.webp",
+      "bytes": 60340,
+      "sha256": "d1c9364e1e5cb21fb394cef395c3eece10d3febeff00bb50326d54d4121c5b0e",
+      "mime": "image/webp",
+      "transfer": "browser-response"
+    },
+    {
+      "url": "https://animejs.com/assets/videos/features/widget-ease-irregular.mp4?v=1796143670",
+      "kind": "video",
+      "scenarios": [
+        "/editor @ 1440x900",
+        "/editor @ public media in DOM"
+      ],
+      "observations": [
+        {
+          "scenario": "/editor @ 1440x900",
+          "stage": "content-scroll",
+          "status": 206
+        }
+      ],
+      "file": "files/9189115d66b1-widget-ease-irregular.mp4",
+      "bytes": 785016,
+      "sha256": "9189115d66b1b191befa48c2406802983512cdd27d56bb027efffd82d48cba19",
+      "mime": "video/mp4",
+      "transfer": "browser-range-covering-entire-file"
+    },
+    {
+      "url": "https://animejs.com/assets/videos/features/widget-ease-spring.mp4?v=1796143670",
+      "kind": "video",
+      "scenarios": [
+        "/editor @ 1440x900",
+        "/editor @ public media in DOM"
+      ],
+      "observations": [
+        {
+          "scenario": "/editor @ 1440x900",
+          "stage": "content-scroll",
+          "status": 206
+        }
+      ],
+      "file": "files/9ce6693692d3-widget-ease-spring.mp4",
+      "bytes": 821555,
+      "sha256": "9ce6693692d337d1bc95de35ca24cb8cd2dac174875730f47609f3abb28e59e4",
+      "mime": "video/mp4",
+      "transfer": "browser-range-covering-entire-file"
+    },
+    {
+      "url": "https://animejs.com/assets/videos/features/widget-ease-steps.mp4?v=1796143670",
+      "kind": "video",
+      "scenarios": [
+        "/editor @ 1440x900",
+        "/editor @ public media in DOM"
+      ],
+      "observations": [
+        {
+          "scenario": "/editor @ 1440x900",
+          "stage": "content-scroll",
+          "status": 206
+        }
+      ],
+      "file": "files/aa5810dead56-widget-ease-steps.mp4",
+      "bytes": 296411,
+      "sha256": "aa5810dead56551af66b3568720d0014536c41b7d947742fa621329f5de5eac7",
+      "mime": "video/mp4",
+      "transfer": "browser-range-covering-entire-file"
+    },
+    {
+      "url": "https://animejs.com/assets/videos/features/widget-gizmo.mp4?v=1796143670",
+      "kind": "video",
+      "scenarios": [
+        "/editor @ 1440x900",
+        "/editor @ public media in DOM"
+      ],
+      "observations": [
+        {
+          "scenario": "/editor @ 1440x900",
+          "stage": "content-scroll",
+          "status": 206
+        }
+      ],
+      "file": "files/7cd7f8082f7f-widget-gizmo.mp4",
+      "bytes": 213771,
+      "sha256": "7cd7f8082f7f7990c7f5e1648cac066ccd846b5072e62f51ce1534a6c44d92d9",
+      "mime": "video/mp4",
+      "transfer": "browser-range-covering-entire-file"
+    },
+    {
+      "url": "https://animejs.com/assets/videos/features/widget-onscroll.mp4?v=1796143670",
+      "kind": "video",
+      "scenarios": [
+        "/editor @ 1440x900",
+        "/editor @ public media in DOM"
+      ],
+      "observations": [
+        {
+          "scenario": "/editor @ 1440x900",
+          "stage": "content-scroll",
+          "status": 206
+        }
+      ],
+      "file": "files/e1a7b0ee4e0c-widget-onscroll.mp4",
+      "bytes": 782131,
+      "sha256": "e1a7b0ee4e0c790358cf9bc8544674829700bcfbbd1a6d3a6ee80bc477761164",
+      "mime": "video/mp4",
+      "transfer": "browser-range-covering-entire-file"
+    },
+    {
+      "url": "https://animejs.com/assets/videos/features/widget-random.mp4?v=1796143670",
+      "kind": "video",
+      "scenarios": [
+        "/editor @ 1440x900",
+        "/editor @ public media in DOM"
+      ],
+      "observations": [
+        {
+          "scenario": "/editor @ 1440x900",
+          "stage": "content-scroll",
+          "status": 206
+        }
+      ],
+      "file": "files/4006df7c87d9-widget-random.mp4",
+      "bytes": 533999,
+      "sha256": "4006df7c87d9b8f0c0eb5f9bc3a95061a1cbd2949c2f9d5543efa9b52fa734ac",
+      "mime": "video/mp4",
+      "transfer": "browser-range-covering-entire-file"
+    },
+    {
+      "url": "https://animejs.com/assets/videos/features/widget-stagger.mp4?v=1796143670",
+      "kind": "video",
+      "scenarios": [
+        "/editor @ 1440x900",
+        "/editor @ public media in DOM"
+      ],
+      "observations": [
+        {
+          "scenario": "/editor @ 1440x900",
+          "stage": "content-scroll",
+          "status": 206
+        }
+      ],
+      "file": "files/262f4ed31dad-widget-stagger.mp4",
+      "bytes": 498595,
+      "sha256": "262f4ed31dadfaac72c94e544ce35dfb363eae437933f1ed8b0899f7a9cfe4c3",
+      "mime": "video/mp4",
+      "transfer": "browser-range-covering-entire-file"
+    },
+    {
+      "url": "https://animejs.com/assets/videos/learn-animejs-course-teaser.mp4?v=1787698626",
+      "kind": "video",
+      "scenarios": [
+        "/learn @ 1440x900",
+        "/learn @ public media in DOM"
+      ],
+      "observations": [
+        {
+          "scenario": "/learn @ 1440x900",
+          "stage": "complete-media-get",
+          "status": 200
+        },
+        {
+          "scenario": "/learn @ 1440x900",
+          "stage": "content-scroll",
+          "status": 206
+        },
+        {
+          "scenario": "/learn @ 1440x900",
+          "stage": "navigation",
+          "status": 206
+        }
+      ],
+      "file": "files/e21521a5b76a-learn-animejs-course-teaser.mp4",
+      "bytes": 9683973,
+      "sha256": "e21521a5b76ab95ab7c885b2e0a8bb401bdab0765e04c49ec779e4eaa7be96e1",
+      "mime": "video/mp4",
+      "transfer": "complete-get-after-range"
+    },
+    {
+      "url": "https://animejs.com/media/pages/documentation/editor/editing-values/easings/26d1faf595-1796143672/ease-editor.webp",
+      "kind": "image",
+      "scenarios": [
+        "/editor @ 1440x900"
+      ],
+      "observations": [
+        {
+          "scenario": "/editor @ 1440x900",
+          "stage": "content-scroll",
+          "status": 200
+        }
+      ],
+      "file": "files/832e8755de49-ease-editor.webp",
+      "bytes": 9842,
+      "sha256": "832e8755de49e1a760a1133cd7b648b255732d4ca521b967f92f04878c4bf725",
+      "mime": "image/webp",
+      "transfer": "browser-response"
+    },
+    {
+      "url": "https://animejs.com/media/pages/documentation/editor/editing-values/onscroll/5aff46c2f7-1796143672/onscroll-editor.webp",
+      "kind": "image",
+      "scenarios": [
+        "/editor @ 1440x900"
+      ],
+      "observations": [
+        {
+          "scenario": "/editor @ 1440x900",
+          "stage": "content-scroll",
+          "status": 200
+        }
+      ],
+      "file": "files/0700a6856392-onscroll-editor.webp",
+      "bytes": 20922,
+      "sha256": "0700a6856392752dd7a16121930c3cc91037507951dfdf6e35c8c7452b57f46d",
+      "mime": "image/webp",
+      "transfer": "browser-response"
+    },
+    {
+      "url": "https://animejs.com/media/pages/documentation/editor/editing-values/random/7ee44a810a-1796143672/random-editor.webp",
+      "kind": "image",
+      "scenarios": [
+        "/editor @ 1440x900"
+      ],
+      "observations": [
+        {
+          "scenario": "/editor @ 1440x900",
+          "stage": "content-scroll",
+          "status": 200
+        }
+      ],
+      "file": "files/2f3ee6855f32-random-editor.webp",
+      "bytes": 11336,
+      "sha256": "2f3ee6855f32e079704b80c682ba7c0b5c310bfafbf7d289cf4efad2b9bd8d99",
+      "mime": "image/webp",
+      "transfer": "browser-response"
+    },
+    {
+      "url": "https://animejs.com/media/pages/documentation/editor/editing-values/spring/6b10f8ca5e-1796143672/spring-editor.webp",
+      "kind": "image",
+      "scenarios": [
+        "/editor @ 1440x900"
+      ],
+      "observations": [
+        {
+          "scenario": "/editor @ 1440x900",
+          "stage": "content-scroll",
+          "status": 200
+        }
+      ],
+      "file": "files/c1e785881491-spring-editor.webp",
+      "bytes": 9742,
+      "sha256": "c1e785881491112e69ea763b8faf397844b9fe78b045bb789e7d6f7e0425f57b",
+      "mime": "image/webp",
+      "transfer": "browser-response"
+    },
+    {
+      "url": "https://animejs.com/media/pages/documentation/editor/editing-values/stagger/dbf7d4026b-1796143672/stagger-editor.webp",
+      "kind": "image",
+      "scenarios": [
+        "/editor @ 1440x900"
+      ],
+      "observations": [
+        {
+          "scenario": "/editor @ 1440x900",
+          "stage": "content-scroll",
+          "status": 200
+        }
+      ],
+      "file": "files/6aa981e10424-stagger-editor.webp",
+      "bytes": 15464,
+      "sha256": "6aa981e104248e81c3213d3746937a798e42c316847aa8e52a81f6d9f1335410",
+      "mime": "image/webp",
+      "transfer": "browser-response"
+    },
+    {
+      "url": "https://animejs.com/media/pages/documentation/editor/interface/editor-window/a423461ee2-1796143672/tween-folder.webp",
+      "kind": "image",
+      "scenarios": [
+        "/editor @ 1440x900"
+      ],
+      "observations": [
+        {
+          "scenario": "/editor @ 1440x900",
+          "stage": "content-scroll",
+          "status": 200
+        }
+      ],
+      "file": "files/b95151d79d08-tween-folder.webp",
+      "bytes": 11498,
+      "sha256": "b95151d79d08414e92e2c9774f186511f85e7e64ee46882e9e7025a0650b3c2d",
+      "mime": "image/webp",
+      "transfer": "browser-response"
+    },
+    {
+      "url": "https://animejs.com/media/pages/documentation/editor/interface/editor-window/b7c759b236-1796143672/target-folder.webp",
+      "kind": "image",
+      "scenarios": [
+        "/editor @ 1440x900"
+      ],
+      "observations": [
+        {
+          "scenario": "/editor @ 1440x900",
+          "stage": "content-scroll",
+          "status": 200
+        }
+      ],
+      "file": "files/bde83c75d3d1-target-folder.webp",
+      "bytes": 11482,
+      "sha256": "bde83c75d3d114771ef2a483be017653180ece81a33763b53d0bedf461515379",
+      "mime": "image/webp",
+      "transfer": "browser-response"
+    },
+    {
+      "url": "https://animejs.com/media/pages/documentation/editor/interface/editor-window/dace18fa16-1796143672/parameters-folder.webp",
+      "kind": "image",
+      "scenarios": [
+        "/editor @ 1440x900"
+      ],
+      "observations": [
+        {
+          "scenario": "/editor @ 1440x900",
+          "stage": "content-scroll",
+          "status": 200
+        }
+      ],
+      "file": "files/5a06090a8d28-parameters-folder.webp",
+      "bytes": 18938,
+      "sha256": "5a06090a8d28839722110f644f6e464c59be33e2830c39ef3c583e7c0b81da68",
+      "mime": "image/webp",
+      "transfer": "browser-response"
+    },
+    {
+      "url": "https://animejs.com/media/pages/documentation/editor/interface/menu-strip/89fa1b530f-1796143672/menu-expanded.webp",
+      "kind": "image",
+      "scenarios": [
+        "/editor @ 1440x900"
+      ],
+      "observations": [
+        {
+          "scenario": "/editor @ 1440x900",
+          "stage": "content-scroll",
+          "status": 200
+        }
+      ],
+      "file": "files/fdcf775b98e5-menu-expanded.webp",
+      "bytes": 9132,
+      "sha256": "fdcf775b98e532003ee35906b4d7ac63d26e6532e2343db89a65f53dcc422b39",
+      "mime": "image/webp",
+      "transfer": "browser-response"
+    },
+    {
+      "url": "https://animejs.com/media/pages/home/045b76219d-1796143672/demo-animation-animation-playback-settings-loop.webp",
+      "kind": "image",
+      "scenarios": [
+        "/ @ 1440x900"
+      ],
+      "observations": [
+        {
+          "scenario": "/ @ 1440x900",
+          "stage": "content-scroll",
+          "status": 200
+        }
+      ],
+      "file": "files/e0694946484f-demo-animation-animation-playback-settings-loop.webp",
+      "bytes": 5024,
+      "sha256": "e0694946484f6f0ff0038d811ca65d3833e63ab238b94a4472922dd61556a157",
+      "mime": "image/webp",
+      "transfer": "browser-response"
+    },
+    {
+      "url": "https://animejs.com/media/pages/home/077da89b60-1796143673/demo-text-scrambletext.webp",
+      "kind": "image",
+      "scenarios": [
+        "/ @ 1440x900",
+        "/ @ 390x844"
+      ],
+      "observations": [
+        {
+          "scenario": "/ @ 1440x900",
+          "stage": "content-scroll",
+          "status": 200
+        },
+        {
+          "scenario": "/ @ 390x844",
+          "stage": "content-scroll",
+          "status": 200
+        }
+      ],
+      "file": "files/6d7a50c4c133-demo-text-scrambletext.webp",
+      "bytes": 8752,
+      "sha256": "6d7a50c4c133685ded73850f8627cbeeff90107b584fa11a127fb14ea1dfa058",
+      "mime": "image/webp",
+      "transfer": "browser-response"
+    },
+    {
+      "url": "https://animejs.com/media/pages/home/09f4e56e8e-1796143673/demo-timeline-timeline-methods-call.webp",
+      "kind": "image",
+      "scenarios": [
+        "/ @ 1440x900",
+        "/ @ 390x844"
+      ],
+      "observations": [
+        {
+          "scenario": "/ @ 1440x900",
+          "stage": "content-scroll",
+          "status": 200
+        },
+        {
+          "scenario": "/ @ 390x844",
+          "stage": "content-scroll",
+          "status": 200
+        }
+      ],
+      "file": "files/9aefe6b5ce82-demo-timeline-timeline-methods-call.webp",
+      "bytes": 3502,
+      "sha256": "9aefe6b5ce8263b2f4365c540e20b468c6170df3305e46f3b4976ab5e013968c",
+      "mime": "image/webp",
+      "transfer": "browser-response"
+    },
+    {
+      "url": "https://animejs.com/media/pages/home/185afb5dd5-1796143673/demo-text-splittext.webp",
+      "kind": "image",
+      "scenarios": [
+        "/ @ 1440x900",
+        "/ @ 390x844"
+      ],
+      "observations": [
+        {
+          "scenario": "/ @ 1440x900",
+          "stage": "content-scroll",
+          "status": 200
+        },
+        {
+          "scenario": "/ @ 390x844",
+          "stage": "content-scroll",
+          "status": 200
+        }
+      ],
+      "file": "files/01318d3fa95f-demo-text-splittext.webp",
+      "bytes": 9034,
+      "sha256": "01318d3fa95f5f15cd524919282aceba2b643f17c0d939c0e1728ac6fbd59849",
+      "mime": "image/webp",
+      "transfer": "browser-response"
+    },
+    {
+      "url": "https://animejs.com/media/pages/home/213c130602-1796143672/demo-adapters-threejs-adapter-threejs-transforms-adapter.webp",
+      "kind": "image",
+      "scenarios": [
+        "/ @ 1440x900"
+      ],
+      "observations": [
+        {
+          "scenario": "/ @ 1440x900",
+          "stage": "content-scroll",
+          "status": 200
+        }
+      ],
+      "file": "files/923dc8d5adeb-demo-adapters-threejs-adapter-threejs-transforms-adapter.webp",
+      "bytes": 5904,
+      "sha256": "923dc8d5adeba78608d7340927caa82099ef73a41bd9f6b6d8e37814299a7d26",
+      "mime": "image/webp",
+      "transfer": "browser-response"
+    },
+    {
+      "url": "https://animejs.com/media/pages/home/243e547fa9-1796143672/demo-animation.webp",
+      "kind": "image",
+      "scenarios": [
+        "/ @ 1440x900"
+      ],
+      "observations": [
+        {
+          "scenario": "/ @ 1440x900",
+          "stage": "content-scroll",
+          "status": 200
+        }
+      ],
+      "file": "files/620a93e285ed-demo-animation.webp",
+      "bytes": 5796,
+      "sha256": "620a93e285ed233ec373c84cb1eade803beac6ef119819631bd6f70c3f92effc",
+      "mime": "image/webp",
+      "transfer": "browser-response"
+    },
+    {
+      "url": "https://animejs.com/media/pages/home/28fc563c42-1796143672/demo-animatable-animatable-settings-ease.webp",
+      "kind": "image",
+      "scenarios": [
+        "/ @ 1440x900",
+        "/ @ 390x844"
+      ],
+      "observations": [
+        {
+          "scenario": "/ @ 1440x900",
+          "stage": "content-scroll",
+          "status": 200
+        },
+        {
+          "scenario": "/ @ 390x844",
+          "stage": "content-scroll",
+          "status": 200
+        }
+      ],
+      "file": "files/168b7989613b-demo-animatable-animatable-settings-ease.webp",
+      "bytes": 4364,
+      "sha256": "168b7989613b8d80cf587a371f0f69151edb2c561f9a4b9b528cba29f0c987e1",
+      "mime": "image/webp",
+      "transfer": "browser-response"
+    },
+    {
+      "url": "https://animejs.com/media/pages/home/2916305ef6-1796143673/demo-layout-usage-animate-modal-dialog.webp",
+      "kind": "image",
+      "scenarios": [
+        "/ @ 1440x900",
+        "/ @ 390x844"
+      ],
+      "observations": [
+        {
+          "scenario": "/ @ 1440x900",
+          "stage": "content-scroll",
+          "status": 200
+        },
+        {
+          "scenario": "/ @ 390x844",
+          "stage": "content-scroll",
+          "status": 200
+        }
+      ],
+      "file": "files/d51c530def1d-demo-layout-usage-animate-modal-dialog.webp",
+      "bytes": 7882,
+      "sha256": "d51c530def1d1ebe19d15219585e0273b0434eb7b0c7d0f887e2b0fe9c6cb4d9",
+      "mime": "image/webp",
+      "transfer": "browser-response"
+    },
+    {
+      "url": "https://animejs.com/media/pages/home/2c05ee6847-1796143672/demo-adapters-threejs-adapter-materials-and-uniforms.webp",
+      "kind": "image",
+      "scenarios": [
+        "/ @ 1440x900",
+        "/ @ 390x844"
+      ],
+      "observations": [
+        {
+          "scenario": "/ @ 1440x900",
+          "stage": "content-scroll",
+          "status": 200
+        },
+        {
+          "scenario": "/ @ 390x844",
+          "stage": "content-scroll",
+          "status": 200
+        }
+      ],
+      "file": "files/5ff624b2e9b0-demo-adapters-threejs-adapter-materials-and-uniforms.webp",
+      "bytes": 4008,
+      "sha256": "5ff624b2e9b034cc1881a804d38a36691c935cd737e3c8b388f11538a68f58d7",
+      "mime": "image/webp",
+      "transfer": "browser-response"
+    },
+    {
+      "url": "https://animejs.com/media/pages/home/333384ce7f-1796143673/demo-utilities-sync.webp",
+      "kind": "image",
+      "scenarios": [
+        "/ @ 1440x900"
+      ],
+      "observations": [
+        {
+          "scenario": "/ @ 1440x900",
+          "stage": "content-scroll",
+          "status": 200
+        }
+      ],
+      "file": "files/6c50aa7bb5bf-demo-utilities-sync.webp",
+      "bytes": 3110,
+      "sha256": "6c50aa7bb5bf945013ba419f817b0f5f4585b4efdc96bde3ca7ccdab0a47bcb0",
+      "mime": "image/webp",
+      "transfer": "browser-response"
+    },
+    {
+      "url": "https://animejs.com/media/pages/home/4b04f34064-1796143672/demo-draggable-draggable-axes-parameters-snap.webp",
+      "kind": "image",
+      "scenarios": [
+        "/ @ 1440x900",
+        "/ @ 390x844"
+      ],
+      "observations": [
+        {
+          "scenario": "/ @ 1440x900",
+          "stage": "content-scroll",
+          "status": 200
+        },
+        {
+          "scenario": "/ @ 390x844",
+          "stage": "content-scroll",
+          "status": 200
+        }
+      ],
+      "file": "files/8d2b3b6767d5-demo-draggable-draggable-axes-parameters-snap.webp",
+      "bytes": 7330,
+      "sha256": "8d2b3b6767d5c25a79d2feb73f7177847c5223f69366ce71cad219dc3237f93f",
+      "mime": "image/webp",
+      "transfer": "browser-response"
+    },
+    {
+      "url": "https://animejs.com/media/pages/home/4ef50a082e-1796143673/demo-svg-morphto.webp",
+      "kind": "image",
+      "scenarios": [
+        "/ @ 1440x900"
+      ],
+      "observations": [
+        {
+          "scenario": "/ @ 1440x900",
+          "stage": "content-scroll",
+          "status": 200
+        }
+      ],
+      "file": "files/1689a2199336-demo-svg-morphto.webp",
+      "bytes": 3310,
+      "sha256": "1689a21993360058dc49a0505d202931949f3eff20cd1a26cbda78180ceb8267",
+      "mime": "image/webp",
+      "transfer": "browser-response"
+    },
+    {
+      "url": "https://animejs.com/media/pages/home/5a6a4d5838-1796143673/demo-svg-createdrawable.webp",
+      "kind": "image",
+      "scenarios": [
+        "/ @ 1440x900",
+        "/ @ 390x844"
+      ],
+      "observations": [
+        {
+          "scenario": "/ @ 1440x900",
+          "stage": "content-scroll",
+          "status": 200
+        },
+        {
+          "scenario": "/ @ 390x844",
+          "stage": "content-scroll",
+          "status": 200
+        }
+      ],
+      "file": "files/e4bf0a1fdde2-demo-svg-createdrawable.webp",
+      "bytes": 7914,
+      "sha256": "e4bf0a1fdde2db39906b00715d1326d7aa4bef8312462135823de4a27419beb9",
+      "mime": "image/webp",
+      "transfer": "browser-response"
+    },
+    {
+      "url": "https://animejs.com/media/pages/home/603d182a2d-1796143673/demo-timeline.webp",
+      "kind": "image",
+      "scenarios": [
+        "/ @ 1440x900",
+        "/ @ 390x844"
+      ],
+      "observations": [
+        {
+          "scenario": "/ @ 1440x900",
+          "stage": "content-scroll",
+          "status": 200
+        },
+        {
+          "scenario": "/ @ 390x844",
+          "stage": "content-scroll",
+          "status": 200
+        }
+      ],
+      "file": "files/697d9be96f40-demo-timeline.webp",
+      "bytes": 2962,
+      "sha256": "697d9be96f40d7c5d35c7c0f8266cd2c7c3a092d452c6da41601430f4c0b7255",
+      "mime": "image/webp",
+      "transfer": "browser-response"
+    },
+    {
+      "url": "https://animejs.com/media/pages/home/75e12478fb-1796143673/demo-utilities-damp.webp",
+      "kind": "image",
+      "scenarios": [
+        "/ @ 1440x900",
+        "/ @ 390x844"
+      ],
+      "observations": [
+        {
+          "scenario": "/ @ 1440x900",
+          "stage": "content-scroll",
+          "status": 200
+        },
+        {
+          "scenario": "/ @ 390x844",
+          "stage": "content-scroll",
+          "status": 200
+        }
+      ],
+      "file": "files/76a0dbe05fce-demo-utilities-damp.webp",
+      "bytes": 6086,
+      "sha256": "76a0dbe05fcece6e52687d15afe846acea800b171271492f974814645b0d7b14",
+      "mime": "image/webp",
+      "transfer": "browser-response"
+    },
+    {
+      "url": "https://animejs.com/media/pages/home/8ce75731df-1796143673/demo-utilities-stagger-stagger-parameters-stagger-grid.webp",
+      "kind": "image",
+      "scenarios": [
+        "/ @ 1440x900",
+        "/ @ 390x844"
+      ],
+      "observations": [
+        {
+          "scenario": "/ @ 1440x900",
+          "stage": "content-scroll",
+          "status": 200
+        },
+        {
+          "scenario": "/ @ 390x844",
+          "stage": "content-scroll",
+          "status": 200
+        }
+      ],
+      "file": "files/657d22bf15d0-demo-utilities-stagger-stagger-parameters-stagger-grid.webp",
+      "bytes": 6310,
+      "sha256": "657d22bf15d034404eca6a8262d7b88a5abfbcd9732770546a4ed70d8ede6579",
+      "mime": "image/webp",
+      "transfer": "browser-response"
+    },
+    {
+      "url": "https://animejs.com/media/pages/home/9023143e7c-1796143673/editor-phone.webp",
+      "kind": "image",
+      "scenarios": [
+        "/ @ 390x844"
+      ],
+      "observations": [
+        {
+          "scenario": "/ @ 390x844",
+          "stage": "navigation",
+          "status": 200
+        }
+      ],
+      "file": "files/bbd1acfcb7cc-editor-phone.webp",
+      "bytes": 34824,
+      "sha256": "bbd1acfcb7cc1e58faaf49b6a4cc7f8eeaec77992dbbb2190c658119b8cc7772",
+      "mime": "image/webp",
+      "transfer": "browser-response"
+    },
+    {
+      "url": "https://animejs.com/media/pages/home/98255ca03e-1796143672/demo-draggable-draggable-settings-container.webp",
+      "kind": "image",
+      "scenarios": [
+        "/ @ 1440x900",
+        "/ @ 390x844"
+      ],
+      "observations": [
+        {
+          "scenario": "/ @ 1440x900",
+          "stage": "content-scroll",
+          "status": 200
+        },
+        {
+          "scenario": "/ @ 390x844",
+          "stage": "content-scroll",
+          "status": 200
+        }
+      ],
+      "file": "files/e96b7006acc0-demo-draggable-draggable-settings-container.webp",
+      "bytes": 6704,
+      "sha256": "e96b7006acc0b4fa32fce1f9062d6869a74b6fd3c7de01123c7ad9ec4ba23a9d",
+      "mime": "image/webp",
+      "transfer": "browser-response"
+    },
+    {
+      "url": "https://animejs.com/media/pages/home/98dc75c64f-1796143672/demo-adapters-threejs-adapter-threejs-object-property-adapter.webp",
+      "kind": "image",
+      "scenarios": [
+        "/ @ 1440x900",
+        "/ @ 390x844"
+      ],
+      "observations": [
+        {
+          "scenario": "/ @ 1440x900",
+          "stage": "content-scroll",
+          "status": 200
+        },
+        {
+          "scenario": "/ @ 390x844",
+          "stage": "content-scroll",
+          "status": 200
+        }
+      ],
+      "file": "files/b1d0b0c3ad83-demo-adapters-threejs-adapter-threejs-object-property-adapter.webp",
+      "bytes": 7280,
+      "sha256": "b1d0b0c3ad839317e95e58b1aed23ff35bab4d04e1edffb61b7a60e1c6a353ef",
+      "mime": "image/webp",
+      "transfer": "browser-response"
+    },
+    {
+      "url": "https://animejs.com/media/pages/home/a26c0b4953-1796143673/demo-layout-usage-dom-order-change-animation.webp",
+      "kind": "image",
+      "scenarios": [
+        "/ @ 1440x900",
+        "/ @ 390x844"
+      ],
+      "observations": [
+        {
+          "scenario": "/ @ 1440x900",
+          "stage": "content-scroll",
+          "status": 200
+        },
+        {
+          "scenario": "/ @ 390x844",
+          "stage": "content-scroll",
+          "status": 200
+        }
+      ],
+      "file": "files/cbd0bf174915-demo-layout-usage-dom-order-change-animation.webp",
+      "bytes": 7536,
+      "sha256": "cbd0bf174915fea792c86aedffae93568d75b5985db57679ec0d946e948fcb9e",
+      "mime": "image/webp",
+      "transfer": "browser-response"
+    },
+    {
+      "url": "https://animejs.com/media/pages/home/ab06255750-1796143673/demo-scope-scope-methods-revert.webp",
+      "kind": "image",
+      "scenarios": [
+        "/ @ 1440x900",
+        "/ @ 390x844"
+      ],
+      "observations": [
+        {
+          "scenario": "/ @ 1440x900",
+          "stage": "content-scroll",
+          "status": 200
+        },
+        {
+          "scenario": "/ @ 390x844",
+          "stage": "content-scroll",
+          "status": 200
+        }
+      ],
+      "file": "files/ded0d03d3ab0-demo-scope-scope-methods-revert.webp",
+      "bytes": 7628,
+      "sha256": "ded0d03d3ab00bc38729ef345f65451ff79367565edacb565f905d1a3b50607a",
+      "mime": "image/webp",
+      "transfer": "browser-response"
+    },
+    {
+      "url": "https://animejs.com/media/pages/home/b1b050aa13-1796143673/demo-timeline-add-timers.webp",
+      "kind": "image",
+      "scenarios": [
+        "/ @ 1440x900"
+      ],
+      "observations": [
+        {
+          "scenario": "/ @ 1440x900",
+          "stage": "content-scroll",
+          "status": 200
+        }
+      ],
+      "file": "files/e59a77dfe51a-demo-timeline-add-timers.webp",
+      "bytes": 4222,
+      "sha256": "e59a77dfe51afcc7bd816cfde2c06b693cb9908651845ed49c1c7b27ad675d3d",
+      "mime": "image/webp",
+      "transfer": "browser-response"
+    },
+    {
+      "url": "https://animejs.com/media/pages/home/b84df841d4-1796143673/demo-timeline-timeline-methods-label.webp",
+      "kind": "image",
+      "scenarios": [
+        "/ @ 1440x900",
+        "/ @ 390x844"
+      ],
+      "observations": [
+        {
+          "scenario": "/ @ 1440x900",
+          "stage": "content-scroll",
+          "status": 200
+        },
+        {
+          "scenario": "/ @ 390x844",
+          "stage": "content-scroll",
+          "status": 200
+        }
+      ],
+      "file": "files/c39ca0166973-demo-timeline-timeline-methods-label.webp",
+      "bytes": 3358,
+      "sha256": "c39ca01669732211e513e96a8dc782268395a1ff6361d7583c00258ae96a9be9",
+      "mime": "image/webp",
+      "transfer": "browser-response"
+    },
+    {
+      "url": "https://animejs.com/media/pages/home/ba7b80f077-1796143672/demo-animation-animatable-properties-svg-attributes.webp",
+      "kind": "image",
+      "scenarios": [
+        "/ @ 1440x900",
+        "/ @ 390x844"
+      ],
+      "observations": [
+        {
+          "scenario": "/ @ 1440x900",
+          "stage": "content-scroll",
+          "status": 200
+        },
+        {
+          "scenario": "/ @ 390x844",
+          "stage": "content-scroll",
+          "status": 200
+        }
+      ],
+      "file": "files/3ef19baee85c-demo-animation-animatable-properties-svg-attributes.webp",
+      "bytes": 3120,
+      "sha256": "3ef19baee85cf5858e22258caa4587da1df2c54306b90cc31130a99365f409d2",
+      "mime": "image/webp",
+      "transfer": "browser-response"
+    },
+    {
+      "url": "https://animejs.com/media/pages/home/be778cc2b0-1796143672/demo-draggable-draggable-callbacks-ongrab.webp",
+      "kind": "image",
+      "scenarios": [
+        "/ @ 1440x900",
+        "/ @ 390x844"
+      ],
+      "observations": [
+        {
+          "scenario": "/ @ 1440x900",
+          "stage": "content-scroll",
+          "status": 200
+        },
+        {
+          "scenario": "/ @ 390x844",
+          "stage": "content-scroll",
+          "status": 200
+        }
+      ],
+      "file": "files/350eaa400988-demo-draggable-draggable-callbacks-ongrab.webp",
+      "bytes": 4700,
+      "sha256": "350eaa4009888ed7e188ae5ac40be7bcc2dc6f4d4ccd8e331a72e34785cdc805",
+      "mime": "image/webp",
+      "transfer": "browser-response"
+    },
+    {
+      "url": "https://animejs.com/media/pages/home/e2f377cd4a-1796143672/demo-animation-tween-value-types-color-value.webp",
+      "kind": "image",
+      "scenarios": [
+        "/ @ 1440x900",
+        "/ @ 390x844"
+      ],
+      "observations": [
+        {
+          "scenario": "/ @ 1440x900",
+          "stage": "content-scroll",
+          "status": 200
+        },
+        {
+          "scenario": "/ @ 390x844",
+          "stage": "content-scroll",
+          "status": 200
+        }
+      ],
+      "file": "files/fa80b7de116d-demo-animation-tween-value-types-color-value.webp",
+      "bytes": 4226,
+      "sha256": "fa80b7de116d8aed86d8cc219a9c7d0a02607924d4c2b071bbd0cc3f0a39a3ee",
+      "mime": "image/webp",
+      "transfer": "browser-response"
+    },
+    {
+      "url": "https://animejs.com/media/pages/home/e85fedcdc8-1796143672/demo-animation-tween-value-types-relative-value.webp",
+      "kind": "image",
+      "scenarios": [
+        "/ @ 1440x900",
+        "/ @ 390x844"
+      ],
+      "observations": [
+        {
+          "scenario": "/ @ 1440x900",
+          "stage": "content-scroll",
+          "status": 200
+        },
+        {
+          "scenario": "/ @ 390x844",
+          "stage": "content-scroll",
+          "status": 200
+        }
+      ],
+      "file": "files/73d491e5ddfb-demo-animation-tween-value-types-relative-value.webp",
+      "bytes": 3778,
+      "sha256": "73d491e5ddfbb6de7300af859ed97ad74b680cb278d9c3cb18b152599e195596",
+      "mime": "image/webp",
+      "transfer": "browser-response"
+    },
+    {
+      "url": "https://animejs.com/media/pages/home/f3ba24e7b8-1796143673/demo-layout.webp",
+      "kind": "image",
+      "scenarios": [
+        "/ @ 1440x900",
+        "/ @ 390x844"
+      ],
+      "observations": [
+        {
+          "scenario": "/ @ 1440x900",
+          "stage": "content-scroll",
+          "status": 200
+        },
+        {
+          "scenario": "/ @ 390x844",
+          "stage": "content-scroll",
+          "status": 200
+        }
+      ],
+      "file": "files/2e1beb3f74db-demo-layout.webp",
+      "bytes": 6032,
+      "sha256": "2e1beb3f74db41ba372ba966e73000819bb575f5723e19c32523138b64fce9b7",
+      "mime": "image/webp",
+      "transfer": "browser-response"
+    },
+    {
+      "url": "https://animejs.com/media/pages/home/f9df5389a9-1796143673/editor.webp",
+      "kind": "image",
+      "scenarios": [
+        "/ @ 1440x900"
+      ],
+      "observations": [
+        {
+          "scenario": "/ @ 1440x900",
+          "stage": "navigation",
+          "status": 200
+        }
+      ],
+      "file": "files/b8dabac61f37-editor.webp",
+      "bytes": 158244,
+      "sha256": "b8dabac61f37718ae8b2cc3e137337719d94f4992fc189a9e2de3fefb03bf743",
+      "mime": "image/webp",
+      "transfer": "browser-response"
+    },
+    {
+      "url": "https://animejs.com/media/pages/home/fa17f4cc87-1796143673/demo-svg-createmotionpath.webp",
+      "kind": "image",
+      "scenarios": [
+        "/ @ 1440x900",
+        "/ @ 390x844"
+      ],
+      "observations": [
+        {
+          "scenario": "/ @ 1440x900",
+          "stage": "content-scroll",
+          "status": 200
+        },
+        {
+          "scenario": "/ @ 390x844",
+          "stage": "content-scroll",
+          "status": 200
+        }
+      ],
+      "file": "files/d6dcf09e0c81-demo-svg-createmotionpath.webp",
+      "bytes": 5344,
+      "sha256": "d6dcf09e0c81988cff9449633f1a43fe595a5c1e69de00cd95a6d98a923e4a8c",
+      "mime": "image/webp",
+      "transfer": "browser-response"
+    },
+    {
+      "url": "https://animejs.com/media/pages/home/fdd6bb19ca-1796143673/demo-layout-usage-exit-layout-animation.webp",
+      "kind": "image",
+      "scenarios": [
+        "/ @ 1440x900"
+      ],
+      "observations": [
+        {
+          "scenario": "/ @ 1440x900",
+          "stage": "content-scroll",
+          "status": 200
+        }
+      ],
+      "file": "files/5a3986a9780e-demo-layout-usage-exit-layout-animation.webp",
+      "bytes": 8180,
+      "sha256": "5a3986a9780efd785b7224f4c76c3449b124974255cf707c630450ca55f5e46c",
+      "mime": "image/webp",
+      "transfer": "browser-response"
+    },
+    {
+      "url": "https://animejs.com/media/pages/sponsors/silver-sponsors/5f42369e25-1796143673/testmu-ai-wordmark.svg",
+      "kind": "image",
+      "scenarios": [
+        "/ @ 1440x900",
+        "/documentation @ 1440x900"
+      ],
+      "observations": [
+        {
+          "scenario": "/ @ 1440x900",
+          "stage": "content-scroll",
+          "status": 200
+        },
+        {
+          "scenario": "/documentation @ 1440x900",
+          "stage": "navigation",
+          "status": 200
+        }
+      ],
+      "file": "files/36b03f5750cd-testmu-ai-wordmark.svg",
+      "bytes": 7880,
+      "sha256": "36b03f5750cda8bfb7cc3fbd92128a4fa9594de1a06f1596bdebffa073a7d91d",
+      "mime": "image/svg+xml",
+      "transfer": "browser-response"
+    }
+  ]
+}

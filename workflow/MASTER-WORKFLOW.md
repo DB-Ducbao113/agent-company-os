@@ -10,9 +10,9 @@ Architect FE ∥ Architect BE (contract agreed at the end) · Dev FE ∥ Dev BE 
 
 ## Gate law (applies to every gate)
 - Each gate produces **one artifact** and self-checks against the checklist in that role's SKILL.md.
-- The user rules on each gate with exactly three verdicts: **PASS** (proceed) · **REWORK** (back to the same role) · **STOP** (abandon this direction).
+- The Orchestrator evaluates evidence and rules on technical gates with three verdicts: **PASS** (proceed) · **REWORK** (back to the same role) · **STOP** (abandon this direction).
 - **Maker ≠ Checker:** the next role (or Code Review / QA) is the independent check on the previous one.
-- **STATUS.md verdicts are recorded only by the Orchestrator.** Other roles submit status content (progress, evidence, open risks) for their gate; they never mark a gate PASS themselves — PASS is the user's verdict, and the Orchestrator records it.
+- **STATUS.md verdicts are recorded only by the Orchestrator.** Other roles submit status content (progress, evidence, open risks) for their gate; they never mark a gate PASS themselves — PASS is the Orchestrator's evidence-based verdict; the user supervises and may override it.
 - **STOP closes the task.** On a STOP verdict, the Orchestrator closes STATUS.md with the final state and the reason, archives the task folder as-is, and records the abandonment. The process ends there; picking the work up again later means a new Gate 0 that references the archived folder.
 - An error discovered in an old gate while working in a newer one → go back to the old gate and fix the original artifact; never patch over it downstream.
 
@@ -26,7 +26,7 @@ Every gate works test-first at the process level:
 6. **Never** skip a failing case, mark it "known issue" to proceed, weaken a test case to make it pass, or continue to the next gate "in parallel while fixing" — unless the user explicitly overrides in writing, and that override is recorded in STATUS.md with the risk accepted.
 7. **Coverage law — a verdict is only as wide as its coverage matrix.** A gate's test cases must cover **every mandatory item** of the gate (the role's gate checklist + the spec's success criteria + any standard the gate invokes — e.g. for UI work, all five interface states: normal, loading, empty, error, success). The gate report must contain a **coverage matrix** mapping each mandatory item → the test case(s) that check it → the evidence artifact → the result. A mandatory item with **no test case is automatically BLOCKED** — the gate cannot be PASS until coverage is complete or the user accepts the gap in writing in STATUS.md. Running 100% of an incomplete suite proves only the suite, never the gate.
 8. **Claim-scoping law — conclusions never exceed what was executed.** Every result claim states its scope exactly: the cases run, the environment, the dimensions covered (e.g. "40/40 assertions PASS — guest login, modal, date edit, XSS, permissions; viewports 390×844 and 1280×800; loading state not exercised"). An aggregate metric must never be presented as proof of a broader quality claim its cases did not cover. Substituting a green metric for an untested criterion is a named process violation (**aggregate-green substitution** — see the qa-tester skill's anti-patterns). Reports also carry a mandatory **"Not tested / not covered"** list; anything on it that belongs to the gate's mandatory scope blocks PASS exactly like a BLOCKED case.
-9. **Machine verification.** A gate report that follows `templates/GATE-REPORT.template.md` can be checked mechanically with `scripts/verify-gate.py <report.md> --gate <gate-key>`: it validates the coverage matrix (every row has a case, an existing non-empty evidence file, and a PASS result), the not-tested list, and the status consistency, and — with `--gate` — diffs the matrix against the gate's mandatory items in `workflow/gate-checklists.json`, so an item cannot be made to disappear by omitting its row. It exits non-zero on any violation. A report that fails the script is not submittable for the user's verdict, whatever its text claims.
+9. **Machine verification.** A gate report that follows `templates/GATE-REPORT.template.md` can be checked mechanically with `scripts/verify-gate.py <report.md> --gate <gate-key>`: it validates the coverage matrix (every row has a case, an existing non-empty evidence file, and a PASS result), the not-tested list, and the status consistency, and — with `--gate` — diffs the matrix against the gate's mandatory items in `workflow/gate-checklists.json`, so an item cannot be made to disappear by omitting its row. It exits non-zero on any violation. A report that fails the script is not eligible for an Orchestrator PASS, whatever its text claims.
 
 ## Spec law (complete SDD before execution)
 No execution role starts from an incomplete spec. A spec is **complete** only when all of these hold:
@@ -59,7 +59,7 @@ Before any code is written, the complete planning set gets one cross-check as a 
 - **Blocking verdict:** Gate 5 does not start until the audit comes back clean (no unresolved conflicts, gaps, or orphans).
 - **Ownership:** the Orchestrator runs or schedules the audit (see the orchestrator skill, Step 8.4) and records its verdict in STATUS.md.
 
-## The user's gate-review checklist (5 questions, ~5 minutes)
+## The Orchestrator's gate-review checklist (also available for user oversight) (5 questions, ~5 minutes)
 1. Does the artifact file exist and open?
 2. Does it follow the previous gate's artifact (or did the role invent extra scope)?
 3. Is anything fabricated outside the agreed scope?
@@ -78,7 +78,7 @@ Requirements changing mid-flight is normal; absorbing them silently is not.
 1. **Record the change** in the spec (new version) and in STATUS.md — what changed, who requested it, when.
 2. **Assess the blast radius:** which already-completed gates does the change touch (a changed business rule touches BA; a changed flow touches UI/UX; a changed data shape touches the Architect)?
 3. **Re-run ONLY the affected gates** — each re-checks its artifact against the changed spec and re-runs its gate test cases. Unaffected gates keep their PASS.
-4. The change is never "just handled" inside the current gate: if it alters scope, behavior, or routing, the Orchestrator re-presents the affected part for the user's approval, exactly as in the rework loop.
+4. The change is never "just handled" inside the current gate: if it alters scope, behavior, or routing, the Orchestrator records and rechecks the affected part, asking the user only when a product decision or authorization is missing.
 
 ## Retrospective (after Gate 8)
-Once a task is released (or closed), the Orchestrator appends a short lessons record to the task folder: what went well, what failed or surprised, which assumptions proved wrong, and what the company should do differently next time. Lessons that are durable (project facts, conventions, recurring pitfalls) are **proposed** as updates to `constitution/PROJECT-PROFILE.md` — the user approves them before they are written (see AGENTS.md).
+Once a task is released (or closed), the Orchestrator appends a short lessons record to the task folder: what went well, what failed or surprised, which assumptions proved wrong, and what the company should do differently next time. Lessons that are durable (project facts, conventions, recurring pitfalls) are **proposed** as updates to `constitution/PROJECT-PROFILE.md` — the Orchestrator records the rationale and updates them within the authorized task (see AGENTS.md).

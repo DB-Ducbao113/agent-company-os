@@ -1,0 +1,183 @@
+import{b as Q}from"./chunk-L3PXKR2V.js";import{a as $,b as J}from"./chunk-2R7SEQ5T.js";import{e as j,h as q,i as Y}from"./chunk-XAV4A62W.js";import{d as H,e as K,f as X}from"./chunk-I5OUQHFI.js";import"./chunk-BC4IUM7W.js";import{D as G,G as B,Ha as y,N as D,R as I,S as g,W as u,X as F,Z as R,c as N,ca as V,cb as n,e as S,g as b,h as x,pa as W,u as L}from"./chunk-SALIBKHM.js";import"./chunk-2G6H6K3P.js";import"./chunk-H2DRNP5R.js";import"./chunk-DCANE7XH.js";var T=class extends q{constructor(e,t,a,h){super("GlowPass"),this.needsSwap=!1,this.stageScene=e,this.stageCamera=t,this.layer=a,this.outlineMaterials=h,this.glowing=new D(1,1),this.glowing.texture.colorSpace=G,this.resolution=new n(new B(1,1)),this.blur=new Y,this.blur.renderTarget.texture.type=L,this.fullscreenMaterial=new y({uniforms:{tGlowing:new n(this.glowing.texture),tGlow:new n(this.blur.texture),color:new n(new g),strength:new n(1)},vertexShader:j,fragmentShader:`
+        varying vec2 vUv;
+        uniform sampler2D tGlowing;
+        uniform sampler2D tGlow;
+        uniform vec3 color;
+        uniform float strength;
+
+        void main() {
+          // The glow shows around the objects, not on them, so they keep their flat color.
+          vec4 glowing = texture2D(tGlowing, vUv);
+          float glow = min(texture2D(tGlow, vUv).a * strength, 1.) * (1. - glowing.a);
+          gl_FragColor = glowing + vec4(color * glow, glow);
+        }
+      `,blending:S,blendSrc:b,blendDst:x,depthTest:!1,depthWrite:!1})}initialize(e,t){this.blur.initialize(e,t,L)}setSize(e,t){this.glowing.setSize(e,t),this.blur.setSize(Math.round(e/2),Math.round(t/2)),this.resolution.value.set(e,t)}compile(e){let{blur:t}=this;return Promise.all([$(e,this.stageScene,this.stageCamera,this.layer),K(e,t,[t.downsamplingMaterial,t.upsamplingMaterial]),H(e,this.scene,this.camera)])}render(e,t){let a=e.getClearAlpha();e.setRenderTarget(this.glowing),e.setClearAlpha(0),e.clear(),e.setClearAlpha(a),J(e,this.stageScene,this.stageCamera,this.layer,this.outlineMaterials),this.blur.render(e,this.glowing),e.setRenderTarget(t),e.render(this.scene,this.camera)}};var U=s=>({uniforms:Object.fromEntries(s.map(e=>[e,new n(0)])),declarations:s.map(e=>`uniform float ${e};`).join(`
+`)});var _=2400,Z=8,ne=(Math.sqrt(5)-1)/2,ie=["progress","come","cross","back","front","spawn","spawnSpread","lane","turns","surge","released","startSize","endSize"];function ee(s){let e=new Float32Array(_*4);for(let r=0;r<_;r++)e[r*4]=r*ne%1,e[r*4+1]=r%Z/Z,e[r*4+2]=Math.random(),e[r*4+3]=Math.random();let t=new R;t.setAttribute("position",new F(new Float32Array(_*3),3)),t.setAttribute("seed",new F(e,4));let a=U(ie),h=new y({uniforms:{...a.uniforms,startColor:new n(new g),color:new n(new g),resolution:s},vertexShader:`
+      attribute vec4 seed;
+      ${a.declarations}
+      uniform vec3 startColor;
+      uniform vec3 color;
+      uniform vec2 resolution;
+      varying vec3 vColor;
+      varying float vFade;
+      const float TURN = 6.2831853;
+      const float MODULES = 12.;
+
+      void main() {
+        float point = fract(progress + seed.x);
+        float coming = clamp(point / come, 0., 1.);
+        float crossing = clamp((point - come) / cross, 0., 1.);
+
+        // Behind the engine: from a ring to the reactor, each on its own line.
+        float reactor = seed.y * TURN;
+        float wide = reactor + (seed.w - .5) * 2.5;
+        vec3 start = vec3(vec2(cos(wide), sin(wide)) * spawnSpread * (.3 + .7 * seed.z), back - spawn);
+        vec3 nozzle = vec3(vec2(cos(reactor), sin(reactor)) * .65, back);
+        vec3 place = mix(start, nozzle, coming * coming * (3. - 2. * coming));
+
+        // In the engine: a turn around the axis, at the particle's own distance from it, faster
+        // between the modules than in them. It closes on the axis to end in the lens.
+        float along = crossing + surge * sin(crossing * TURN * MODULES) / (TURN * MODULES);
+        float angle = reactor + crossing * TURN * turns * (.7 + .6 * seed.w);
+        float away = mix(.65, mix(.3, lane, seed.z), smoothstep(0., .12, crossing));
+        float radius = mix(away, .25 * seed.z, smoothstep(.86, 1., crossing));
+        vec3 inside = vec3(vec2(cos(angle), sin(angle)) * radius, mix(back, front, along));
+        place = mix(place, inside, step(.000001, crossing));
+        vec4 view = modelViewMatrix * vec4(place, 1.);
+        gl_Position = projectionMatrix * view;
+
+        // A particle grows from nothing on its way to the reactor, gets smaller and changes color
+        // as it crosses the engine, and shrinks to nothing in the lens.
+        vColor = mix(startColor, color, crossing);
+        float size = coming * mix(startSize, endSize, crossing) * (1. - smoothstep(.8, 1., crossing)) * step(1. - released, seed.x);
+        gl_PointSize = size * resolution.y * projectionMatrix[1][1] / -view.z;
+        // A point draws one pixel wide at the least: a dot smaller than a pixel fades, and a dot
+        // of no size leaves the view.
+        vFade = min(1., gl_PointSize);
+        if (size <= 0.) gl_Position = vec4(2., 2., 2., 1.);
+      }
+    `,fragmentShader:`
+      varying vec3 vColor;
+      varying float vFade;
+
+      void main() {
+        // A dot with an edge one pixel soft, premultiplied.
+        float distance = length(gl_PointCoord - .5);
+        float coverage = (1. - smoothstep(.5 - fwidth(distance), .5, distance)) * vFade;
+        gl_FragColor = vec4(vColor * coverage, coverage);
+      }
+    `,transparent:!0,depthWrite:!1,blending:S,blendSrc:b,blendDst:x}),d=new W(t,h);return d.name="Sponsor particles",d.frustumCulled=!1,d}var te=16,le=8,ce=8,O=16,he=8,se=Array.from({length:8},(s,e)=>[e&1?.6:-.6,e&2?.6:-.6,e&4?.6:-.6]),ae=[[.7,.7,.7],[.7,-.7,-.7],[-.7,.7,-.7],[-.7,-.7,.7]],oe=[se.flatMap((s,e)=>[1,2,4].filter(t=>!(e&t)).map(t=>[s,se[e|t]])),ae.flatMap((s,e)=>ae.slice(e+1).map(t=>[s,t])),Array.from({length:le},(s,e)=>[[e,0,-1],[e,0,1]]),Array.from({length:ce},(s,e)=>Array.from({length:O},(t,a)=>[[a/O,e,0],[(a+1)/O,e,0]])).flat(),Array.from({length:he},(s,e)=>Array.from({length:4},(t,a)=>[[a,e,0],[a+1,e,0]])).flat()],de=["progress","released","minLaps","maxLaps","front","depth","travel","radius","inside","lineWidth","minSize","maxSize","spin","bundleLines","bundleGap","bundleLength","bundlePulse","bundleBeats","bundleStagger","bundleMinScale","bundleMaxScale","sphereCircles","sphereRadius","spherePulse","sphereBeats","sphereStagger","sphereMinScale","sphereMaxScale","stackSquares","stackSize","stackGap","stackTurn","stackBeats","stackStagger","stackMinScale","stackMaxScale","cubes","pyramids","bundles","spheres","stacks"];function re(s){let e=oe.reduce((C,m)=>C+m.length,0)*te,t=new Float32Array(e*4*3),a=new Float32Array(e*4*3),h=new Float32Array(e*4*2),d=new Float32Array(e*4*4),r=new Float32Array(e*4),l=new Uint16Array(e*6),A=[-1,-1,1,1,-1,1,1,-1],o=0,k=0;oe.forEach((C,m)=>{for(let w=0;w<te;w++){let z=[Math.random(),Math.random(),Math.random(),Math.random()];for(let[i,E]of C){l.set([o,o+1,o+2,o,o+2,o+3],k),k+=6;for(let v=0;v<4;v++)t.set(v<2?i:E,o*3),a.set(v<2?E:i,o*3),h.set(A.slice(v*2,v*2+2),o*2),d.set(z,o*4),r[o]=m,o++}}});let c=new R;c.setAttribute("position",new u(t,3)),c.setAttribute("other",new u(a,3)),c.setAttribute("corner",new u(h,2)),c.setAttribute("seed",new u(d,4)),c.setAttribute("kind",new u(r,1)),c.setIndex(new u(l,1));let M=U(de),f=new y({uniforms:{...M.uniforms,color:new n(new g),resolution:s},vertexShader:`
+      attribute vec3 other;
+      attribute vec2 corner;
+      attribute vec4 seed;
+      attribute float kind;
+      ${M.declarations}
+      uniform vec2 resolution;
+      varying float vAcross;
+      varying float vAlong;
+      const float TURN = 6.2831853;
+
+      // A random share from a share.
+      float random(float share) {
+        return fract(sin(share * 91.3458) * 47453.5453);
+      }
+
+      // The beat of a part of a shape, from 0 to 1 and back, so many beats in a life, the part
+      // late by a share of a beat for each part before it.
+      float beat(float life, float beats, float part, float stagger) {
+        return .5 - .5 * cos((life * beats - part * stagger) * TURN);
+      }
+
+      // A point of the shape around the middle of the shape, in the frame of the engine, before the
+      // scale of the shape. upright is the way across the axis that shows upright on the screen.
+      vec3 shaped(vec3 point, float life, vec2 upright) {
+        if (kind > 3.5) {
+          // A square of a stack stands across the axis, at its place in the row, at its turn: a
+          // whole number of turns done, and the share of the turn of this beat.
+          float turns = life * stackBeats - point.y * stackStagger;
+          float angle = radians(stackTurn) * (floor(turns) + smoothstep(0., 1., fract(turns))) + (point.x + .5) * TURN * .25;
+          return vec3(vec2(cos(angle), sin(angle)) * stackSize, (point.y - (stackSquares - 1.) * .5) * stackGap);
+        }
+        if (kind > 2.5) {
+          // A circle of a sphere stands across the axis, at its place on the sphere.
+          float polar = TURN * .5 * (point.y + 1.) / (sphereCircles + 1.);
+          float size = sin(polar) * (1. - spherePulse * beat(life, sphereBeats, point.y, sphereStagger));
+          return vec3(vec2(cos(point.x * TURN), sin(point.x * TURN)) * size, cos(polar)) * sphereRadius;
+        }
+        if (kind > 1.5) {
+          // The lines of a bundle lie along the axis, one above the other.
+          float across = (point.x - (bundleLines - 1.) * .5) * bundleGap;
+          return vec3(upright * across, point.z * .5 * bundleLength * (1. - bundlePulse * beat(life, bundleBeats, point.x, bundleStagger)));
+        }
+        // A cube and a pyramid turn on themselves.
+        float angle = (seed.w + spin * life) * TURN;
+        vec3 axis = normalize(vec3(random(seed.x), random(seed.y), random(seed.z)) - .5);
+        return point * cos(angle) + cross(axis, point) * sin(angle) + axis * dot(axis, point) * (1. - cos(angle));
+      }
+
+      void main() {
+        float share = kind < .5 ? cubes : kind < 1.5 ? pyramids : kind < 2.5 ? bundles : kind < 3.5 ? spheres : stacks;
+        float shown = step(random(seed.x + seed.w), share);
+        // A bundle shows its first lines only, a sphere its first circles, a stack its first squares.
+        float parts = kind < 1.5 ? 9. : kind < 2.5 ? bundleLines : kind < 3.5 ? sphereCircles : stackSquares;
+        shown *= step((kind < 2.5 ? position.x : position.y) + .5, parts);
+        // The shape keeps its size from its start, and shrinks to nothing at the end of its life.
+        float laps = floor(mix(minLaps, maxLaps + 1., random(seed.y + seed.z)));
+        float life = fract(progress * laps + seed.x);
+        shown *= step(1., released * laps + seed.x);
+        float left = (1. - smoothstep(.75, 1., life)) * shown;
+
+        // Each shape has its own scale, between the two limits of its kind. reach is how far from
+        // its middle it goes across the axis at most.
+        float scale = kind < 1.5 ? mix(minSize, maxSize, seed.w) : kind < 2.5 ? mix(bundleMinScale, bundleMaxScale, seed.w)
+          : kind < 3.5 ? mix(sphereMinScale, sphereMaxScale, seed.w) : mix(stackMinScale, stackMaxScale, seed.w);
+        float reach = lineWidth * .5 + scale * (kind < 1.5 ? 1.25 : kind < 2.5 ? (bundleLines - 1.) * .5 * bundleGap : kind < 3.5 ? sphereRadius : stackSize);
+
+        // The middle of the shape, on its line along the axis, close enough to the axis for the
+        // whole shape to pass through the lens. The lens is a dome: at a distance from the axis, its
+        // face is behind its tip by about .42 times the square of that distance. The tip of the
+        // shape starts depth behind the face where the shape is the farthest from the axis, so
+        // the lens hides the whole shape at its start. Where the middle and the ends of the two
+        // ways across the axis show on the screen gives the way across that shows upright.
+        float halfLength = scale * (kind < 1.5 ? 1.25 : kind < 2.5 ? bundleLength * .5 : kind < 3.5 ? sphereRadius : (stackSquares - 1.) * .5 * stackGap);
+        mat4 toScreen = projectionMatrix * modelViewMatrix;
+        float around = seed.y * TURN;
+        float away = max(0., radius - reach) * sqrt(seed.z);
+        float farthest = away + reach;
+        vec3 middle = vec3(vec2(cos(around), sin(around)) * away, front - depth - .42 * farthest * farthest - halfLength + travel * life);
+        vec4 shownMiddle = toScreen * vec4(middle, 1.);
+        vec4 shownX = toScreen * vec4(middle + vec3(.1, 0., 0.), 1.);
+        vec4 shownY = toScreen * vec4(middle + vec3(0., .1, 0.), 1.);
+        vec2 upright = vec2(shownY.x / shownY.w - shownMiddle.x / shownMiddle.w, shownMiddle.x / shownMiddle.w - shownX.x / shownX.w);
+        upright = length(upright) > .0000001 ? normalize(upright) : vec2(0., 1.);
+
+        // The two ends of the line on the screen, in pixels, give the way the line runs there. The
+        // corner stands half the width of the line to its side, and as far past its end, so two
+        // lines that meet leave no gap.
+        vec3 point = middle + shaped(position, life, upright) * scale * left;
+        vec4 here = toScreen * vec4(point, 1.);
+        vec4 there = toScreen * vec4(middle + shaped(other, life, upright) * scale * left, 1.);
+        vec2 halfView = resolution * .5;
+        vec2 along = (here.xy / here.w - there.xy / there.w) * halfView;
+        along = length(along) > .0001 ? normalize(along) : vec2(1., 0.);
+        float halfWidth = lineWidth * .5 * left * halfView.y * projectionMatrix[1][1] / here.w;
+        vec2 offset = (vec2(-along.y, along.x) * corner.x + along) * halfWidth;
+        gl_Position = here;
+        gl_Position.xy += offset / halfView * here.w;
+        vAcross = corner.y;
+        vAlong = point.z;
+      }
+    `,fragmentShader:`
+      uniform vec3 color;
+      uniform float inside;
+      varying float vAcross;
+      varying float vAlong;
+
+      void main() {
+        // The part of a shape that is still deep in the engine does not draw.
+        if (vAlong < inside) discard;
+        // A line with edges one pixel soft, premultiplied.
+        float coverage = 1. - smoothstep(1. - fwidth(vAcross), 1., abs(vAcross));
+        gl_FragColor = vec4(color * coverage, coverage);
+      }
+    `,side:N,transparent:!0,depthWrite:!1,blending:S,blendSrc:b,blendDst:x}),p=new V(c,f);return p.name="Sponsor shapes",p.frustumCulled=!1,p}var P=1;async function Fe(s){let{stage:e,engine:t,renderLoop:a,outlineMaterial:h,postprocessing:d,bindColors:r}=await Q(s,{frameCamera:()=>c(),afterRender:()=>k.onAfterRender?.()}),{camera:l,scene:A,renderer:o}=e;a.pause();let k={camera:l,renderer:o,scene:A,onAfterRender:null};s.append(o.domElement),r(s);let c=()=>{let{aspect:i}=l;l.fov=20/Math.min(1,i/1.03),i<1.03?l.setViewOffset(i,1,.015*i,-.023,i,1):l.clearViewOffset()};c();let M=new Set;t.root.traverse(i=>{i.material&&M.add(i.material)});let f=new T(A,l,P,[...M]),{composer:p,screenPass:C}=d;p.addPass(f,p.passes.indexOf(C));let m=ee(f.resolution);m.layers.set(P),t.root.add(m);let w=re(f.resolution);w.layers.set(P),t.root.add(w);let z=new I().add(t.root);return z.name="Engine stand",A.add(z),{view:k,renderLoop:a,compile:()=>X(o,p),camera:l,stand:z,vents:[...t.caseBackVentObjects,...t.caseFrontVentObjects],shading:h,particles:m.material,shapes:w.material,glow:f.fullscreenMaterial,glowSpread:f.blur}}export{Fe as createSponsorEngineScene};

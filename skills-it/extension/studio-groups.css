@@ -1,0 +1,261 @@
+.group-panel {
+  padding: 16px;
+}
+
+.app-header #groups-nav[aria-current="page"] {
+  background: #293d55;
+  border-color: #8293a8;
+}
+
+.group-panel h2 {
+  margin: 0;
+  font-size: 18px;
+  color: var(--navy);
+}
+
+.group-muted, .group-notes {
+  margin: 4px 0;
+  font-size: 13px;
+  color: #4b5d72;
+  overflow-wrap: anywhere;
+}
+
+.group-notes {
+  white-space: pre-wrap;
+  margin-top: 12px;
+}
+
+.group-list, .group-matrix {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.group-list > li, .group-matrix > li {
+  display: grid;
+  align-items: start;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+.group-list li:first-child {
+  border-top: 0;
+}
+
+.group-list li {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+}
+
+.group-matrix {
+  margin-top: 12px;
+}
+
+.group-export {
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+.group-export summary {
+  width: fit-content;
+  color: #315575;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.group-export form {
+  display: grid;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.group-export fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 6px 10px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.group-export-options label {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 4px 0;
+  overflow-wrap: anywhere;
+}
+
+.group-export-options input {
+  flex: none;
+  margin: 0;
+}
+
+.group-matrix > li {
+  grid-template-columns: minmax(130px, 1fr) minmax(0, 1.65fr) minmax(0, 1.25fr);
+}
+
+.group-review {
+  min-width: 0;
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.group-review-status {
+  margin: 4px 0 0;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--navy);
+}
+
+.group-review-status[data-status="accepted"] {
+  color: #226047;
+}
+
+.group-review-status[data-status="invalid"], .group-review-status[data-status="needs-changes"] {
+  color: #923f2e;
+}
+
+.group-review .group-field, .group-review select {
+  width: 100%;
+  min-width: 0;
+}
+
+.group-review details {
+  max-width: 100%;
+}
+
+.group-review summary {
+  cursor: pointer;
+}
+
+.group-review details a {
+  display: block;
+  margin-top: 4px;
+}
+
+.group-variant-name {
+  margin: 0;
+  font-size: 15px;
+}
+
+.group-matrix-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: start;
+  gap: 12px;
+}
+
+.group-matrix-heading select {
+  max-width: min(230px, 60vw);
+}
+
+.group-source {
+  display: grid;
+  grid-template-columns: minmax(60px, 112px) minmax(0, 1fr);
+  align-items: start;
+  gap: 0 12px;
+  min-width: 0;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.group-source:empty, .group-notes:empty {
+  display: none;
+}
+
+.group-source > :only-child {
+  grid-column: 1 / -1;
+}
+
+.group-source img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 88px;
+  object-fit: contain;
+  background: #eef2f6;
+}
+
+.group-source a, .group-review a, .group-list a:not(.button) {
+  color: #315575;
+  font-weight: 650;
+  text-underline-offset: 2px;
+}
+
+.group-editor-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.group-field {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--navy);
+}
+
+.group-field input, .group-field textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 7px 8px;
+  border: 1px solid #bac6d4;
+  border-radius: 6px;
+  color: var(--navy);
+  background: #f7f9fc;
+  font: inherit;
+  font-weight: 400;
+}
+
+.group-field textarea {
+  resize: vertical;
+}
+
+.group-variant {
+  min-width: 0;
+  margin: 16px 0 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.group-variant legend {
+  padding: 0 4px;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.group-variant .group-source, .group-confirm {
+  margin-top: 10px;
+}
+
+.group-variant-actions {
+  justify-content: space-between;
+  margin-top: 8px;
+}
+
+.group-main [data-kind="error"] {
+  color: #923f2e;
+}
+
+#group-editor-message {
+  margin: 0 0 10px;
+}
+
+@media (max-width: 640px) {
+  .group-editor-fields, .group-matrix > li, .group-list > li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .group-source {
+    grid-template-columns: minmax(56px, 80px) minmax(0, 1fr);
+  }
+}

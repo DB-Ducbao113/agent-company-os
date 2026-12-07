@@ -1,0 +1,11 @@
+export const frontendExtractionBrief = [
+  '## Frontend extraction with Playwright', '',
+  '1. Confirm the route, component, state and allowed reuse. Read capture.json and assets.json, the reference image and the limitations. Use this ZIP to identify the selected DOM, CSS, fonts and resources.',
+  '2. Open the approved route in Playwright. Match viewport, DPR and zoom. Use Elements and computed styles for hierarchy, breakpoints, pseudo-elements, typography, rendered fonts, stacking and the asset tied to each component.',
+  '3. Exercise the relevant default, revealed, nested, focus and closed states. Start Console, Network and Sources before navigation. Watch first load, scrolling and interactions for exceptions, requests, lazy modules, frames, fonts, video and 3D assets.',
+  '   For each important action, use browser_ux_trace.py for before/after PNGs and event-relative animation samples. Use continuous video for fast changes. Record the actual input, focus, state, changing layers and the result or reverse action.',
+  '4. For scroll motion, use browser_review_playwright.py --frames COUNT --scroll-range START END --watch SELECTOR. Review two idle PNGs, then the same actual scroll positions in both directions. Inspect the intermediate images. Narrow the range around the first turn, reveal or separation if a change lands between samples.',
+  '5. Keep separate labels for the surface, title and overlays, object position and orientation, part spacing and playback time. For momentum or time-driven motion also record a normal-speed pass with native input. The PNG sequence samples scroll poses and does not establish a display frame rate.',
+  '6. Use --devtools for CSS source locations and request/script metadata. Use --save-sources when browser-delivered JS/CSS bytes are needed. Match source files to the capture and action that loaded them. Identify declared source maps, bundles, and any official editable source separately.',
+  '7. Record browser-delivered code, data and assets separately from server code, private state and build inputs. Preserve license and attribution. Keep unobserved behavior or ownership unverified. Re-run the local candidate at matching states and positions when building is in scope.', ''
+];
