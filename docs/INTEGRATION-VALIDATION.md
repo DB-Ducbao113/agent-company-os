@@ -28,3 +28,7 @@ Run both validation scripts above from the repository root. CI runs both on push
 Captured hash-addressed objects and browser-source evidence are stored without text conversion or textual diffs; upstream license whitespace is preserved. `.gitattributes` prevents Git line-ending conversion from invalidating source bytes. Authored text is checked for whitespace errors.
 
 Final raw-byte verification: all 619 captured objects match the Git index byte-for-byte. Final validator outputs are saved under `docs/integration-evidence/`.
+
+## Publication result
+
+Implementation commit `ea869a4561308bafd5d516f5bf5d0acfb1756013` was pushed to `DB-Ducbao113/agent-company-os` branch `main`. Remote hash verification matched exactly. Both validators passed again after the fast-forward merge, with a clean worktree. GitHub accepted the retained source ZIP with a large-file advisory.
