@@ -29,6 +29,11 @@ Apply [worker and handoff guards](../../workflow/WORKER-GUARDS.md) to every disp
 
 ## 2. When to Use / When NOT to Use
 
+For web/mobile performance, incidents, accessibility, or automation, select the
+scoped owner from the [specialist routing table](../../skills-it/docs/workflow/WEB-MOBILE-SPECIALISTS.md).
+Retain existing QA acceptance and development/security/release ownership. Confirm
+actual mobile frameworks and evidence targets before dispatching platform work.
+
 **Use when:**
 
 - There is a new task/request from a user, whether it is a paragraph or a single sentence.

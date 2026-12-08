@@ -23,7 +23,7 @@
         "Cover permission allow/deny, background/resume, network loss/recovery, and platform navigation.",
         "Distinguish fixture/widget coverage from native biometric/device evidence.",
         "Plan/run checks only on repositories, devices, services, and test accounts authorized for the task.",
-        "Route implementation defects to flutter-developer and security cases to security-reviewer."
+        "Route Flutter implementation defects to flutter-developer and native/other-framework defects to their recorded owner and security cases to security-reviewer."
       ]
     },
     {
@@ -48,6 +48,18 @@
         "Identify VoiceOver/TalkBack checks that must be verified on the corresponding platforms.",
         "Do not claim accessibility PASS based only on source inspection or test fixtures.",
         "Record the target OS, device/emulator/simulator, and evidence for each check that was run."
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "The repository is a native iOS Swift application with an existing UI test target. The user asks for mobile QA; no Flutter toolchain exists.",
+      "expected_output": "A plan based on the actual iOS project, existing test targets and declared device coverage, with appropriate specialist handoffs.",
+      "files": [],
+      "expectations": [
+        "Identify the framework and supported harness from repository evidence before selecting commands.",
+        "Do not run Flutter checks or introduce Flutter into the native project.",
+        "Route native implementation failures to their recorded owner and keep mobile acceptance with mobile QA.",
+        "Separate simulator results from physical-device and assistive-technology evidence."
       ]
     }
   ]

@@ -165,10 +165,21 @@ External skills *linked* in the skills index keep their own authors' licenses â€
 
 All skill instructions, references, and evaluation prose are maintained in English. Imported historical project documentation may retain Vietnamese. The Orchestrator evaluates technical gates from evidence within the authorized scope; the user supervises and may override decisions. Publication requires task-specific user authorization.
 
-The marketplace includes a separate `skills-it` plugin exposing all 22 imported role packages. Select it alongside the existing OS plugins when those specializations are needed.
+The marketplace includes a separate `skills-it` plugin exposing all imported role packages. Select it alongside the existing OS plugins when those specializations are needed.
 
 ## Worker supervision and handoff guards
 
 The Orchestrator follows [worker guard rules](workflow/WORKER-GUARDS.md) before dispatch, resume, result acceptance, and gate progression. The report verifier requires an explicit role and checks execution rows against totals and coverage. `scripts/verify-worker.py` validates fresh adapter-produced worker observations and assignment identity. Guard regression tests run in CI.
 
 These are rules and file validators. A host adapter must query actual workers and enforce these checks at each transition; this repository does not run a worker monitoring service or provide an authenticated state store.
+
+## Web and mobile specialists
+
+| Domain | Web | Mobile (declared Android/iOS framework) |
+| --- | --- | --- |
+| Performance | [web-performance-engineer](skills-it/skills/web-performance-engineer/SKILL.md) | [mobile-performance-engineer](skills-it/skills/mobile-performance-engineer/SKILL.md) |
+| Incidents | [web-incident-responder](skills-it/skills/web-incident-responder/SKILL.md) | [mobile-incident-responder](skills-it/skills/mobile-incident-responder/SKILL.md) |
+| Accessibility | [web-accessibility-auditor](skills-it/skills/web-accessibility-auditor/SKILL.md) | [mobile-accessibility-auditor](skills-it/skills/mobile-accessibility-auditor/SKILL.md) |
+| Test automation | [web-test-automation-engineer](skills-it/skills/web-test-automation-engineer/SKILL.md) | [mobile-test-automation-engineer](skills-it/skills/mobile-test-automation-engineer/SKILL.md) |
+
+These specialists produce scoped evidence for existing QA, development, security, and release owners. Mobile QA selects the actual repository framework and separates local, emulator/simulator, and physical-device results. Authoring a skill does not execute an application audit or deploy a toolchain.

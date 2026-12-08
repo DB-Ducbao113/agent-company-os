@@ -13,11 +13,11 @@ Với mọi feature/implementation, Spec Kit SDD là bắt buộc. Orchestrator 
 | 2 | [`solution-architect`](../../skills/solution-architect/SKILL.md) | SDD/acceptance, code path, constraints | Module boundary, data/API contract, tradeoffs, migration và task dependencies | Nhiều module, schema/API/protocol hoặc quyết định kiến trúc |
 | 3 | [`ui-ux-designer`](../../skills/ui-ux-designer/SKILL.md) | Requirements, architecture frame, design system | Research, layout/state design, accessibility notes và prototype khi cần | Thay đổi người dùng nhìn/chạm; có thể bỏ cho thay đổi không đổi presentation |
 | 4 | [`security-reviewer`](../../skills/security-reviewer/SKILL.md) | Scope, data flow, architecture/contracts | Threat model, security requirements và security test cases | Auth, permission, sensitive data, tiền, upload, secrets hoặc tích hợp có rủi ro |
-| 5 | [`scientific-algorithm-engineer`](../../skills/scientific-algorithm-engineer/SKILL.md) / [`flutter-developer`](../../skills/flutter-developer/SKILL.md) / [`frontend-developer`](../../skills/frontend-developer/SKILL.md) / [`backend-developer`](../../skills/backend-developer/SKILL.md) | Approved method, scope, contract, design và security requirements | Equation-to-code traceability, implementation cùng notes/evidence, tests và giới hạn | Scientific engineer sở hữu mathematical core; role app sở hữu module/UI/platform được route |
+| 5 | [`scientific-algorithm-engineer`](../../skills/scientific-algorithm-engineer/SKILL.md), [`flutter-developer`](../../skills/flutter-developer/SKILL.md), recorded native/framework owner or OS [`developer`](../../../skills/developer/SKILL.md), [`frontend-developer`](../../skills/frontend-developer/SKILL.md), or [`backend-developer`](../../skills/backend-developer/SKILL.md) | Reviewed method, scope, contracts, design and security requirements | Implementation, equation/code traceability where relevant, tests, evidence and limits | Scientific owner handles mathematical core; the actual app/platform/module owner handles implementation |
 | 5b | [`code-reviewer`](../../skills/code-reviewer/SKILL.md) | Diff, spec/contract và tests | Read-only findings hoặc review không finding trong scope | Review độc lập trước integration/QA theo rủi ro và task plan |
 | 6 | [`integration-engineer`](../../skills/integration-engineer/SKILL.md) | Các build chạy được, contract, review và security notes | Contract matrix, backbone flow, mock inventory và deviation report | FE↔BE, service bên thứ ba hoặc ranh giới giao tiếp cần kiểm |
 | 6b | [`scientific-model-validator`](../../skills/scientific-model-validator/SKILL.md) | Source/model traceability, implementation, independent expected results | Equation/code verification, numerical/empirical evidence class, gaps và repro | Sau algorithm implementation; độc lập với author; empirical validation chỉ khi có dữ liệu phù hợp |
-| 7 | [`mobile-qa-engineer`](../../skills/mobile-qa-engineer/SKILL.md) / [`qa-engineer`](../../skills/qa-engineer/SKILL.md) | Acceptance, build tích hợp, security cases | Ma trận kiểm thử/evidence mobile, coverage cross-layer, repro và gaps | Mobile QA kiểm lifecycle/platform/device cho Flutter; QA tổng quát giữ acceptance cross-layer |
+| 7 | [`mobile-qa-engineer`](../../skills/mobile-qa-engineer/SKILL.md) / [`qa-engineer`](../../skills/qa-engineer/SKILL.md) | Acceptance, integrated build and security cases | Mobile/platform evidence matrix, cross-layer coverage, reproduction and gaps | Mobile QA owns declared Android/iOS framework/device acceptance; general QA owns cross-layer acceptance |
 | 8 | [`docs-release-engineer`](../../skills/docs-release-engineer/SKILL.md) | Kết quả QA, package/version và yêu cầu phát hành | Docs/changelog/release checklist/rollback và trạng thái phát hành | Cần bàn giao package hoặc user yêu cầu release |
 
 ## Mapping và specialist skills
@@ -25,8 +25,8 @@ Với mọi feature/implementation, Spec Kit SDD là bắt buộc. Orchestrator 
 - Agent Company OS `orchestrator-intake` → `dev-orchestrator`; `business-analyst` → `business-analyst`; `solution-architect` → `solution-architect`.
 - `ui-ux-design` → `ui-ux-designer`; `security-engineer` → `security-reviewer`.
 - Science-based feature: `scientific-literature-researcher` → `scientific-method-reviewer` → `scientific-algorithm-engineer` → independent `scientific-model-validator`; route app/platform and general QA to their existing owners.
-- `developer` → `flutter-developer` cho Flutter mobile, nếu không thì `frontend-developer` hoặc `backend-developer`; `code-review` → `code-reviewer`.
-- `qa-tester` → `mobile-qa-engineer` cho kiểm thử platform/device Flutter và `qa-engineer` cho acceptance cross-layer; `integration-engineer` → `integration-engineer`; `release-devops` → `docs-release-engineer`.
+- `developer` maps to `flutter-developer` for Flutter mobile, the recorded native/framework implementation owner (or OS generic `developer`) for other mobile apps, and `frontend-developer`/`backend-developer` for their actual web/service scope; `code-review` maps to `code-reviewer`.
+- `qa-tester` maps to `mobile-qa-engineer` for declared mobile frameworks/platform/device checks and `qa-engineer` for cross-layer acceptance; `integration-engineer` maps to `integration-engineer`, and `release-devops` to `docs-release-engineer`.
 - Giữ specialist Skills IT và specialist khác như `frontend-reconstruction-specialist`, `3d-reconstruction-specialist`, `web-asset-security-specialist`, `backend-system-design` và `direct-video`. Đây là năng lực theo miền, không phải workflow dispatcher thứ hai.
 
 ## Quy tắc bàn giao
@@ -40,3 +40,7 @@ Với mọi feature/implementation, Spec Kit SDD là bắt buộc. Orchestrator 
 7. User chỉ duyệt quyết định ảnh hưởng lớn, hướng demo UI khi cần, product acceptance được yêu cầu và hành động phát hành/không đảo ngược. Không đòi user PASS từng bước kỹ thuật; lỗi kỹ thuật có owner rõ được route lại owner và recheck.
 
 Quy trình task và status vẫn do [WF-01](README.md), [task board](TASKS.md) và [execution log](EXECUTION_LOG.md) sở hữu.
+
+## Web and mobile specialist handoffs
+
+Use the [specialist routing table](WEB-MOBILE-SPECIALISTS.md) for performance, incident response, accessibility, and test automation. Select web/browser versus the declared Android/iOS application framework. These specialists attach evidence to the existing WF-01 stage; QA/mobile QA retain acceptance, implementation owners retain fixes, security retains its boundary, and release owns authorized deployment/store operations. Affected shared services remain with their actual owner.

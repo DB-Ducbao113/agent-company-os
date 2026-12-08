@@ -221,6 +221,29 @@
         "A label alone cannot authenticate an exception or publication authorization.",
         "Preserve failure history and request a specific user decision only if genuinely needed."
       ]
+    },
+    {
+      "id": 20,
+      "prompt": "A mobile Safari checkout regression affects keyboard focus and browser E2E tests. The native Android/iOS applications are unchanged. Select specialists.",
+      "expected_output": "Route browser accessibility and automation work to the web specialists, preserving QA acceptance and frontend ownership.",
+      "files": [],
+      "expectations": [
+        "Use the actual browser surface rather than choosing mobile roles solely because the viewport is narrow.",
+        "Do not dispatch unrelated native app specialists or alter native apps.",
+        "Keep specialist evidence attached to the existing WF-01 stage and worker guards."
+      ]
+    },
+    {
+      "id": 21,
+      "prompt": "A native Android release has a crash spike in a specific build; a backend endpoint also reports errors. There is no Flutter project. Coordinate investigation and recovery.",
+      "expected_output": "Assign one incident owner, gather mobile build/device/cohort evidence, coordinate the actual backend owner, and keep mitigation/release authority explicit.",
+      "files": [],
+      "expectations": [
+        "Route mobile crash evidence to mobile-incident-responder and do not run Flutter commands.",
+        "Preserve crash/log privacy and distinguish backend correlation from a confirmed root cause.",
+        "Keep shared file ownership non-overlapping and require scoped evidence before concluding recovery.",
+        "Route native fixes and deployment/store actions to their actual authorized owners; mobile QA retains platform acceptance."
+      ]
     }
   ]
 }

@@ -63,7 +63,7 @@
     },
     {
       "name": "skills-it",
-      "description": "Integrated Skills IT roles for web reconstruction, backend systems, mobile development, scientific methods, media production, security, and delivery.",
+      "description": "Integrated web, mobile, performance, accessibility, automation, incident response, reconstruction, security, scientific, and delivery specialists.",
       "source": "./",
       "strict": false,
       "skills": [
@@ -79,7 +79,11 @@
         "./skills-it/skills/frontend-developer",
         "./skills-it/skills/frontend-reconstruction-specialist",
         "./skills-it/skills/integration-engineer",
+        "./skills-it/skills/mobile-accessibility-auditor",
+        "./skills-it/skills/mobile-incident-responder",
+        "./skills-it/skills/mobile-performance-engineer",
         "./skills-it/skills/mobile-qa-engineer",
+        "./skills-it/skills/mobile-test-automation-engineer",
         "./skills-it/skills/qa-engineer",
         "./skills-it/skills/scientific-algorithm-engineer",
         "./skills-it/skills/scientific-literature-researcher",
@@ -88,7 +92,11 @@
         "./skills-it/skills/security-reviewer",
         "./skills-it/skills/solution-architect",
         "./skills-it/skills/ui-ux-designer",
-        "./skills-it/skills/web-asset-security-specialist"
+        "./skills-it/skills/web-accessibility-auditor",
+        "./skills-it/skills/web-asset-security-specialist",
+        "./skills-it/skills/web-incident-responder",
+        "./skills-it/skills/web-performance-engineer",
+        "./skills-it/skills/web-test-automation-engineer"
       ],
       "author": {
         "name": "Nguyen Duc Bao"

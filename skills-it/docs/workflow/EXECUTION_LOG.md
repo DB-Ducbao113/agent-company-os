@@ -1272,3 +1272,7 @@ Bổ sung cách chọn store, schema/index, phục hồi, phân phối lưu lư�
 ### Workspace integration and English skills
 
 User authorized full workspace import, autonomous technical gate decisions, and main publication. Translated skill definitions, references, and evaluations to English; added Infisical guidance to the existing security specialist. Preserved original historical records and imported source. Structural/language/link checks and limitations are recorded in [integration validation](../../../docs/INTEGRATION-VALIDATION.md).
+
+### Web and mobile specialists
+
+Authored eight platform-specific specialist packages and 24 evaluation scenarios; integrated routing/catalog and native-aware mobile QA. Independent review corrected a stale native-to-web mapping. Mechanical checks and evidence limits are recorded in [delivery validation](../../../docs/WEB-MOBILE-SPECIALISTS-VALIDATION.md). Publication follows the authorized main workflow.

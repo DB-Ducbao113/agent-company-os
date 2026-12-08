@@ -34,9 +34,18 @@
 | Bug fix | — | ◐ architectural bug | — | ◐ permission/data bug | ✅ | ◐ | ✅ | ◐ |
 | Content/data update | — | — | — | — | ◐ | — | ✅ verify vs source | ◐ |
 | Security work | — | ◐ | — | ✅ leads | ◐ | ◐ | ✅ re-test | ◐ |
-| Performance optimization | — | ✅ measure first | ◐ | — | ✅ | ◐ | ✅ re-measure | ◐ |
+| Performance optimization | — | ◐ contract/shared architecture | ◐ UI impact | ◐ sensitive telemetry | ✅ actual owner | ◐ | ✅ re-measure specialist evidence | ◐ |
 | Prototype/demo | ◐ | — | ✅ | — | ◐ | — | ◐ | — |
 | Infrastructure/deploy | — | ◐ | — | ◐ env/secrets | — | ◐ | ◐ smoke | ✅ leads |
 | Documentation/report | ◐ | — | — | — | — | — | ◐ check figures | — |
 
 > **Substitution rule (no deadlocks):** when routing skips a role, downstream input tables treat the missing artifact as substituted — the Gate 0 spec stands in for the BA document (see the Orchestrator's condensed-BA rule in `skills/orchestrator-intake/SKILL.md`, Step 7.6), and the release plan stands in for a full QA report on smoke-only routes. The substitution is recorded in STATUS.md. A skipped role's artifact must never deadlock a routed task.
+
+## Web and mobile domain specialists
+
+For performance, incidents, accessibility, and test automation, use the
+[web/mobile specialist routing table](../skills-it/docs/workflow/WEB-MOBILE-SPECIALISTS.md).
+These roles supplement the selected development, QA, security, and release owners.
+Choose browser versus Android/iOS application scope from repository evidence;
+route both only when both are affected. Each specialist attaches evidence to the
+existing gate and follows worker guards; it does not introduce a parallel gate.

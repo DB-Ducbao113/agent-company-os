@@ -579,12 +579,59 @@ reproduced and hides the pipeline defect that will recur.
 | Bug fix | — | ◐ architectural bug | — | ◐ permission/data bug | ✅ | ◐ | ✅ | ◐ |
 | Content/data update | — | — | — | — | ◐ | — | ✅ verify vs source | ◐ |
 | Security work | — | ◐ | — | ✅ leads | ◐ | ◐ | ✅ re-test | ◐ |
-| Performance optimization | — | ✅ measure first | ◐ | — | ✅ | ◐ | ✅ re-measure | ◐ |
+| Performance optimization | — | ◐ contract/shared architecture | ◐ UI impact | ◐ sensitive telemetry | ✅ actual owner | ◐ | ✅ re-measure specialist evidence | ◐ |
 | Prototype/demo | ◐ | — | ✅ | — | ◐ | — | ◐ | — |
 | Infrastructure/deploy | — | ◐ | — | ◐ env/secrets | — | ◐ | ◐ smoke | ✅ leads |
 | Documentation/report | ◐ | — | — | — | — | — | ◐ check figures | — |
 
 > **Substitution rule (no deadlocks):** when routing skips a role, downstream input tables treat the missing artifact as substituted — the Gate 0 spec stands in for the BA document (see the Orchestrator's condensed-BA rule in `skills/orchestrator-intake/SKILL.md`, Step 7.6), and the release plan stands in for a full QA report on smoke-only routes. The substitution is recorded in STATUS.md. A skipped role's artifact must never deadlock a routed task.
+
+## Web and mobile domain specialists
+
+For performance, incidents, accessibility, and test automation, use the
+[web/mobile specialist routing table](../skills-it/docs/workflow/WEB-MOBILE-SPECIALISTS.md).
+These roles supplement the selected development, QA, security, and release owners.
+Choose browser versus Android/iOS application scope from repository evidence;
+route both only when both are affected. Each specialist attaches evidence to the
+existing gate and follows worker guards; it does not introduce a parallel gate.
+
+
+---
+
+# ===== WEB AND MOBILE SPECIALISTS — skills-it/docs/workflow/WEB-MOBILE-SPECIALISTS.md =====
+
+# Web and mobile specialist routing
+
+These specialists attach to WF-01 and the existing OS role chain. They do not add
+new gates or independently grant product acceptance. Select actual affected
+platforms from repository evidence; do not dispatch all specialists by default.
+
+| Trigger | Web owner | Mobile owner | Output and receiving owner |
+| --- | --- | --- | --- |
+| Latency, startup, rendering, memory or resource regression | [web-performance-engineer](../../skills/web-performance-engineer/SKILL.md) | [mobile-performance-engineer](../../skills/mobile-performance-engineer/SKILL.md) | Controlled baseline/profile and before/after evidence; fixes to frontend/backend/actual mobile implementation owner, acceptance to QA |
+| Degraded service, outage, crash, ANR, hang or affected release cohort | [web-incident-responder](../../skills/web-incident-responder/SKILL.md) | [mobile-incident-responder](../../skills/mobile-incident-responder/SKILL.md) | Incident timeline, impact, evidence and mitigation options; actual implementation/security/release owners execute authorized changes |
+| Keyboard, semantics, assistive technology, focus, text scaling or accessible interactions | [web-accessibility-auditor](../../skills/web-accessibility-auditor/SKILL.md) | [mobile-accessibility-auditor](../../skills/mobile-accessibility-auditor/SKILL.md) | Reproducible findings and manual/automated evidence; design/implementation fixes and independent QA verification |
+| Test harness design, CI automation, unstable tests, fixtures or repeatability | [web-test-automation-engineer](../../skills/web-test-automation-engineer/SKILL.md) | [mobile-test-automation-engineer](../../skills/mobile-test-automation-engineer/SKILL.md) | Deterministic harness/fixture plan, diagnostics and run evidence; QA retains independent acceptance |
+
+## Platform and ownership rules
+
+- Web means the actual browser/application/service surface in scope, including a
+  mobile browser or Flutter Web when browser behavior is the target.
+- Mobile means the declared Android/iOS application framework and app build.
+  Verify Flutter, native, React Native or other framework from the repository;
+  use its existing tooling rather than introducing a replacement stack.
+- Mobile QA owns platform-specific acceptance; general QA owns cross-layer
+  product acceptance. Domain findings inform those decisions without replacing
+  them. Implementation remains with Flutter or the recorded native/framework owner;
+  the OS generic `developer` role can own native code when no narrower skill is installed.
+- A backend root cause remains backend-owned even if symptoms appear on mobile.
+  Shared incidents need a single incident owner and coordinated web/mobile evidence.
+- Preserve source/build/device/version identity. Emulator/simulator, fixture,
+  browser and physical-device results are distinct evidence classes.
+- Automation does not establish accessibility compliance, real-device performance,
+  or production recovery. Incident work does not grant store or production rights.
+- Follow [worker guards](../../../workflow/WORKER-GUARDS.md) when dispatching work;
+  a specialist's completion message does not grant its own gate PASS.
 
 
 ---
@@ -3019,6 +3066,11 @@ Non-negotiable principles:
 Apply [worker and handoff guards](../../workflow/WORKER-GUARDS.md) to every dispatch/resume, result acceptance, and dependency transition. Query worker tools, bind task/worker/dispatch IDs, reject stale observations or progress, and preserve input/output hashes. Verify gate reports with the mandatory role key before PASS. Record an independent checker and return failures to their owner; keep unaffected work moving. Workers cannot certify their own PASS. Missing host capability is UNKNOWN/BLOCKED, never fabricated health evidence.
 
 ## 2. When to Use / When NOT to Use
+
+For web/mobile performance, incidents, accessibility, or automation, select the
+scoped owner from the [specialist routing table](../../skills-it/docs/workflow/WEB-MOBILE-SPECIALISTS.md).
+Retain existing QA acceptance and development/security/release ownership. Confirm
+actual mobile frameworks and evidence targets before dispatching platform work.
 
 **Use when:**
 

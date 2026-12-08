@@ -32,6 +32,7 @@ add "DEEP WORK PROTOCOL" "workflow/DEEP-WORK-PROTOCOL.md"
 add "GATE CHECKLISTS (JSON)" "workflow/gate-checklists.json"
 add "ROLE CHAIN" "workflow/ROLE-CHAIN.md"
 add "ROUTING MATRIX" "workflow/ROUTING-MATRIX.md"
+add "WEB AND MOBILE SPECIALISTS" "skills-it/docs/workflow/WEB-MOBILE-SPECIALISTS.md"
 for d in skills/*/; do
   add "SKILL" "${d}SKILL.md"
   for r in "${d}"references/*.md; do
