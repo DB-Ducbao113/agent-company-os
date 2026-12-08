@@ -1,6 +1,6 @@
 # Web and mobile specialist routing
 
-These specialists attach to WF-01 and the existing OS role chain. They do not add
+These specialists attach to the canonical OS role chain; WF-01 is only a local work-unit checklist. They do not add
 new gates or independently grant product acceptance. Select actual affected
 platforms from repository evidence; do not dispatch all specialists by default.
 

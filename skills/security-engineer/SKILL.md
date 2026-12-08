@@ -310,3 +310,7 @@ if the flaw is in the design).
 - `references/security-by-app-type.md` — read at the start of Gate 4 once the application type is known: per-type top threats, specific controls, and mandatory tests for web apps, REST APIs, mobile, multi-tenant SaaS, payments, file-upload, realtime/chat, admin tools, and AI/LLM & agentic features, plus cross-type secrets & logging hygiene.
 - `templates/SECURITY.template.md` — the frame for `04-security.md`.
 - Primary sources: OWASP Top 10 (2025), OWASP ASVS 5.0.0, OWASP API Security Top 10, Threat Modeling Manifesto, NIST SSDF, NIST SP 800-63B-4.
+
+## Unified role integration
+
+Record authorized targets, accounts, environments and allowed data before active verification. Avoid exposing secrets or personal data in evidence; distinguish hypotheses from reproduced findings. Route web-asset-security-specialist for scoped CDN, asset or secret protection.

@@ -46,9 +46,9 @@ for collection in (ROOT / "skills-it/skills", ROOT / "workspace-import/skills"):
                     errors.append(f"Missing relative link: {rel}: {link}")
 
 marketplace = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text(encoding="utf-8"))
-plugin = next((p for p in marketplace["plugins"] if p["name"] == "skills-it"), None)
+plugin = next((p for p in marketplace["plugins"] if p["name"] == "agent-company-os"), None)
 expected = {"./skills-it/skills/" + p.parent.name for p in (ROOT / "skills-it/skills").glob("*/SKILL.md")}
-if plugin is None or set(plugin["skills"]) != expected:
+if plugin is None or {p for p in plugin["skills"] if p.startswith("./skills-it/skills/")} != expected:
     errors.append("Marketplace does not register the complete imported skill collection")
 security = ROOT / "skills-it/skills/web-asset-security-specialist"
 if (security / "SKILL.md").read_text(encoding="utf-8").count("references/infisical-secret-management.md") != 1:

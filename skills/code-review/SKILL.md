@@ -288,3 +288,7 @@ and fixes it for re-review.
 - Google Engineering Practices — The Standard of Code Review, and its guidance on review speed and
   comments (the origin of the order and the labels).
 - `templates/` in this repo — the artifact templates used as references when reviewing.
+
+## Unified role integration
+
+Bind the review base and final diff; trace callers and state transitions through lifecycle, cancellation, retries, concurrency, compatibility and cleanup. Report trigger, impact, location and fix direction with independently reproducible evidence. Keep review read-only and route security-specific findings to Security.

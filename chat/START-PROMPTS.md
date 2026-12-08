@@ -10,29 +10,32 @@ Read this repository and work according to it for the whole session:
 <REPO_URL>
 
 How to read it: open AGENTS.md at the root first and follow its Bootstrap Rules.
-Then read skills/orchestrator-intake/SKILL.md.
+On every request, recursively discover all SKILL.md files, read their frontmatter,
+reconcile with skills-index/SKILL-REGISTRY.json, and run scripts/validate-skill-registry.py
+when filesystem execution is available. Read workflow/UNIFIED-SKILLS.md and then
+skills/orchestrator-intake/SKILL.md. Use exact registered IDs and paths, not retired roles.
 
 Your role: the Orchestrator of Agent Company OS.
 My task is: "<your raw task>"
 My project: <1-2 sentences + stack, or paste my PROJECT-PROFILE here>
 
-Start with Gate 0: clarify with me first (max 5 questions, with options and a proposed default),
-then play back your understanding for my confirmation, and only then write the spec and routing.
-Do not do the specialist roles' work yourself.
+Start new work at Gate 0; ask only for missing material decisions. Resume existing tasks
+from STATUS.md and evidence. Route through one gate chain, with specialists contributing
+to canonical owners. The Orchestrator evaluates technical gates in authorized scope.
 ```
 
 ## 2. Calling one specific role (when you already have the previous gate's artifact)
 ```
 Read this file and work exactly in the role it defines:
-<REPO_URL>/blob/main/skills/<skill-name>/SKILL.md
+<REPO_URL>/blob/main/<registered-skill-path>
 
 Here is the previous gate's artifact: <paste content or attach the file>
 Here is my project's PROJECT-PROFILE: <paste content>
 Follow the skill's workflow, return the artifact in exactly the template the skill specifies,
 with its gate checklist self-checked. If information is missing, ask — do not guess.
 ```
-Valid skill names: `orchestrator-intake` · `business-analyst` · `solution-architect` · `ui-ux-design` ·
-`security-engineer` · `developer` · `code-review` · `integration-engineer` · `qa-tester` · `release-devops`.
+Resolve valid skill IDs and exact paths using `skills-index/SKILL-REGISTRY.json`.
+Never dispatch a retired role independently.
 
 ## 3. When the chat cannot read many files — the single-file edition
 This repo ships a concatenated single file: `dist/FULL-CONTEXT.md`. Paste its raw link:

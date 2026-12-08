@@ -17,7 +17,11 @@ Every role skill in `skills/` is written in exactly that structure. Follow it.
 
 The Orchestrator evaluates technical gates against their checklists and evidence within the user's authorized scope. The user supervises and may override decisions. This policy supersedes older user-signoff wording in role templates and examples; missing evidence still blocks a gate. Ask only for genuinely missing decisions or permissions. Explicit task authorization to commit or push persists through the task.
 
-Skill instructions, references, and evaluation prose must be English, including the imported `skills-it/skills/` and supplemental `workspace-import/skills/` packages. Imported historical project documentation, QA records, and verbatim original user requests in task intake records may retain their source language. Do not overwrite canonical root roles with supplemental roles of the same name.
+Skill instructions, references, and evaluation prose must be English, including imported packages. Imported historical project documentation, QA records, and verbatim original user requests in task intake records may retain their source language.
+
+## Unified skill discovery and routing
+
+Use [UNIFIED-SKILLS.md](workflow/UNIFIED-SKILLS.md) and the [skill registry](skills-index/SKILL-REGISTRY.json) on every user command. Recursively discover every active SKILL.md, read each skill's metadata, reconcile with the registry, and run `python3 scripts/validate-skill-registry.py` before routing. Load selected skills and relevant references in full. The root workflow and single Orchestrator govern every package; specialists contribute to existing gates and Spec Kit commands are tools. ROLE-REFERENCE.md files are retired source material, never independent skills.
 
 ## Mandatory worker and handoff guards
 
@@ -27,9 +31,9 @@ Follow [WORKER-GUARDS.md](workflow/WORKER-GUARDS.md) before dispatch, resume, ac
 
 1. **Every new task starts at the Orchestrator.** Read `skills/orchestrator-intake/SKILL.md` and follow it:
    clarify → playback → spec → routing. No task jumps straight into design, code, or tests.
-2. **Before acting in any role, read that role's SKILL.md** in `skills/`. Read only the skill relevant to
-   the current step (to save context), plus the previous gate's artifact. Read the skill's
-   `references/playbook.md` when you need the deep material it points to.
+2. **Before acting in any role, read its registered SKILL.md** and applicable specialist/tool instructions.
+   After scanning all metadata, read the relevant skills in full, plus previous gate artifacts and
+   relevant playbooks/references. The Orchestrator records exact registry IDs and paths in dispatches.
 3. **Read `constitution/PROJECT-PROFILE.md`** (if it exists) before every task: it is the project's durable
    truth (stack, design system, brand, invariants). A task that conflicts with the profile → stop and ask the user.
 4. **Never guess.** Anything unclear that would change the outcome must be asked. Forced assumptions are

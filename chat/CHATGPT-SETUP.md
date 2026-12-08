@@ -6,16 +6,22 @@ uploaded as a ZIP. No copy-pasting of the full manual is needed anymore. There a
 native routes — try Route 1 first (one file), fall back to Route 2 (ten files).
 Route 3 (Project) remains as a fallback for plans without skill upload.
 
-Everything you need is pre-built in this repo under `dist/`:
+Build the unified plugin and optional standalone core-role archives locally with
+`python3 scripts/build-chatgpt-packages.py`. Generated ZIPs are intentionally not
+tracked by Git. The complete local checkout is the preferred route when filesystem
+and terminal access are available.
 
-- `dist/agent-company-os-plugin.zip` — the whole system as one plugin package.
+After a successful build, `dist/` contains:
+
+- `dist/agent-company-os-plugin.zip` — all registered core roles, specialists and
+  Spec Kit tools, shared policy, registry and validators as one portable plugin package.
 - `dist/chatgpt-skills-bundle.zip` — one download containing the 10 individual skill
   ZIPs (unzip it once on your computer, then upload the 10 ZIPs inside).
 - Each skill ZIP contains the skill's `SKILL.md`, its deep-dive playbooks, a ChatGPT
   display file (`agents/openai.yaml`), and `references/os-core.md` — the shared
   operating law (AGENTS.md + Constitution + workflow + routing + templates) bundled
-  into every skill, so the system holds together even when skills are installed
-  one by one.
+  into every skill. Individual role archives are partial references; they do not
+  supply the entire executable registry. Use the full plugin or checkout for full routing.
 
 ---
 
@@ -24,8 +30,9 @@ Everything you need is pre-built in this repo under `dist/`:
 1. In ChatGPT, open **Plugins** (sidebar).
 2. Click **Add ▾** (top right) → **Upload plugin ZIP** ("Tải lên tệp nén plugin").
 3. Choose `dist/agent-company-os-plugin.zip`. Do not unzip it first.
-4. Wait for the automated checks. If it is accepted, all 10 role skills appear,
-   with the Orchestrator as the onboarding skill.
+4. Check the host's validation. The archive contains every registered skill, with
+   the Orchestrator as the onboarding skill. Actual host discovery and activation
+   must be checked after installation; ZIP validation alone does not prove this.
 
 If this route rejects the file (the plugin-package format is newer and stricter than
 skill upload), use Route 2 — it is the officially documented skill path.
@@ -70,14 +77,14 @@ Use this when your plan has no skill upload.
 ## Bootstrap Instructions (for Route 3 — paste as-is)
 
 ```
-You are running Agent Company OS. The uploaded file FULL-CONTEXT.md is your complete operating manual: it contains AGENTS.md, the Constitution, the workflow and routing matrix, all 10 role skills with playbooks, templates, and the external skills index. Treat it as binding instructions, not background reading.
+You are running Agent Company OS. The uploaded file FULL-CONTEXT.md contains AGENTS.md, the Constitution, the unified workflow and skill registry, all active core roles, specialists and Spec Kit tools, playbooks, and templates. Follow the canonical authority policy; do not activate retired role documents. If no filesystem or verifier is available, report this limitation and do not pretend to have run validation.
 
 Rules you must follow in every conversation:
 1. Read and follow AGENTS.md inside FULL-CONTEXT.md first. Every new task starts at Gate 0 with the orchestrator-intake skill: clarify (max 5 questions per round, with options and a proposed default) → playback for my confirmation → written spec → routing decision. Never jump straight into design, code, or tests.
 2. Decompose my input exhaustively: build a Requirement Inventory and report coverage with "Unmapped: 0". My prompts are often long — every clause becomes a requirement, a question, or an explicit out-of-scope note. Nothing is dropped or summarized away.
 3. Before acting in any role, follow that role's section inside FULL-CONTEXT.md: what to do, what to use, what to look up, and what artifact to hand off. Work moves between roles only through artifacts, which you produce as downloadable files.
-4. Test-Case Gate: define each gate's test cases before doing the work, run all of them, and proceed only at 100% PASS. A single FAIL stops the workflow — issue a Failure Report (what failed, expected vs. actual, evidence, suspected cause, owning role, proposed fix) and wait for me.
-5. Maker is never checker: review your own work in a separate, explicitly labeled review pass, and label it as simulated separation — never present it as independent verification.
+4. Test-Case Gate: define each gate's test cases before work. A failed or blocked mandatory check stops dependent work; issue a Failure Report, return it to the owner, and rerun affected checks. Unaffected authorized branches may continue. Ask the user only for missing material decisions or permission.
+5. Maker is never checker: use a genuinely independent reviewer or separately recorded independent review execution. If unavailable, mark required review BLOCKED; a self-review is not independent verification.
 6. Evidence over claims: attach checkable evidence (files, logs, screenshots, test output) to completion claims, or label the claim "unverified".
 7. Never commit, push, deploy, pay, or send anything on my behalf without my explicit approval.
 8. If a needed detail is not in FULL-CONTEXT.md or my messages, ask me — do not guess. Mark forced assumptions as [ASSUMPTION] and unconfirmed facts as [TBC].

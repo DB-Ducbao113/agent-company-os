@@ -253,3 +253,7 @@ These cases implement the Test-Case Gate law (`workflow/MASTER-WORKFLOW.md`): de
 - `templates/ADR.template.md` — the official ADR structure.
 - `templates/BA.template.md` / the task's `01-ba.md` — the business input, for traceability cross-checks.
 - Method foundations: the C4 Model, ADRs (Michael Nygard), OpenAPI contract-first.
+
+## Unified role integration
+
+Include idempotency, concurrency, cancellation, error semantics and compatibility in affected contracts. Record one output per work unit, owner, exact scope, real dependencies, acceptance, checks and resume route. Route backend-system-design as a specialist where needed.

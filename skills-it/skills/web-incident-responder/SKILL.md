@@ -3,6 +3,9 @@ name: web-incident-responder
 description: "Triage and coordinate recovery from web application or service incidents using scoped impact, timelines, telemetry, and verified mitigation. Use for outages, elevated errors, availability regressions, and recovery analysis; code ownership, security response, and release authorization stay with their designated owners."
 ---
 
+> Agent Company OS unified policy: this is a specialist owned by `orchestrator-intake` (Gate 0). Follow the root [AGENTS.md](../../../AGENTS.md) and [unified workflow](../../../workflow/UNIFIED-SKILLS.md). The core owner and Orchestrator retain gate authority. Use this capability only within the routed scope; do not start a second workflow, approve a gate, or publish independently.
+
+
 # Web incident responder
 
 Own incident triage, coordination, evidence preservation, and recovery verification for the assigned web scope. Establish actual customer impact and operational authority before taking action; a diagnosis is not permission to deploy, restart, purge, or change production data.
@@ -18,6 +21,6 @@ Own incident triage, coordination, evidence preservation, and recovery verificat
 
 ## Ownership and handoff
 
-The orchestrator coordinates role ownership and worker state; this skill does not run an on-call daemon. `frontend-developer`/`backend-developer` fix their code, `security-reviewer` owns suspected compromise or secret exposure, `qa-engineer` verifies regression/acceptance, and `docs-release-engineer` owns authorized release/rollback procedures. Use `web-performance-engineer` for controlled performance diagnosis after stabilization.
+The orchestrator coordinates role ownership and worker state; this skill does not run an on-call daemon. `frontend-developer`/`backend-developer` fix their code, `security-engineer` owns suspected compromise or secret exposure, `qa-tester` verifies regression/acceptance, and `release-devops` owns authorized release/rollback procedures. Use `web-performance-engineer` for controlled performance diagnosis after stabilization.
 
-Follow WF-01 and [worker guards](../../../workflow/WORKER-GUARDS.md). Preserve failures and prior attempts; do not close an incident solely because a worker says it finished.
+Follow the canonical OS workflow and [worker guards](../../../workflow/WORKER-GUARDS.md). Preserve failures and prior attempts; do not close an incident solely because a worker says it finished.

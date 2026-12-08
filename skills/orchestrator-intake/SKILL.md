@@ -302,3 +302,7 @@ These cases implement the Test-Case Gate law (`workflow/MASTER-WORKFLOW.md`): de
 - `templates/SPEC.template.md` — the official spec structure.
 - `workflow/ROUTING-MATRIX.md` — the 12-question decision tree + routing table by task type.
 - `workflow/MASTER-WORKFLOW.md` — the gate rules for the whole company.
+
+## Unified role integration
+
+Use one scoped assignment ledger: objective, role, allowlist, exclusions, real dependencies, acceptance, check plan, currentStage, resumeStage, and expected handoff. Record user-reported defects verbatim with expected/actual and evidence; triage unknown ownership, return failures to the owning module, and close only after final-source regression and recheck. Resume from authoritative task records rather than chat; invalidate affected evidence when inputs change. Select the SDD mode and specialist IDs under the unified policy; do not run another Orchestrator.

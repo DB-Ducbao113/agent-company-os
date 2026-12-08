@@ -3,6 +3,9 @@ name: web-asset-security-specialist
 description: Design and review defensive security for websites, frontend builds, and assets, including edge and origin controls, sessions, APIs, storage, CDN caching, download authorization, browser headers, source maps, and protected media.
 ---
 
+> Agent Company OS unified policy: this is a specialist owned by `security-engineer` (Gate 4). Follow the root [AGENTS.md](../../../AGENTS.md) and [unified workflow](../../../workflow/UNIFIED-SKILLS.md). The core owner and Orchestrator retain gate authority. Use this capability only within the routed scope; do not start a second workflow, approve a gate, or publish independently.
+
+
 # Website and asset security review
 
 For architecture, read [web defense layers](references/web-defense-layers.md). For public previews and restricted originals, read [asset delivery and acceptance](references/protected-asset-pipeline.md). When designing or reviewing Infisical secret management, read [Infisical secret management](references/infisical-secret-management.md).

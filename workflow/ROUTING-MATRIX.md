@@ -49,3 +49,7 @@ These roles supplement the selected development, QA, security, and release owner
 Choose browser versus Android/iOS application scope from repository evidence;
 route both only when both are affected. Each specialist attaches evidence to the
 existing gate and follows worker guards; it does not introduce a parallel gate.
+
+## All domain specialists and tools
+
+Use [UNIFIED-SKILLS.md](UNIFIED-SKILLS.md) and [SKILL-REGISTRY.json](../skills-index/SKILL-REGISTRY.json) to select specialists and tool stages from the complete catalog. The canonical owner retains gate responsibility. Record selected IDs, owner, trigger, prerequisites and evidence destination. Do not dispatch retired roles. For scientific work use independent method review and model validation where applicable; for web/mobile select the affected platform from repository evidence. For Spec Kit select the SDD mode at intake and use the gate mapping in the unified policy.

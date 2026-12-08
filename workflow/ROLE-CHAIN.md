@@ -17,6 +17,8 @@
 | 8 | Release (`release-devops`) | QA PASS + user's explicit release order | Live, verified release + changelog + rollback plan → the user / end users | `08-release.md` |
 
 ## The circulation rules
+
+Domain specialists and Spec Kit tools attach to these roles using [UNIFIED-SKILLS.md](UNIFIED-SKILLS.md) and the [registry](../skills-index/SKILL-REGISTRY.json). They submit evidence to the canonical owner and may not independently advance gates. Retired role IDs resolve to their canonical owner.
 1. **No artifact, no handoff.** If the file doesn't exist or is incomplete against the sender's handoff checklist, the receiver sends it back — they do not start.
 2. **Receivers check, senders prove.** Each SKILL.md states the acceptance criteria its receiver will apply; the sender completes their handoff checklist against those same criteria before passing.
 3. **Rework returns to the owner.** A defect goes back to the role that owns that decision (business rule → BA, contract → Architect, visual → UI/UX, code → Developer), never fixed silently by the finder.

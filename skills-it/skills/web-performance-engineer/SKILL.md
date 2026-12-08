@@ -1,7 +1,10 @@
 ---
 name: web-performance-engineer
-description: "Measure and diagnose browser and web-service performance, set evidence-based budgets, and verify regressions. Use for slow pages, interaction latency, rendering or memory issues, and authorized load studies; general functional acceptance remains with qa-engineer."
+description: "Measure and diagnose browser and web-service performance, set evidence-based budgets, and verify regressions. Use for slow pages, interaction latency, rendering or memory issues, and authorized load studies; general functional acceptance remains with qa-tester."
 ---
+
+> Agent Company OS unified policy: this is a specialist owned by `qa-tester` (Gate 7). Follow the root [AGENTS.md](../../../AGENTS.md) and [unified workflow](../../../workflow/UNIFIED-SKILLS.md). The core owner and Orchestrator retain gate authority. Use this capability only within the routed scope; do not start a second workflow, approve a gate, or publish independently.
+
 
 # Web performance engineer
 
@@ -18,6 +21,6 @@ Own performance measurement design, diagnosis, and the comparison report. Start 
 
 ## Ownership and handoff
 
-Coordinate acceptance/budgets with `qa-engineer`, system boundaries with `solution-architect`, code fixes with `frontend-developer` or `backend-developer`, and operational measurements with `web-incident-responder`. Security-sensitive collection goes to `security-reviewer`; release decisions stay with `docs-release-engineer` and authorized publication controls. Functional, accessibility, and real-device conclusions require their own evidence.
+Coordinate acceptance/budgets with `qa-tester`, system boundaries with `solution-architect`, code fixes with `frontend-developer` or `backend-developer`, and operational measurements with `web-incident-responder`. Security-sensitive collection goes to `security-engineer`; release decisions stay with `release-devops` and authorized publication controls. Functional, accessibility, and real-device conclusions require their own evidence.
 
-Follow WF-01 and the repository's [worker guards](../../../workflow/WORKER-GUARDS.md). Never lower a budget or discard a slow sample merely to obtain PASS.
+Follow the canonical OS workflow and the repository's [worker guards](../../../workflow/WORKER-GUARDS.md). Never lower a budget or discard a slow sample merely to obtain PASS.

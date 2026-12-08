@@ -1,5 +1,11 @@
 # STATUS — [Task name]
 Completion level: [ ] (WRITTEN → SYNTAX-CHECKED → RUN → TESTED → DEPLOYED → USER-ACCEPTED — per Constitution §14, every completion claim names its level)
+
+SDD mode: [Canonical OS / Spec Kit — record authoritative artifact and requirement IDs]
+Registry revision: [commit / digest]
+Selected skills: [canonical IDs, owner/gate, triggers, prerequisites and evidence paths]
+Retired aliases resolved: [if any]
+
 | Gate | Role | Artifact | Status (⏳/🔁/✅/⛔) | Approved by | Date |
 |---|---|---|---|---|---|
 | 0 | Orchestrator | 00-spec-and-routing.md | ⏳ | | |

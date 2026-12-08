@@ -3,6 +3,9 @@ name: direct-video
 description: Direct and produce short films, animation, and video from a brief. Use for storyboards, shot lists, take generation, continuity within and between shots, character-prop contact, dialogue, sound editing, and composite review.
 ---
 
+> Agent Company OS unified policy: this is a specialist owned by `ui-ux-design` (Gate 3). Follow the root [AGENTS.md](../../../AGENTS.md) and [unified workflow](../../../workflow/UNIFIED-SKILLS.md). The core owner and Orchestrator retain gate authority. Use this capability only within the routed scope; do not start a second workflow, approve a gate, or publish independently.
+
+
 # Directing and producing video
 
 1. **Establish the source version.** Read the brief, approved script/master, revision notes, and current edit. For continuation or repair, identify the version, take ID, or file checksum where available, then inspect the locked frame and join. Distinguish approved, draft, rejected, and specifically approved aspects. A still image may be approved for composition alone.

@@ -1,8 +1,10 @@
 # Cách làm việc trong repo
 
+**Integrated authority:** root [AGENTS.md](../AGENTS.md), [unified policy](../workflow/UNIFIED-SKILLS.md) and [registry](../skills-index/SKILL-REGISTRY.json) govern all role routing and gate decisions. The Skills IT project retains its local WF-01 checklist and existing Spec Kit requirement; these are subordinate work-unit steps and SDD tools, not a second workflow or coordinator. Existing project-specific scope, tools, evidence and safety requirements below remain applicable.
+
 Áp dụng [workflow WF-01](docs/workflow/README.md) khi review, triển khai hoặc sửa lỗi. Đọc [task board](docs/workflow/TASKS.md), [execution log](docs/workflow/EXECUTION_LOG.md) và SDD liên quan trước khi bắt đầu.
 
-- Với việc điều phối role, dùng [role chain](docs/workflow/ROLE-CHAIN.md) và [routing matrix](docs/workflow/ROUTING-MATRIX.md); WF-01 là workflow canonical, không mở gate sequence song song.
+- Với việc điều phối role, dùng [role chain](docs/workflow/ROLE-CHAIN.md) và [routing matrix](docs/workflow/ROUTING-MATRIX.md); WF-01 là checklist trong gate canonical của Agent Company OS, không mở gate sequence song song.
 - Spec Kit SDD là bắt buộc cho feature/implementation. Orchestrator ở W0 xác minh version/integration; nếu chưa cài/khởi tạo thì mở `SPECKIT_SETUP`, theo hướng dẫn official existing-project (reviewable baseline, init, review generated files), rồi chạy constitution/specify/clarify/plan/tasks/analyze/implement/converge theo từng stage. Không thay bằng SDD chung/WF-01; nếu cài đặt, baseline, quyền ghi đè hoặc `--force` cần authorization, ghi BLOCKED và hỏi đúng quyết định.
 - Đọc project profile của repo đích nếu có; template Skills IT không phải project-specific truth. Yêu cầu dài cần coverage inventory, acceptance cần check/evidence mapping.
 - User duyệt decision checkpoints có ảnh hưởng outcome, hướng demo visual khi cần, product acceptance được yêu cầu và hành động irreversible/release; không hỏi user PASS ở mọi bước kỹ thuật.

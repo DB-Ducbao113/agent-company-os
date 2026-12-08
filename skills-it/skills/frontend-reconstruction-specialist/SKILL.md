@@ -3,6 +3,9 @@ name: frontend-reconstruction-specialist
 description: Crawl and rebuild website frontends on localhost with Rebuild Lens, Playwright, and Chrome DevTools. Use for reference-page HTML, CSS, JavaScript, assets, UX, layout, UI states, and native, JavaScript-timeline, scroll, media, or canvas motion.
 ---
 
+> Agent Company OS unified policy: this is a specialist owned by `developer` (Gate 5). Follow the root [AGENTS.md](../../../AGENTS.md) and [unified workflow](../../../workflow/UNIFIED-SKILLS.md). The core owner and Orchestrator retain gate authority. Use this capability only within the routed scope; do not start a second workflow, approve a gate, or publish independently.
+
+
 # Frontend extraction with Rebuild Lens
 
 For new designs or creative briefs, use [design intent and motion choreography](references/design-intent-and-choreography.md). Establish what viewers should feel/do, derive directions from project content, then research unresolved decisions. Coordinate animation/transitions by layer role.

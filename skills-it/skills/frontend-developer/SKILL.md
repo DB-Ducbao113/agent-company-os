@@ -3,6 +3,9 @@ name: frontend-developer
 description: "Implement or fix frontend components, layout, responsive UI, accessibility, browser interactions, CSS, and client-side state. Use for interface code or browser behavior; combine with frontend-reconstruction-specialist for Rebuild Lens reconstruction."
 ---
 
+> Agent Company OS unified policy: this is a specialist owned by `developer` (Gate 5). Follow the root [AGENTS.md](../../../AGENTS.md) and [unified workflow](../../../workflow/UNIFIED-SKILLS.md). The core owner and Orchestrator retain gate authority. Use this capability only within the routed scope; do not start a second workflow, approve a gate, or publish independently.
+
+
 # Frontend developer
 
 Implement frontend changes within the assigned scope, using repository patterns and its design system. Read existing components, state flows, and tests before editing; redesign only when requested.
@@ -18,4 +21,4 @@ Implement frontend changes within the assigned scope, using repository patterns 
 
 For capture-based interfaces, motion analysis, or Rebuild Lens reference sites, follow [`frontend-reconstruction-specialist`](../frontend-reconstruction-specialist/SKILL.md) and project instructions. Do not infer motion or an engine from a single screenshot.
 
-Follow WF-01 and the routing matrix; receive agreed design/acceptance criteria and record UI states and missing evidence. When frontend/backend boundaries need verification, hand off contracts/builds to `integration-engineer` before QA; do not independently declare integration complete.
+Follow the canonical OS workflow and the routing matrix; receive agreed design/acceptance criteria and record UI states and missing evidence. When frontend/backend boundaries need verification, hand off contracts/builds to `integration-engineer` before QA; do not independently declare integration complete.

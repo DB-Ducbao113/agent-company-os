@@ -3,6 +3,9 @@ name: backend-system-design
 description: Design and review backend systems around business flows. Use for service architecture, APIs, databases, schemas and permissions, transactions, caches/queues, traffic distribution, media, migrations, replication, backup, and recovery.
 ---
 
+> Agent Company OS unified policy: this is a specialist owned by `solution-architect` (Gate 2). Follow the root [AGENTS.md](../../../AGENTS.md) and [unified workflow](../../../workflow/UNIFIED-SKILLS.md). The core owner and Orchestrator retain gate authority. Use this capability only within the routed scope; do not start a second workflow, approve a gate, or publish independently.
+
+
 # Backend system design
 
 1. **Understand flows before choosing technology.** Read requirements and the running system. Identify actors, when results must be visible, authoritative data, and invariants under duplication, concurrency, and interruption. Record assumptions affecting scope, load, or permissions.

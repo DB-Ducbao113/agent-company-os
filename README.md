@@ -68,13 +68,17 @@ The canonical repo lives under `DB-Ducbao113` — if you fork it, substitute you
 /plugin marketplace add DB-Ducbao113/agent-company-os
 /plugin install agent-company-os@agent-company-os
 ```
-`.claude-plugin/marketplace.json` ships 3 plugins: `agent-company-os` (all 10 skills),
-`agent-company-front` (Gates 0–3 only), `agent-company-delivery` (Gates 4–8 only).
+`.claude-plugin/marketplace.json` exposes one unified plugin: `agent-company-os`.
+It registers every active core role, domain specialist and Spec Kit tool from the
+[skill registry](skills-index/SKILL-REGISTRY.json). Replace older split-plugin installations
+(`agent-company-front`, `agent-company-delivery`, `skills-it`) instead of installing them alongside it.
 
 ### B. Skills CLI (Claude Code / Codex / Cursor / Copilot / Gemini CLI…)
 ```bash
-# Install the whole set
-npx skills add https://github.com/DB-Ducbao113/agent-company-os
+# Use the complete local repository for registry-driven routing
+git clone https://github.com/DB-Ducbao113/agent-company-os
+cd agent-company-os
+python3 scripts/validate-skill-registry.py
 # Or install a single skill
 npx skills add https://github.com/DB-Ducbao113/agent-company-os --skill ui-ux-design
 npx skills add https://github.com/DB-Ducbao113/agent-company-os --skill orchestrator-intake
@@ -105,7 +109,10 @@ Note: chat mode needs a public repo or attached files, and artifacts must be sav
 Read this repo before doing anything: <repo link or folder path>
 Read AGENTS.md at the root and follow it. My task is: "<your raw task>"
 ```
-The agent will read `AGENTS.md` → run `orchestrator-intake` → clarify with you → write the spec → route to the right roles.
+On every request the agent reads `AGENTS.md`, recursively discovers active skills,
+validates the registry, and routes to the appropriate canonical roles, specialists and tools.
+The [unified skill policy](workflow/UNIFIED-SKILLS.md) defines ownership, dependencies,
+SDD modes and the WF-01 mapping.
 
 ### Adding curated external skills
 Each role also lists battle-tested external GitHub skills (UI/UX Pro Max, Impeccable, Spec Kit, BMAD,
@@ -161,11 +168,20 @@ External skills *linked* in the skills index keep their own authors' licenses �
 
 - `skills/`, `workflow/`, and `templates/`: Agent Company OS roles and delivery process.
 - `skills-it/`: the Skills IT collection, Rebuild Lens extension/MCP source, specifications, historical documentation, and local demos.
-- `workspace-import/skills/` and `workspace-import/qa/`: supplemental workspace roles and QA evidence, retained separately to avoid overwriting canonical root roles.
+- `workspace-import/skills/` and `workspace-import/qa/`: retired supplemental role source and QA evidence.
 
 All skill instructions, references, and evaluation prose are maintained in English. Imported historical project documentation may retain Vietnamese. The Orchestrator evaluates technical gates from evidence within the authorized scope; the user supervises and may override decisions. Publication requires task-specific user authorization.
 
-The marketplace includes a separate `skills-it` plugin exposing all imported role packages. Select it alongside the existing OS plugins when those specializations are needed.
+The registry contains 40 active skill IDs: 10 core roles, 21 specialists and 9 Spec Kit tools.
+Ten overlapping source documents are retained as ROLE-REFERENCE.md files for provenance;
+their responsibilities are incorporated into canonical roles. They are not installable skills.
+The canonical gate chain is the only workflow. WF-01 is a work-unit checklist and
+Spec Kit is a mapped SDD integration. See [unified policy](workflow/UNIFIED-SKILLS.md).
+
+The portable full-plugin ZIP build packages all registered skills with shared workflow,
+registry and validators; its extracted catalog is validated before archiving.
+The separate ten core-role ZIPs are partial references and require the full
+checkout for complete registry-driven routing. Native host installation must be verified separately.
 
 ## Worker supervision and handoff guards
 

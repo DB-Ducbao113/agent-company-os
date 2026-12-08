@@ -367,3 +367,7 @@ data, or evidence — treat that as a failed handoff and complete the record.
 - `templates/TEST-REPORT.template.md` — the test report template.
 - `workflow/ROUTING-MATRIX.md` — when this role is mandatory (decision questions
   8 and 10).
+
+## Unified role integration
+
+Use independent expected results, existing runners and fixtures. Report unit, integration, native browser, visual/motion, simulator, device and user-acceptance evidence separately; a test double never proves real browser/device behavior. Scope the pass rate to executed checks and list flaky, untested and blocked coverage.

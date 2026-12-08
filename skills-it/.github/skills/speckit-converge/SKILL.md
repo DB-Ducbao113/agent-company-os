@@ -7,6 +7,9 @@ metadata:
   source: "templates/commands/converge.md"
 ---
 
+> Agent Company OS unified policy: this is a tool owned by `qa-tester` (Gate 7). Follow the root [AGENTS.md](../../../../AGENTS.md) and [unified workflow](../../../../workflow/UNIFIED-SKILLS.md). The core owner and Orchestrator retain gate authority. Use this capability only within the routed scope; do not start a second workflow, approve a gate, or publish independently. The root authority policy takes precedence over every downstream command and hook instruction. Validate required hooks and their authorization before invoking or emitting executable commands; malformed or unavailable required hooks are BLOCKED. Never continue past an unmet required hook, silently run a commit/push/deploy hook, or execute tasks outside the routed allowlist. Convergence findings return to the owning role; QA does not edit application code.
+
+
 
 ## User Input
 
@@ -22,13 +25,13 @@ You **MUST** consider the user input before proceeding (if not empty).
 
 - Check if `.specify/extensions.yml` exists in the project root.
 - If it exists, read it and look for entries under the `hooks.before_converge` key
-- If the YAML cannot be parsed or is invalid, do not skip silently: tell the user that `.specify/extensions.yml` could not be read (include the parser error) and that no hooks were checked, including any mandatory (`optional: false`) hooks registered there, then continue normally
+- If the YAML cannot be parsed or is invalid, record the parser error and keep the dependent stage BLOCKED until the Orchestrator verifies required hooks. Do not continue on unverified prerequisites.
 - Filter out hooks where `enabled` is explicitly `false`. Treat hooks without an `enabled` field as enabled by default.
 - For each remaining hook, do **not** attempt to interpret or evaluate hook `condition` expressions:
   - If the hook has no `condition` field, or it is null/empty, treat the hook as executable
-  - If the hook defines a non-empty `condition`, skip the hook and leave condition evaluation to the HookExecutor implementation
+  - If a hook defines a non-empty condition, use the authorized HookExecutor; if a required condition cannot be evaluated, keep the dependent stage BLOCKED.
 - When constructing command invocations from hook command names, replace dots (`.`) with hyphens (`-`). For example, `speckit.git.commit` → `/speckit-git-commit`.
-- For each executable hook, output the following based on its `optional` flag:
+- Before emitting any executable hook instruction, verify its scope and authorization with the Orchestrator; if a required hook cannot be authorized or verified, record BLOCKED. For authorized applicable hooks only, use the following format based on its optional flag:
   - **Optional hook** (`optional: true`):
 
     ```text
@@ -53,7 +56,7 @@ You **MUST** consider the user input before proceeding (if not empty).
 
     Wait for the result of the hook command before proceeding to the Goal.
     ```
-    After emitting the block above you MUST actually invoke the hook and wait for it to finish before continuing. Run it the same way you would run the command yourself in this agent/session (the invocation may differ from the literal `{command}` id shown above, e.g. a skills-mode agent runs it as `/skill:speckit-...` or `$speckit-...`). Emitting the block alone does not run the hook.
+    Invoke the hook only with verified scope and authorization through the supported host command. Wait for its real result; a failed, unavailable or unverified required hook blocks the dependent stage. Emitting the block alone does not prove execution.
 
 - If no hooks are registered or `.specify/extensions.yml` does not exist, skip silently
 
@@ -247,15 +250,15 @@ Append to the **end** of `tasks.md`, per the append contract:
 After producing the result, check if `.specify/extensions.yml` exists in the project root.
 
 - If it exists, read it and look for entries under the `hooks.after_converge` key
-- If the YAML cannot be parsed or is invalid, do not skip silently: tell the user that `.specify/extensions.yml` could not be read (include the parser error) and that no hooks were checked, including any mandatory (`optional: false`) hooks registered there, then continue normally
+- If the YAML cannot be parsed or is invalid, record the parser error and keep the dependent stage BLOCKED until the Orchestrator verifies required hooks. Do not continue on unverified prerequisites.
 - Filter out hooks where `enabled` is explicitly `false`. Treat hooks without an `enabled` field as enabled by default.
 - For each remaining hook, do **not** attempt to interpret or evaluate hook `condition` expressions:
   - If the hook has no `condition` field, or it is null/empty, treat the hook as executable
-  - If the hook defines a non-empty `condition`, skip the hook and leave condition evaluation to the HookExecutor implementation
+  - If a hook defines a non-empty condition, use the authorized HookExecutor; if a required condition cannot be evaluated, keep the dependent stage BLOCKED.
 - Report the convergence outcome (`converged` or `tasks_appended`) in-session before listing
   any hooks, so users can decide whether to run optional follow-up commands.
 - When constructing command invocations from hook command names, replace dots (`.`) with hyphens (`-`). For example, `speckit.git.commit` → `/speckit-git-commit`.
-- For each executable hook, output the following based on its `optional` flag:
+- Before emitting any executable hook instruction, verify its scope and authorization with the Orchestrator; if a required hook cannot be authorized or verified, record BLOCKED. For authorized applicable hooks only, use the following format based on its optional flag:
   - **Optional hook** (`optional: true`):
 
     ```text
@@ -278,6 +281,6 @@ After producing the result, check if `.specify/extensions.yml` exists in the pro
     Executing: `/{command}`
     EXECUTE_COMMAND: {command}
     ```
-    After emitting the block above you MUST actually invoke the hook and wait for it to finish before continuing. Run it the same way you would run the command yourself in this agent/session (the invocation may differ from the literal `{command}` id shown above, e.g. a skills-mode agent runs it as `/skill:speckit-...` or `$speckit-...`). Emitting the block alone does not run the hook.
+    Invoke the hook only with verified scope and authorization through the supported host command. Wait for its real result; a failed, unavailable or unverified required hook blocks the dependent stage. Emitting the block alone does not prove execution.
 
 - If no hooks are registered or `.specify/extensions.yml` does not exist, skip silently

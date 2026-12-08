@@ -12,7 +12,7 @@ Mỗi task đi qua **đọc plan → review → chia nhỏ → làm → check �
 
 Workflow này điều khiển cách làm, không thay đổi phạm vi sản phẩm hoặc định nghĩa lại schema. Chương 01 sở hữu tiêu chí sản phẩm; 03 sở hữu protocol/quyền; 04 sở hữu dữ liệu/lưu trữ; 10 sở hữu pixel engine; 12/18 sở hữu QA tương ứng. Các tài liệu và task còn bản thảo phải được review trước khi triển khai.
 
-WF-01 là workflow canonical cho Skills IT. [Role chain](ROLE-CHAIN.md) định nghĩa handoff; [routing matrix](ROUTING-MATRIX.md) chọn role theo scope. Không chạy song song một chuỗi gate khác. WF-01 tiếp thu intake/spec completeness, scope containment, evidence/coverage và Deep Work từ [Agent Company OS](AGENT-COMPANY-OS-ATTRIBUTION.md), nhưng giữ W0–W9 và task record hiện hành.
+WF-01 là checklist nội bộ cho mỗi gate của Agent Company OS. [Role chain](ROLE-CHAIN.md) định nghĩa handoff; [routing matrix](ROUTING-MATRIX.md) chọn role theo scope. Không chạy song song một chuỗi gate khác; root AGENTS.md và workflow/UNIFIED-SKILLS.md là nguồn điều phối chuẩn. WF-01 tiếp thu intake/spec completeness, scope containment, evidence/coverage và Deep Work từ [Agent Company OS](AGENT-COMPANY-OS-ATTRIBUTION.md), nhưng giữ W0–W9 và task record hiện hành.
 
 ## 1. Mười bước và điều kiện chuyển bước
 

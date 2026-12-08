@@ -442,3 +442,7 @@ The gate approver will send the work back if:
 - `references/operations-maintenance.md` — read when the release is done and the system must stay healthy: dependency lifecycle automation, end-of-life tracking, the patch cadence, technical-debt management, the periodic ops rhythm, and feedback intake. This is the standing between-releases discipline, not per-release work.
 - `templates/RELEASE.template.md` — the release record template.
 - `workflow/ROUTING-MATRIX.md` — when this role is mandatory (decision question 9).
+
+## Unified role integration
+
+For developer documentation and packages, reconcile authoritative behavior, manifests, versions, included/excluded files, dependencies, licenses, checksums, installation/removal, migration and troubleshooting. Run link/format/package checks and smoke tests where possible; report limits, rollback and outstanding publication authorization.

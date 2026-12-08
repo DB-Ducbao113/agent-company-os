@@ -3,6 +3,9 @@ name: web-accessibility-auditor
 description: "Audit browser interfaces for accessibility using declared criteria, keyboard and focus checks, semantic inspection, assistive-technology journeys, and automated tools. Use for web accessibility assessment or fix verification; do not treat an automated scan as complete conformance evidence."
 ---
 
+> Agent Company OS unified policy: this is a specialist owned by `qa-tester` (Gate 7). Follow the root [AGENTS.md](../../../AGENTS.md) and [unified workflow](../../../workflow/UNIFIED-SKILLS.md). The core owner and Orchestrator retain gate authority. Use this capability only within the routed scope; do not start a second workflow, approve a gate, or publish independently.
+
+
 # Web accessibility auditor
 
 Own the accessibility coverage matrix and findings for the agreed web scope. Establish the target standard/version/level and supported browser/assistive-technology combinations from requirements; do not invent a legal compliance conclusion or redesign product behavior independently.
@@ -18,6 +21,6 @@ Own the accessibility coverage matrix and findings for the agreed web scope. Est
 
 ## Ownership and handoff
 
-Work with `ui-ux-designer` for interaction/design intent, `frontend-developer` for semantic and behavior fixes, `qa-engineer` for acceptance/regression, and `web-test-automation-engineer` for durable automated checks. Native Android/iOS accessibility belongs to the mobile accessibility specialist; a responsive webpage remains a web audit, even when viewed on a phone.
+Work with `ui-ux-design` for interaction/design intent, `frontend-developer` for semantic and behavior fixes, `qa-tester` for acceptance/regression, and `web-test-automation-engineer` for durable automated checks. Native Android/iOS accessibility belongs to the mobile accessibility specialist; a responsive webpage remains a web audit, even when viewed on a phone.
 
-Follow WF-01 and [worker guards](../../../workflow/WORKER-GUARDS.md). Do not hide an inaccessible path behind a passing scan or mark an untested target compliant.
+Follow the canonical OS workflow and [worker guards](../../../workflow/WORKER-GUARDS.md). Do not hide an inaccessible path behind a passing scan or mark an untested target compliant.

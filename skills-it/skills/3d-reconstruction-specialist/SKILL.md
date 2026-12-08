@@ -3,6 +3,9 @@ name: 3d-reconstruction-specialist
 description: Extract, build, and refine 3D models from GLB, glTF, source files, images, or WebGL. Use for reference images and livery, geometry, materials, lighting, cameras, and 3D motion with Three.js, Anime.js, or clip rigs.
 ---
 
+> Agent Company OS unified policy: this is a specialist owned by `developer` (Gate 5). Follow the root [AGENTS.md](../../../AGENTS.md) and [unified workflow](../../../workflow/UNIFIED-SKILLS.md). The core owner and Orchestrator retain gate authority. Use this capability only within the routed scope; do not start a second workflow, approve a gate, or publish independently.
+
+
 # Extracting and refining 3D models
 
 1. Identify the deliverable, closest viewing distance, required scale/dimensions, and intended kind of smoothness. Distinguish model surfaces, render quality, and motion smoothness. Read [diagnosing and addressing each defect type](references/surface-and-motion.md).

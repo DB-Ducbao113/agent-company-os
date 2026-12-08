@@ -12,6 +12,8 @@ Architect FE ∥ Architect BE (contract agreed at the end) · Dev FE ∥ Dev BE 
 
 [WORKER-GUARDS.md](WORKER-GUARDS.md) governs every assignment and handoff. Record fresh tool observations, exact task/worker/dispatch identity, independent review, and input/output digests. FAIL, BLOCKED, STALE, UNKNOWN, NOT_RUN, or NOT_VERIFIED cannot unlock a dependency. Keep the owning branch blocked until corrected, while continuing independent authorized branches. Technical gate authority belongs to the Orchestrator and never includes permission to weaken evidence or silently waive checks.
 
+All packages use this gate chain and the [unified skill policy](UNIFIED-SKILLS.md). WF-01 is an internal work-unit checklist; Spec Kit activities attach to existing gates when the target project uses Spec Kit. Neither introduces an independent status authority or gate chain.
+
 ## Gate law (applies to every gate)
 - Each gate produces **one artifact** and self-checks against the checklist in that role's SKILL.md.
 - The Orchestrator evaluates evidence and rules on technical gates with three verdicts: **PASS** (proceed) · **REWORK** (back to the same role) · **STOP** (abandon this direction).

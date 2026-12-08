@@ -249,3 +249,7 @@ These cases implement the Test-Case Gate law (`workflow/MASTER-WORKFLOW.md`): de
 - `templates/BA.template.md` — the official `01-ba.md` structure.
 - `templates/SPEC.template.md` — the input spec format, for REQ traceability cross-checks.
 - Method foundations: BABOK v3, ISO/IEC/IEEE 29148.
+
+## Unified role integration
+
+Distinguish verified current behavior, target requirements, test evidence, and user acceptance. Include cancellation/retry, legacy data, privacy and recovery where relevant. When the selected SDD mode is Spec Kit, maintain the authoritative feature spec and map its requirement IDs into the OS intake and acceptance records.

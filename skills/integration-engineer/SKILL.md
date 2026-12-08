@@ -389,3 +389,7 @@ QA will send the work back if:
 - `references/third-party-integrations.md` — read when the other party is an external provider: provider evaluation, OAuth/OIDC, webhooks, payments, failure-mode behavior, sandbox-vs-prod divergence, production monitoring.
 - `templates/API-CONTRACT.template.md` — the contract + Deviation Log template.
 - `workflow/ROUTING-MATRIX.md` — when this role is mandatory (decision question 7).
+
+## Unified role integration
+
+Inventory actual API, event, file and service boundaries, including contract version, authentication context, environment, producer/consumer and timeout/retry/cancellation. Record feature flags, fake data, stub endpoint location, simulated portion, owner and replacement conditions. Test partial failures and compatibility. Hand off exact evidence and unresolved dependencies without changing the owning module.

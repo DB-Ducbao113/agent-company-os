@@ -9,95 +9,52 @@
   },
   "plugins": [
     {
-      "description": "All 10 role skills of Agent Company OS: orchestrator-intake, business-analyst, solution-architect, ui-ux-design, security-engineer, developer, code-review, integration-engineer, qa-tester, release-devops.",
+      "description": "Unified Agent Company OS: core roles, domain specialists and Spec Kit tools under one workflow.",
       "name": "agent-company-os",
       "skills": [
-        "./skills/orchestrator-intake",
         "./skills/business-analyst",
+        "./skills/code-review",
+        "./skills/developer",
+        "./skills/integration-engineer",
+        "./skills/orchestrator-intake",
+        "./skills/qa-tester",
+        "./skills/release-devops",
+        "./skills/security-engineer",
         "./skills/solution-architect",
         "./skills/ui-ux-design",
-        "./skills/security-engineer",
-        "./skills/developer",
-        "./skills/code-review",
-        "./skills/integration-engineer",
-        "./skills/qa-tester",
-        "./skills/release-devops"
-      ],
-      "source": "./",
-      "strict": false,
-      "author": {
-        "name": "Nguyen Duc Bao"
-      }
-    },
-    {
-      "description": "Front-of-house only: intake, BA, architecture and UI/UX — for planning and design work without the delivery gates.",
-      "name": "agent-company-front",
-      "skills": [
-        "./skills/orchestrator-intake",
-        "./skills/business-analyst",
-        "./skills/solution-architect",
-        "./skills/ui-ux-design"
-      ],
-      "source": "./",
-      "strict": false,
-      "author": {
-        "name": "Nguyen Duc Bao"
-      }
-    },
-    {
-      "description": "Delivery only: security, development, code review, integration, QA and release — for teams that already have specs and designs.",
-      "name": "agent-company-delivery",
-      "skills": [
-        "./skills/security-engineer",
-        "./skills/developer",
-        "./skills/code-review",
-        "./skills/integration-engineer",
-        "./skills/qa-tester",
-        "./skills/release-devops"
-      ],
-      "source": "./",
-      "strict": false,
-      "author": {
-        "name": "Nguyen Duc Bao"
-      }
-    },
-    {
-      "name": "skills-it",
-      "description": "Integrated web, mobile, performance, accessibility, automation, incident response, reconstruction, security, scientific, and delivery specialists.",
-      "source": "./",
-      "strict": false,
-      "skills": [
+        "./skills-it/.github/skills/speckit-analyze",
+        "./skills-it/.github/skills/speckit-checklist",
+        "./skills-it/.github/skills/speckit-clarify",
+        "./skills-it/.github/skills/speckit-constitution",
+        "./skills-it/.github/skills/speckit-converge",
+        "./skills-it/.github/skills/speckit-implement",
+        "./skills-it/.github/skills/speckit-plan",
+        "./skills-it/.github/skills/speckit-specify",
+        "./skills-it/.github/skills/speckit-tasks",
         "./skills-it/skills/3d-reconstruction-specialist",
         "./skills-it/skills/backend-developer",
         "./skills-it/skills/backend-system-design",
-        "./skills-it/skills/business-analyst",
-        "./skills-it/skills/code-reviewer",
-        "./skills-it/skills/dev-orchestrator",
         "./skills-it/skills/direct-video",
-        "./skills-it/skills/docs-release-engineer",
         "./skills-it/skills/flutter-developer",
         "./skills-it/skills/frontend-developer",
         "./skills-it/skills/frontend-reconstruction-specialist",
-        "./skills-it/skills/integration-engineer",
         "./skills-it/skills/mobile-accessibility-auditor",
         "./skills-it/skills/mobile-incident-responder",
         "./skills-it/skills/mobile-performance-engineer",
         "./skills-it/skills/mobile-qa-engineer",
         "./skills-it/skills/mobile-test-automation-engineer",
-        "./skills-it/skills/qa-engineer",
         "./skills-it/skills/scientific-algorithm-engineer",
         "./skills-it/skills/scientific-literature-researcher",
         "./skills-it/skills/scientific-method-reviewer",
         "./skills-it/skills/scientific-model-validator",
-        "./skills-it/skills/security-reviewer",
-        "./skills-it/skills/solution-architect",
-        "./skills-it/skills/ui-ux-designer",
         "./skills-it/skills/web-accessibility-auditor",
         "./skills-it/skills/web-asset-security-specialist",
         "./skills-it/skills/web-incident-responder",
         "./skills-it/skills/web-performance-engineer",
         "./skills-it/skills/web-test-automation-engineer"
       ],
+      "source": "./",
+      "strict": false,
       "author": {
         "name": "Nguyen Duc Bao"
       }

@@ -1,7 +1,10 @@
 ---
 name: web-test-automation-engineer
-description: "Build and maintain reliable browser/API test automation and CI evidence for web applications. Use for automation harnesses, isolated fixtures, flaky test diagnosis, selectors, and failure traces; qa-engineer retains acceptance ownership and native mobile automation uses the mobile specialist."
+description: "Build and maintain reliable browser/API test automation and CI evidence for web applications. Use for automation harnesses, isolated fixtures, flaky test diagnosis, selectors, and failure traces; qa-tester retains acceptance ownership and native mobile automation uses the mobile specialist."
 ---
+
+> Agent Company OS unified policy: this is a specialist owned by `qa-tester` (Gate 7). Follow the root [AGENTS.md](../../../AGENTS.md) and [unified workflow](../../../workflow/UNIFIED-SKILLS.md). The core owner and Orchestrator retain gate authority. Use this capability only within the routed scope; do not start a second workflow, approve a gate, or publish independently.
+
 
 # Web test automation engineer
 
@@ -18,6 +21,6 @@ Own repeatable web test execution and diagnostic artifacts. Start from acceptanc
 
 ## Ownership and handoff
 
-`qa-engineer` owns acceptance and test scope, `integration-engineer` owns cross-system contracts, and frontend/backend owners fix product code. Coordinate security-sensitive fixtures with `security-reviewer`, accessibility checks with `web-accessibility-auditor`, and performance claims with `web-performance-engineer`. `docs-release-engineer` retains publication authority. Do not replace real browser, device, or external-system evidence with mocks.
+`qa-tester` owns acceptance and test scope, `integration-engineer` owns cross-system contracts, and frontend/backend owners fix product code. Coordinate security-sensitive fixtures with `security-engineer`, accessibility checks with `web-accessibility-auditor`, and performance claims with `web-performance-engineer`. `release-devops` retains publication authority. Do not replace real browser, device, or external-system evidence with mocks.
 
-Follow WF-01 and [worker guards](../../../workflow/WORKER-GUARDS.md). A retried pass does not erase a failing attempt or prove the cause was fixed.
+Follow the canonical OS workflow and [worker guards](../../../workflow/WORKER-GUARDS.md). A retried pass does not erase a failing attempt or prove the cause was fixed.

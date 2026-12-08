@@ -13,23 +13,23 @@ Follow the repository's [worker and handoff guards](../../../workflow/WORKER-GUA
 
 ## Role selection
 
-- For ideas/briefs without requirements and acceptance criteria, use [`business-analyst`](../business-analyst/SKILL.md) to clarify and create an SDD first.
+- For ideas/briefs without requirements and acceptance criteria, use [`business-analyst`](../business-analyst/ROLE-REFERENCE.md) to clarify and create an SDD first.
 - For papers, scientific models, or formulas, use [`scientific-literature-researcher`](../scientific-literature-researcher/SKILL.md) for variants/sources, [`scientific-method-reviewer`](../scientific-method-reviewer/SKILL.md) for assumptions/applicability, [`scientific-algorithm-engineer`](../scientific-algorithm-engineer/SKILL.md) for explained equation-to-code implementation, then independent [`scientific-model-validator`](../scientific-model-validator/SKILL.md) verification. Do not code while source/variant or outcome-affecting assumptions remain unclear.
-- For multiple modules, API/schema contracts, migrations, or technical tradeoffs, use [`solution-architect`](../solution-architect/SKILL.md).
-- For Flutter/Dart mobile implementation, use [`flutter-developer`](../flutter-developer/SKILL.md); route presentation changes through [`ui-ux-designer`](../ui-ux-designer/SKILL.md) first where needed.
-- For repository-declared mobile test strategy, lifecycle/permission coverage, or emulator/simulator/device evidence, use [`mobile-qa-engineer`](../mobile-qa-engineer/SKILL.md). [`qa-engineer`](../qa-engineer/SKILL.md) retains cross-layer acceptance/regression ownership.
+- For multiple modules, API/schema contracts, migrations, or technical tradeoffs, use [`solution-architect`](../solution-architect/ROLE-REFERENCE.md).
+- For Flutter/Dart mobile implementation, use [`flutter-developer`](../flutter-developer/SKILL.md); route presentation changes through [`ui-ux-designer`](../ui-ux-designer/ROLE-REFERENCE.md) first where needed.
+- For repository-declared mobile test strategy, lifecycle/permission coverage, or emulator/simulator/device evidence, use [`mobile-qa-engineer`](../mobile-qa-engineer/SKILL.md). [`qa-engineer`](../qa-engineer/ROLE-REFERENCE.md) retains cross-layer acceptance/regression ownership.
 - For web/browser frontend work, use [`frontend-developer`](../frontend-developer/SKILL.md), also consulting [`frontend-reconstruction-specialist`](../frontend-reconstruction-specialist/SKILL.md) for Rebuild Lens. Flutter Web frontend work follows this web route.
 - For services, persistence, queues, APIs, or workers, use [`backend-developer`](../backend-developer/SKILL.md); consult [`backend-system-design`](../backend-system-design/SKILL.md) for backend design.
 - For measured performance, route web/browser/service workloads to [`web-performance-engineer`](../web-performance-engineer/SKILL.md) and Android/iOS application workloads to [`mobile-performance-engineer`](../mobile-performance-engineer/SKILL.md). Route both only when both are affected; implementation fixes return to their owning layer.
 - For incidents, use [`web-incident-responder`](../web-incident-responder/SKILL.md) for web/service symptoms and [`mobile-incident-responder`](../mobile-incident-responder/SKILL.md) for build/device/cohort crash, ANR, or hang evidence. Coordinate shared backend causes and security incidents with their existing owners; mitigation and publication require the applicable authorization.
 - For accessibility audits, use [`web-accessibility-auditor`](../web-accessibility-auditor/SKILL.md) or [`mobile-accessibility-auditor`](../mobile-accessibility-auditor/SKILL.md) by actual platform. QA retains product acceptance; a tool score alone is not a compliance conclusion.
 - For test harnesses, CI reliability, isolation, or flaky tests, use [`web-test-automation-engineer`](../web-test-automation-engineer/SKILL.md) or [`mobile-test-automation-engineer`](../mobile-test-automation-engineer/SKILL.md). Existing QA/mobile QA owners define acceptance and independently assess outcomes.
-- For test plans, regression, fixtures, or cross-layer acceptance, use [`qa-engineer`](../qa-engineer/SKILL.md); use mobile QA for mobile lifecycle/platform/device verification.
+- For test plans, regression, fixtures, or cross-layer acceptance, use [`qa-engineer`](../qa-engineer/ROLE-REFERENCE.md); use mobile QA for mobile lifecycle/platform/device verification.
 - For scientific algorithm/model implementation verification, use `scientific-model-validator` independently of the author; general QA retains application/system acceptance ownership.
-- For security review, use [`security-reviewer`](../security-reviewer/SKILL.md) and an available specialist security-review mechanism; consult [`web-asset-security-specialist`](../web-asset-security-specialist/SKILL.md) for Rebuild Lens web/assets.
-- For independent diff review, use read-only [`code-reviewer`](../code-reviewer/SKILL.md).
-- For FE/BE, API/event, file handoff, or third-party integration, use [`integration-engineer`](../integration-engineer/SKILL.md) after contracts and runnable builds exist, before QA.
-- For documentation, versions, packages, or release handoff, use [`docs-release-engineer`](../docs-release-engineer/SKILL.md); publish/deploy only with user authorization.
+- For security review, use [`security-reviewer`](../security-reviewer/ROLE-REFERENCE.md) and an available specialist security-review mechanism; consult [`web-asset-security-specialist`](../web-asset-security-specialist/SKILL.md) for Rebuild Lens web/assets.
+- For independent diff review, use read-only [`code-reviewer`](../code-reviewer/ROLE-REFERENCE.md).
+- For FE/BE, API/event, file handoff, or third-party integration, use [`integration-engineer`](../integration-engineer/ROLE-REFERENCE.md) after contracts and runnable builds exist, before QA.
+- For documentation, versions, packages, or release handoff, use [`docs-release-engineer`](../docs-release-engineer/ROLE-REFERENCE.md); publish/deploy only with user authorization.
 - For 3D or video direction, use [`3d-reconstruction-specialist`](../3d-reconstruction-specialist/SKILL.md) or [`direct-video`](../direct-video/SKILL.md).
 
 Use the [role chain](../../docs/workflow/ROLE-CHAIN.md) for handoff order/skip conditions and [routing matrix](../../docs/workflow/ROUTING-MATRIX.md) for task routing. Apply only WF-01 W0-W9; do not add another workflow gate sequence.
