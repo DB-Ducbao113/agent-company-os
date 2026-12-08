@@ -19,6 +19,10 @@ The Orchestrator evaluates technical gates against their checklists and evidence
 
 Skill instructions, references, and evaluation prose must be English, including the imported `skills-it/skills/` and supplemental `workspace-import/skills/` packages. Imported historical project documentation, QA records, and verbatim original user requests in task intake records may retain their source language. Do not overwrite canonical root roles with supplemental roles of the same name.
 
+## Mandatory worker and handoff guards
+
+Follow [WORKER-GUARDS.md](workflow/WORKER-GUARDS.md) before dispatch, resume, acceptance, gate advancement, or publication. The Orchestrator owns worker identity, observation, prerequisites, independent verification, and recovery. Autonomous gate authority does not permit bypassing these checks. Worker and gate verifiers must succeed for their stated scope; never claim an operational monitor without a host adapter and enforced transition calls.
+
 ## Bootstrap Rules (mandatory, no exceptions)
 
 1. **Every new task starts at the Orchestrator.** Read `skills/orchestrator-intake/SKILL.md` and follow it:

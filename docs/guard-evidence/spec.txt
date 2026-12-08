@@ -1,0 +1,3 @@
+  OK   All 14 sections present.
+  OK   §12 coverage: Unmapped: 0.
+VERIFY-SPEC: PASS — spec is formally complete (all sections, measurable criteria, owned TBCs, module scope, zero-drop coverage).

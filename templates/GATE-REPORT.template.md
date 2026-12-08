@@ -27,7 +27,7 @@ Gate test cases: Total: [N] · PASS: [N] · FAIL: [N] · BLOCKED: [N]
 | [item] | TC-… | [evidence file path] | |
 
 ## 5. Not tested / not covered (mandatory)
-[List everything in this gate's scope that was NOT exercised, with the reason. An empty list must be written as the single line `None.` — never delete this section. Any item listed here that belongs to the gate's mandatory scope blocks PASS, unless the user accepted the gap in writing in STATUS.md — mark such items `[ACCEPTED GAP]`. Items outside the gate's scope are marked `[OUT OF SCOPE]`.]
+[List everything in this gate's scope that was NOT exercised, with the reason. An empty list must be written as the single line `None.`. An untested mandatory item blocks technical PASS. Record scope/risk decisions separately; an `[ACCEPTED GAP]` label cannot grant technical PASS. Items outside the gate's scope are marked `[OUT OF SCOPE]` and must agree with the routing decision.]
 
 - [Item not tested — reason]
 
@@ -43,4 +43,8 @@ Gate test cases: Total: [N] · PASS: [N] · FAIL: [N] · BLOCKED: [N]
 ## 9. Status
 NOT STARTED / IN PROGRESS / AWAITING APPROVAL / COMPLETE
 
-**Rules: never mark COMPLETE unless every condition in §7 is met, every coverage-matrix row in §4 is PASS, and §5 holds no unaccepted mandatory gap.** Before requesting the user's verdict, run `python3 scripts/verify-gate.py <this-report.md> --gate <gate-key>` (keys in `workflow/gate-checklists.json`) — a report the script rejects is not submittable, whatever its text claims. This status is the role's own report; the gate verdict itself (PASS / REWORK / STOP) belongs to the user and is recorded in STATUS.md by the Orchestrator.
+**Rules: never mark COMPLETE unless every condition in §7 is met, every coverage-matrix row in §4 is PASS, and §5 holds no untested mandatory requirement.** Before the Orchestrator evaluates the verdict, run `python3 scripts/verify-gate.py <this-report.md> --gate <gate-key>` (keys in `workflow/gate-checklists.json`) — a report the script rejects is not submittable, whatever its text claims. This status is the role's own report; the technical gate verdict (PASS / REWORK / STOP) is evaluated and recorded by the Orchestrator from evidence within authorized scope.
+
+## Assignment and evidence identity
+
+Record task ID, worker ID, dispatch ID, author, independent checker, UTC observation time, source/input digests, output/report digests, and verifier commands/exit codes in the task ledger. Observe [worker guards](../workflow/WORKER-GUARDS.md). Changed inputs invalidate affected PASS results. A role report or worker completion claim alone does not unlock handoff.

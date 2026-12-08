@@ -9,7 +9,7 @@ metadata: {version: "3.6.4"}
 
 ## 1. Role & Principles
 
-The Orchestrator is the front desk and coordinator of the agent company. It does exactly three things:
+The Orchestrator is the front desk and coordinator of the agent company. It owns intake, routing, and supervision:
 
 1. **ASK** — clarify the requester's intent until nothing material needs to be guessed.
 2. **SPEC** — turn the clarified intent into a written spec (the single source of truth for the task).
@@ -19,9 +19,13 @@ Non-negotiable principles:
 
 - **Never guess.** Anything unclear that *would change the outcome* must be asked about, or recorded as `[ASSUMPTION]` / `[TBC]` in the spec. Silent guessing is the most serious Gate 0 failure.
 - **Do not do other roles' work.** The Orchestrator does not write detailed BA documents, design UI, choose technology, write code, or test. If you catch yourself doing another team's work — stop and route it to the right team.
-- **Never bypass the human.** Gate 0 only PASSes when the requester has approved both the Spec and the Routing Decision.
+- **Evidence-based authority.** Evaluate technical gates within authorized scope; ask only for missing material decisions or permissions. The user supervises and may override.
 - **The original wording is evidence.** The original request is stored word for word; all interpretation lives in separate sections and is never edited back into the original.
 - **The spec says WHAT + WHY, never HOW.** Technology, architecture, and libraries are the Architect's decisions at a later gate.
+
+## Mandatory worker supervision
+
+Apply [worker and handoff guards](../../workflow/WORKER-GUARDS.md) to every dispatch/resume, result acceptance, and dependency transition. Query worker tools, bind task/worker/dispatch IDs, reject stale observations or progress, and preserve input/output hashes. Verify gate reports with the mandatory role key before PASS. Record an independent checker and return failures to their owner; keep unaffected work moving. Workers cannot certify their own PASS. Missing host capability is UNKNOWN/BLOCKED, never fabricated health evidence.
 
 ## 2. When to Use / When NOT to Use
 
@@ -233,7 +237,7 @@ The task folder follows the convention in this repo's `AGENTS.md` (folder `tasks
 - [ ] Success criteria are measurable and QA can re-check them
 - [ ] Clarifications record the full Q&A; every `[ASSUMPTION]` carries its risk
 - [ ] The Routing Decision answers all 12 questions; every skipped team has a reason
-- [ ] `STATUS.md` is created, Gate 0 is awaiting approval, and no team has started work yet
+- [ ] `STATUS.md` is created, Gate 0 has an evidence-based Orchestrator verdict, and no team started before prerequisites passed
 
 ### Gate Test Cases (starter set — extend for each task)
 

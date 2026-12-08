@@ -4,3 +4,12 @@ Completion level: [ ] (WRITTEN → SYNTAX-CHECKED → RUN → TESTED → DEPLOYE
 |---|---|---|---|---|---|
 | 0 | Orchestrator | 00-spec-and-routing.md | ⏳ | | |
 ## Waiting on whom for what: · ## Open risks:
+
+## Worker assignments and observations
+
+| Task / stage | Worker ID | Dispatch ID | Owner / allowlist | Dependencies / input digests | Observed status / UTC time | Last progress | Observation path / SHA-256 | Checker / result |
+|---|---|---|---|---|---|---|---|---|
+
+## Decision ledger
+
+Append each action and verifier command/exit code, input/output/report digests, evidence, and verdict. For blocked work record owner, blockedAtStage, resumeStage, and nextAction. Preserve old attempts and failures; do not replace history with a new PASS. Follow [worker guards](../workflow/WORKER-GUARDS.md).

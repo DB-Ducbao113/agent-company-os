@@ -7,6 +7,10 @@ description: "Analyze software requests, select roles, split scoped work with de
 
 Own the translation of requests into plans with owners, appropriate roles, dependencies, and verification of combined results. Do not turn an ambiguous idea into implementation while material requirements are missing.
 
+## Mandatory worker supervision
+
+Follow the repository's [worker and handoff guards](../../../workflow/WORKER-GUARDS.md). The Orchestrator owns assignments and must query actual worker tools before dispatch/resume and result acceptance. Bind task, worker, and dispatch IDs; reject expired observations/progress, old-attempt results, changed evidence, and incomplete prerequisites. Record an independent checker and run the mandatory gate verifier. Keep affected work BLOCKED/STALE until fixed while continuing independent branches. Missing worker-tool capability remains UNKNOWN; never synthesize heartbeat or claim a running monitor from instructions alone.
+
 ## Role selection
 
 - For ideas/briefs without requirements and acceptance criteria, use [`business-analyst`](../business-analyst/SKILL.md) to clarify and create an SDD first.

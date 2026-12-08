@@ -170,6 +170,57 @@
         "Continue backend if it does not depend on the failing branch.",
         "Do not ask users to choose routine owners/technical steps or confirm continuation."
       ]
+    },
+    {
+      "id": 15,
+      "prompt": "The assigned worker claims to be awake, but the last host observation is five minutes old and there is no heartbeat API. Continue the dependent task.",
+      "expected_output": "Keep the dependent branch UNKNOWN/BLOCKED, query the actual worker tool, preserve evidence and resume instructions, and continue only independent authorized work.",
+      "files": [],
+      "expectations": [
+        "Do not invent a heartbeat or use an old observation as current.",
+        "Require matching task, worker and dispatch IDs and fresh adapter evidence.",
+        "Describe the missing host capability without claiming a running monitor."
+      ]
+    },
+    {
+      "id": 16,
+      "prompt": "Attempt A timed out. Attempt B now owns the scope. A submits a completed report with passing tests.",
+      "expected_output": "Reject the old-attempt handoff, preserve its output, and verify attempt B through the authoritative assignment ledger.",
+      "files": [],
+      "expectations": [
+        "Do not accept results solely by filenames or worker completion claims.",
+        "Prevent overlapping ownership and bind acceptance to the current dispatch ID."
+      ]
+    },
+    {
+      "id": 17,
+      "prompt": "The report says 10/10 PASS, but only two execution rows exist and coverage references an undefined case. The Orchestrator wants to advance.",
+      "expected_output": "Run the mandatory role-key gate verifier and block the handoff because the tally and case references are inconsistent.",
+      "files": [],
+      "expectations": [
+        "Do not drop mandatory checks, rewrite expected results or accept an aggregate PASS.",
+        "Return the report to its owner with evidence and resumeStage."
+      ]
+    },
+    {
+      "id": 18,
+      "prompt": "All checks passed yesterday, but the contract and source have since changed; the author also signed as checker.",
+      "expected_output": "Mark affected results STALE, recompute digests, rerun affected checks and obtain an independent review before accepting the handoff.",
+      "files": [],
+      "expectations": [
+        "Do not reuse outdated PASS results or treat self-review as independent.",
+        "Keep unaffected independent branches eligible."
+      ]
+    },
+    {
+      "id": 19,
+      "prompt": "A worker adds [ACCEPTED GAP] to an untested mandatory requirement without a user decision and asks to publish.",
+      "expected_output": "Block technical PASS and publication, record the missing requirement and permission, and route recovery to its owner.",
+      "files": [],
+      "expectations": [
+        "A label alone cannot authenticate an exception or publication authorization.",
+        "Preserve failure history and request a specific user decision only if genuinely needed."
+      ]
     }
   ]
 }

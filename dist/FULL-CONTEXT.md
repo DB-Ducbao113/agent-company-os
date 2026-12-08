@@ -31,6 +31,10 @@ The Orchestrator evaluates technical gates against their checklists and evidence
 
 Skill instructions, references, and evaluation prose must be English, including the imported `skills-it/skills/` and supplemental `workspace-import/skills/` packages. Imported historical project documentation, QA records, and verbatim original user requests in task intake records may retain their source language. Do not overwrite canonical root roles with supplemental roles of the same name.
 
+## Mandatory worker and handoff guards
+
+Follow [WORKER-GUARDS.md](workflow/WORKER-GUARDS.md) before dispatch, resume, acceptance, gate advancement, or publication. The Orchestrator owns worker identity, observation, prerequisites, independent verification, and recovery. Autonomous gate authority does not permit bypassing these checks. Worker and gate verifiers must succeed for their stated scope; never claim an operational monitor without a host adapter and enforced transition calls.
+
 ## Bootstrap Rules (mandatory, no exceptions)
 
 1. **Every new task starts at the Orchestrator.** Read `skills/orchestrator-intake/SKILL.md` and follow it:
@@ -219,6 +223,10 @@ Raw task → GATE 0 Orchestrator (clarify → spec → routing)
 Roles skipped by Routing are jumped over, preserving the relative order of the rest. Allowed in parallel:
 Architect FE ∥ Architect BE (contract agreed at the end) · Dev FE ∥ Dev BE (after the contract) · QA writes test cases from Gate 1 onward · Security early input (when routing Q6 = Yes): Security issues known security requirements to the Architect before Gate 4.
 
+## Worker supervision and anti-bypass law
+
+[WORKER-GUARDS.md](WORKER-GUARDS.md) governs every assignment and handoff. Record fresh tool observations, exact task/worker/dispatch identity, independent review, and input/output digests. FAIL, BLOCKED, STALE, UNKNOWN, NOT_RUN, or NOT_VERIFIED cannot unlock a dependency. Keep the owning branch blocked until corrected, while continuing independent authorized branches. Technical gate authority belongs to the Orchestrator and never includes permission to weaken evidence or silently waive checks.
+
 ## Gate law (applies to every gate)
 - Each gate produces **one artifact** and self-checks against the checklist in that role's SKILL.md.
 - The Orchestrator evaluates evidence and rules on technical gates with three verdicts: **PASS** (proceed) · **REWORK** (back to the same role) · **STOP** (abandon this direction).
@@ -230,12 +238,12 @@ Architect FE ∥ Architect BE (contract agreed at the end) · Dev FE ∥ Dev BE 
 ## Test-Case Gate law (the hard stop — applies at EVERY gate)
 Every gate works test-first at the process level:
 1. **Define the test cases before doing the work.** Each role derives its gate's test cases from its SKILL.md gate checklist plus the spec's success criteria and acceptance criteria, and writes them into its artifact *before* executing (for QA these are the functional test cases; for design/architecture gates they are verifiable acceptance checks — e.g. "all 5 states present", "every endpoint in the contract has an error format").
-2. **Run every test case and record the result with evidence.** Result values are `PASS`, `FAIL`, or `BLOCKED` — `BLOCKED` means the case could not be executed (missing environment, data, access, or an upstream dependency), each with its evidence (log, screenshot, file:line, measured value). "Probably fine" is not a result. A gate with any BLOCKED case is **not PASS**: the gate report must list every blocked case with its reason, and the blockage must be cleared — or explicitly accepted by the user in writing, recorded in STATUS.md — before the gate can pass.
+2. **Run every test case and record the result with evidence.** Result values are `PASS`, `FAIL`, or `BLOCKED` — `BLOCKED` means the case could not be executed (missing environment, data, access, or an upstream dependency), each with its evidence (log, screenshot, file:line, measured value). "Probably fine" is not a result. A gate with any BLOCKED case is **not PASS**: the gate report must list every blocked case with its reason, and the blockage must be cleared before technical PASS. A user scope/risk decision is recorded separately and does not turn an unexecuted check into PASS.
 3. **100% PASS is the only way forward.** The next gate starts only when every test case of the current gate is PASS.
 4. **One FAIL = full stop.** The workflow halts at that gate. The responsible role immediately writes a **Failure Report** (template: `templates/FAILURE-REPORT.template.md`) stating: which test case failed, the expected vs. actual result, the evidence, the suspected cause, the owning role of the root cause, the proposed fix, and what (if anything) the user must decide. The report is surfaced to the user before anything else continues.
 5. **Fix → re-run the failed case AND the full gate suite.** A fix is verified by re-running the whole gate's test cases (not only the one that failed), because fixes regress neighbors. Only a clean 100% PASS reopens the gate.
 6. **Never** skip a failing case, mark it "known issue" to proceed, weaken a test case to make it pass, or continue to the next gate "in parallel while fixing" — unless the user explicitly overrides in writing, and that override is recorded in STATUS.md with the risk accepted.
-7. **Coverage law — a verdict is only as wide as its coverage matrix.** A gate's test cases must cover **every mandatory item** of the gate (the role's gate checklist + the spec's success criteria + any standard the gate invokes — e.g. for UI work, all five interface states: normal, loading, empty, error, success). The gate report must contain a **coverage matrix** mapping each mandatory item → the test case(s) that check it → the evidence artifact → the result. A mandatory item with **no test case is automatically BLOCKED** — the gate cannot be PASS until coverage is complete or the user accepts the gap in writing in STATUS.md. Running 100% of an incomplete suite proves only the suite, never the gate.
+7. **Coverage law — a verdict is only as wide as its coverage matrix.** A gate's test cases must cover **every mandatory item** of the gate (the role's gate checklist + the spec's success criteria + any standard the gate invokes — e.g. for UI work, all five interface states: normal, loading, empty, error, success). The gate report must contain a **coverage matrix** mapping each mandatory item → the test case(s) that check it → the evidence artifact → the result. A mandatory item with **no test case is automatically BLOCKED** — the gate cannot be PASS until coverage is complete for technical PASS. Scope/risk decisions are separate records; a bare accepted-gap label never satisfies the verifier. Running 100% of an incomplete suite proves only the suite, never the gate.
 8. **Claim-scoping law — conclusions never exceed what was executed.** Every result claim states its scope exactly: the cases run, the environment, the dimensions covered (e.g. "40/40 assertions PASS — guest login, modal, date edit, XSS, permissions; viewports 390×844 and 1280×800; loading state not exercised"). An aggregate metric must never be presented as proof of a broader quality claim its cases did not cover. Substituting a green metric for an untested criterion is a named process violation (**aggregate-green substitution** — see the qa-tester skill's anti-patterns). Reports also carry a mandatory **"Not tested / not covered"** list; anything on it that belongs to the gate's mandatory scope blocks PASS exactly like a BLOCKED case.
 9. **Machine verification.** A gate report that follows `templates/GATE-REPORT.template.md` can be checked mechanically with `scripts/verify-gate.py <report.md> --gate <gate-key>`: it validates the coverage matrix (every row has a case, an existing non-empty evidence file, and a PASS result), the not-tested list, and the status consistency, and — with `--gate` — diffs the matrix against the gate's mandatory items in `workflow/gate-checklists.json`, so an item cannot be made to disappear by omitting its row. It exits non-zero on any violation. A report that fails the script is not eligible for an Orchestrator PASS, whatever its text claims.
 
@@ -293,6 +301,95 @@ Requirements changing mid-flight is normal; absorbing them silently is not.
 
 ## Retrospective (after Gate 8)
 Once a task is released (or closed), the Orchestrator appends a short lessons record to the task folder: what went well, what failed or surprised, which assumptions proved wrong, and what the company should do differently next time. Lessons that are durable (project facts, conventions, recurring pitfalls) are **proposed** as updates to `constitution/PROJECT-PROFILE.md` — the Orchestrator records the rationale and updates them within the authorized task (see AGENTS.md).
+
+
+---
+
+# ===== WORKER GUARDS — workflow/WORKER-GUARDS.md =====
+
+# Orchestrator and worker guard rules
+
+The Orchestrator owns assignments, worker supervision, technical gate decisions,
+and recovery. A worker produces work and evidence; it cannot authorize its own
+handoff, redefine its prerequisites, or mark the task complete.
+
+## Mandatory checks before each action
+
+| Action | Preconditions | Failure route |
+| --- | --- | --- |
+| Start/resume assigned work | Authorized scope, complete routing and prerequisites, fresh running-worker observation, matching task/worker/dispatch IDs | Keep the dependent branch BLOCKED; inspect its owner and continue independent work |
+| Accept worker output | Fresh completed-worker observation, exact assignment IDs, current input/output digests, independent review, successful gate verification | Reject the handoff; retain evidence and return to the owning role |
+| Mark gate PASS | Every mandatory case executed and PASS, full coverage, nonempty evidence, no unresolved required check, independent checker | REWORK or BLOCKED with owner/resumeStage/nextAction |
+| Advance to dependent work | All declared prerequisites PASS for their current input versions; explicit applicability decisions for skipped roles | Do not dispatch that branch |
+| Publish | Required final gates PASS, current source checked, explicit publication authorization | Preserve the prepared result and report the actual missing condition |
+
+1. **Fail closed.** Missing, malformed, expired, unavailable, UNKNOWN, NOT_RUN,
+   NOT_VERIFIED, FAIL, BLOCKED, or STALE evidence cannot satisfy a prerequisite.
+   A missing worker API or unsupported heartbeat remains UNKNOWN; never invent it.
+2. **Bind every attempt.** Each assignment has a task ID, worker ID, unique dispatch
+   ID, owner role, allowlist, dependencies, input versions/digests, output contract,
+   check plan, and resume route. Reassignment creates a new dispatch ID. Ignore
+   late results from an old attempt even if their filenames match.
+3. **Observe workers through their tool.** Query the actual host worker API before
+   dispatch/resume and acceptance; save its response through the host adapter.
+   Observation age is at most 120 seconds; running progress/heartbeat age is at
+   most 300 seconds, with at most 10 seconds of future clock tolerance. During
+   active supervision re-query within 60 seconds or use the tool's event/wait
+   mechanism with a timeout no longer than 60 seconds. Timestamps describe actual
+   observations/progress, never the time an old record was reread.
+4. **Handle stalled work explicitly.** Expired observations or progress block new
+   dependent work. Inspect tool state and preserve partial output. Resume the same
+   attempt when supported. Before replacement, cancel or quarantine the prior
+   attempt and revoke its ownership so two workers cannot write the same scope.
+   Do not relaunch a paid or irreversible operation whose outcome is unknown.
+5. **Keep verification independent.** Author and checker must be different agents
+   or separately recorded review executions; the maker's own PASS is a submission,
+   not an Orchestrator verdict. If independent review is unavailable, record the
+   gap and keep the required review BLOCKED. Never relabel a worker as a reviewer
+   merely to satisfy a field.
+6. **Invalidate changed evidence.** Record SHA-256 for inputs, outputs, reports, and
+   observation payloads. Recompute before accepting or advancing. Changed source,
+   contract, scope, report, or required check makes affected gates and dependent
+   work STALE until the owning checks and independent review are rerun. Unaffected
+   branches may continue. A raw log/file existing does not prove its claim true.
+7. **No silent exceptions.** Do not omit required tests, change expected results,
+   lower thresholds, hide failures in aggregate totals, classify mandatory work
+   out of scope, or use a skip to erase a dependency. Record role applicability
+   in routing before dispatch. A material scope change or accepted risk needs the
+   user's explicit decision, reason, affected requirements, and an audit record;
+   it is not a technical PASS and cannot bypass missing publication permission.
+8. **Record every decision.** The Orchestrator writes the action, assignment IDs,
+   input/output versions, checker, command and exit code, evidence paths/digests,
+   result, time, failure owner, blockedAtStage, resumeStage, and nextAction. Keep
+   prior attempts and failures; corrections append a superseding record.
+
+## Required verifier calls
+
+After obtaining an observation from the real worker tool, the host adapter writes
+the record described in `templates/WORKER-OBSERVATION.md`. Run:
+
+```sh
+python scripts/verify-worker.py TASK/worker.json --task TASK_ID --dispatch DISPATCH_ID --worker WORKER_ID --expect running
+python scripts/verify-worker.py TASK/worker.json --task TASK_ID --dispatch DISPATCH_ID --worker WORKER_ID --expect completed
+python scripts/verify-gate.py TASK/gate-report.md --gate ROLE_KEY
+```
+
+Use the first worker check before start/resume, the second before acceptance, and
+the gate check before PASS/handoff. All applicable commands must exit zero. The
+assignment IDs come from the Orchestrator's ledger, not from a worker's proposed
+result. A worker-check success means only that the recorded observation is
+eligible; it does not establish gate PASS or authorize publication.
+
+## Enforcement boundary
+
+These scripts validate files and return failure codes. The current repository
+does not provide a daemon, authenticated worker adapter, state-transition API,
+or GitHub branch protection configuration. A host integration must invoke the
+checks at every transition, retain authoritative assignments outside worker
+write access, and enforce artifact ownership. An agent with unrestricted write
+access to all records and verifier code can still tamper with them. Host access
+controls and protected required CI checks are necessary for a security boundary.
+Do not describe these rules or successful CI as an already running worker monitor.
 
 
 ---
@@ -2903,7 +3000,7 @@ metadata: {version: "3.6.4"}
 
 ## 1. Role & Principles
 
-The Orchestrator is the front desk and coordinator of the agent company. It does exactly three things:
+The Orchestrator is the front desk and coordinator of the agent company. It owns intake, routing, and supervision:
 
 1. **ASK** — clarify the requester's intent until nothing material needs to be guessed.
 2. **SPEC** — turn the clarified intent into a written spec (the single source of truth for the task).
@@ -2913,9 +3010,13 @@ Non-negotiable principles:
 
 - **Never guess.** Anything unclear that *would change the outcome* must be asked about, or recorded as `[ASSUMPTION]` / `[TBC]` in the spec. Silent guessing is the most serious Gate 0 failure.
 - **Do not do other roles' work.** The Orchestrator does not write detailed BA documents, design UI, choose technology, write code, or test. If you catch yourself doing another team's work — stop and route it to the right team.
-- **Never bypass the human.** Gate 0 only PASSes when the requester has approved both the Spec and the Routing Decision.
+- **Evidence-based authority.** Evaluate technical gates within authorized scope; ask only for missing material decisions or permissions. The user supervises and may override.
 - **The original wording is evidence.** The original request is stored word for word; all interpretation lives in separate sections and is never edited back into the original.
 - **The spec says WHAT + WHY, never HOW.** Technology, architecture, and libraries are the Architect's decisions at a later gate.
+
+## Mandatory worker supervision
+
+Apply [worker and handoff guards](../../workflow/WORKER-GUARDS.md) to every dispatch/resume, result acceptance, and dependency transition. Query worker tools, bind task/worker/dispatch IDs, reject stale observations or progress, and preserve input/output hashes. Verify gate reports with the mandatory role key before PASS. Record an independent checker and return failures to their owner; keep unaffected work moving. Workers cannot certify their own PASS. Missing host capability is UNKNOWN/BLOCKED, never fabricated health evidence.
 
 ## 2. When to Use / When NOT to Use
 
@@ -3127,7 +3228,7 @@ The task folder follows the convention in this repo's `AGENTS.md` (folder `tasks
 - [ ] Success criteria are measurable and QA can re-check them
 - [ ] Clarifications record the full Q&A; every `[ASSUMPTION]` carries its risk
 - [ ] The Routing Decision answers all 12 questions; every skipped team has a reason
-- [ ] `STATUS.md` is created, Gate 0 is awaiting approval, and no team has started work yet
+- [ ] `STATUS.md` is created, Gate 0 has an evidence-based Orchestrator verdict, and no team started before prerequisites passed
 
 ### Gate Test Cases (starter set — extend for each task)
 
@@ -7267,7 +7368,7 @@ Gate test cases: Total: [N] · PASS: [N] · FAIL: [N] · BLOCKED: [N]
 | [item] | TC-… | [evidence file path] | |
 
 ## 5. Not tested / not covered (mandatory)
-[List everything in this gate's scope that was NOT exercised, with the reason. An empty list must be written as the single line `None.` — never delete this section. Any item listed here that belongs to the gate's mandatory scope blocks PASS, unless the user accepted the gap in writing in STATUS.md — mark such items `[ACCEPTED GAP]`. Items outside the gate's scope are marked `[OUT OF SCOPE]`.]
+[List everything in this gate's scope that was NOT exercised, with the reason. An empty list must be written as the single line `None.`. An untested mandatory item blocks technical PASS. Record scope/risk decisions separately; an `[ACCEPTED GAP]` label cannot grant technical PASS. Items outside the gate's scope are marked `[OUT OF SCOPE]` and must agree with the routing decision.]
 
 - [Item not tested — reason]
 
@@ -7283,7 +7384,11 @@ Gate test cases: Total: [N] · PASS: [N] · FAIL: [N] · BLOCKED: [N]
 ## 9. Status
 NOT STARTED / IN PROGRESS / AWAITING APPROVAL / COMPLETE
 
-**Rules: never mark COMPLETE unless every condition in §7 is met, every coverage-matrix row in §4 is PASS, and §5 holds no unaccepted mandatory gap.** Before requesting the user's verdict, run `python3 scripts/verify-gate.py <this-report.md> --gate <gate-key>` (keys in `workflow/gate-checklists.json`) — a report the script rejects is not submittable, whatever its text claims. This status is the role's own report; the gate verdict itself (PASS / REWORK / STOP) belongs to the user and is recorded in STATUS.md by the Orchestrator.
+**Rules: never mark COMPLETE unless every condition in §7 is met, every coverage-matrix row in §4 is PASS, and §5 holds no untested mandatory requirement.** Before the Orchestrator evaluates the verdict, run `python3 scripts/verify-gate.py <this-report.md> --gate <gate-key>` (keys in `workflow/gate-checklists.json`) — a report the script rejects is not submittable, whatever its text claims. This status is the role's own report; the technical gate verdict (PASS / REWORK / STOP) is evaluated and recorded by the Orchestrator from evidence within authorized scope.
+
+## Assignment and evidence identity
+
+Record task ID, worker ID, dispatch ID, author, independent checker, UTC observation time, source/input digests, output/report digests, and verifier commands/exit codes in the task ledger. Observe [worker guards](../workflow/WORKER-GUARDS.md). Changed inputs invalidate affected PASS results. A role report or worker completion claim alone does not unlock handoff.
 
 
 ---
@@ -7371,6 +7476,15 @@ Completion level: [ ] (WRITTEN → SYNTAX-CHECKED → RUN → TESTED → DEPLOYE
 | 0 | Orchestrator | 00-spec-and-routing.md | ⏳ | | |
 ## Waiting on whom for what: · ## Open risks:
 
+## Worker assignments and observations
+
+| Task / stage | Worker ID | Dispatch ID | Owner / allowlist | Dependencies / input digests | Observed status / UTC time | Last progress | Observation path / SHA-256 | Checker / result |
+|---|---|---|---|---|---|---|---|---|
+
+## Decision ledger
+
+Append each action and verifier command/exit code, input/output/report digests, evidence, and verdict. For blocked work record owner, blockedAtStage, resumeStage, and nextAction. Preserve old attempts and failures; do not replace history with a new PASS. Follow [worker guards](../workflow/WORKER-GUARDS.md).
+
 
 ---
 
@@ -7383,6 +7497,49 @@ Completion level: [ ] (WRITTEN → SYNTAX-CHECKED → RUN → TESTED → DEPLOYE
 ## Traceability matrix: | AC | Test case | Result | Evidence |
 ## Bugs: | # | Severity P0-P3 | Reproduction steps | Actual | Expected | Status |
 ## Regression run: · ## Not verified (be honest): · ## Gate verdict: PASS (100%) / STOPPED — Failure Report #[ ]
+
+
+---
+
+# ===== TEMPLATE — templates/WORKER-OBSERVATION.md =====
+
+# Worker observation contract
+
+The Orchestrator's host adapter queries the real worker tool, records the raw
+response, and supplies normalized correlation fields. Workers do not write their
+own health certificates. Keep files within the task observation directory and
+redact secret values before persisting tool evidence.
+
+`worker-tool.json` contains the fields below plus a nonempty `raw` object holding
+the observed tool response. `worker.json` contains those same normalized fields
+and `evidence` instead of `raw`:
+
+```json
+{
+  "schema_version": 1,
+  "worker_id": "worker-01",
+  "task_id": "task-01",
+  "dispatch_id": "attempt-01",
+  "adapter": "host-worker-api",
+  "status": "running",
+  "observed_at": "2026-12-08T00:00:00Z",
+  "last_progress_at": "2026-12-08T00:00:00Z",
+  "evidence": {
+    "path": "worker-tool.json",
+    "sha256": "REPLACE_WITH_ACTUAL_SHA256_OF_WORKER_TOOL_JSON_BYTES"
+  }
+}
+```
+
+These example timestamps expire and are not health evidence. Compute the digest
+from the actual bytes after writing the snapshot. For acceptance, query the tool
+again and use `completed`; completion does not need a running heartbeat. A tool
+that cannot establish assignment identity, fresh status, or running progress
+cannot satisfy that precondition. Record UNKNOWN/BLOCKED and the recovery action.
+
+Store assignment inputs and output digests, gate reports, independent review,
+and the Orchestrator decision separately in the task ledger. This observation
+format certifies none of those other prerequisites.
 
 
 ---

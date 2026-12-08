@@ -1,0 +1,45 @@
+test_accepted_gap_outside_bullet_list_rejected (test_verify_gate.VerifyGateTests.test_accepted_gap_outside_bullet_list_rejected) ... ok
+test_bare_accepted_gap_cannot_authorize_pass (test_verify_gate.VerifyGateTests.test_bare_accepted_gap_cannot_authorize_pass) ... ok
+test_blocked_row_overrides_fake_pass_tally (test_verify_gate.VerifyGateTests.test_blocked_row_overrides_fake_pass_tally) ... ok
+test_duplicate_case_rejected (test_verify_gate.VerifyGateTests.test_duplicate_case_rejected) ... ok
+test_duplicate_tally_rejected (test_verify_gate.VerifyGateTests.test_duplicate_tally_rejected) ... ok
+test_empty_checklist_rejected (test_verify_gate.VerifyGateTests.test_empty_checklist_rejected) ... ok
+test_empty_evidence_file_rejected (test_verify_gate.VerifyGateTests.test_empty_evidence_file_rejected) ... ok
+test_empty_test_evidence_rejected (test_verify_gate.VerifyGateTests.test_empty_test_evidence_rejected) ... ok
+test_empty_verification_table_rejected (test_verify_gate.VerifyGateTests.test_empty_verification_table_rejected) ... ok
+test_fail_row_overrides_fake_pass_tally (test_verify_gate.VerifyGateTests.test_fail_row_overrides_fake_pass_tally) ... ok
+test_false_total_rejected (test_verify_gate.VerifyGateTests.test_false_total_rejected) ... ok
+test_gate_option_is_mandatory (test_verify_gate.VerifyGateTests.test_gate_option_is_mandatory) ... ok
+test_invalid_case_id_rejected (test_verify_gate.VerifyGateTests.test_invalid_case_id_rejected) ... ok
+test_invalid_coverage_reference_rejected (test_verify_gate.VerifyGateTests.test_invalid_coverage_reference_rejected) ... ok
+test_invalid_test_result_rejected (test_verify_gate.VerifyGateTests.test_invalid_test_result_rejected) ... ok
+test_legitimate_existing_security_report (test_verify_gate.VerifyGateTests.test_legitimate_existing_security_report) ... ok
+test_missing_checklist_cannot_fall_back_to_cwd (test_verify_gate.VerifyGateTests.test_missing_checklist_cannot_fall_back_to_cwd) ... ok
+test_missing_evidence_file_rejected (test_verify_gate.VerifyGateTests.test_missing_evidence_file_rejected) ... ok
+test_missing_mandatory_item_rejected (test_verify_gate.VerifyGateTests.test_missing_mandatory_item_rejected) ... ok
+test_missing_tally_rejected (test_verify_gate.VerifyGateTests.test_missing_tally_rejected) ... ok
+test_positive_report (test_verify_gate.VerifyGateTests.test_positive_report) ... ok
+test_scope_label_cannot_mask_accepted_gap (test_verify_gate.VerifyGateTests.test_scope_label_cannot_mask_accepted_gap) ... ok
+test_second_test_table_cannot_hide_failure (test_verify_gate.VerifyGateTests.test_second_test_table_cannot_hide_failure) ... ok
+test_undefined_coverage_case_rejected (test_verify_gate.VerifyGateTests.test_undefined_coverage_case_rejected) ... ok
+test_unknown_gate_rejected (test_verify_gate.VerifyGateTests.test_unknown_gate_rejected) ... ok
+test_zero_test_tally_rejected (test_verify_gate.VerifyGateTests.test_zero_test_tally_rejected) ... ok
+test_boolean_schema_version_is_not_an_integer_version (test_verify_worker.WorkerGuardTests.test_boolean_schema_version_is_not_an_integer_version) ... ok
+test_boolean_snapshot_version_is_not_an_integer_version (test_verify_worker.WorkerGuardTests.test_boolean_snapshot_version_is_not_an_integer_version) ... ok
+test_completed_worker_needs_fresh_observation_but_no_heartbeat (test_verify_worker.WorkerGuardTests.test_completed_worker_needs_fresh_observation_but_no_heartbeat) ... ok
+test_evidence_outside_task_directory_is_rejected (test_verify_worker.WorkerGuardTests.test_evidence_outside_task_directory_is_rejected) ... ok
+test_expired_or_future_observation_is_blocked (test_verify_worker.WorkerGuardTests.test_expired_or_future_observation_is_blocked) ... ok
+test_fresh_matching_running_observation_is_eligible (test_verify_worker.WorkerGuardTests.test_fresh_matching_running_observation_is_eligible) ... ok
+test_missing_malformed_and_incomplete_records_fail_closed (test_verify_worker.WorkerGuardTests.test_missing_malformed_and_incomplete_records_fail_closed) ... ok
+test_modified_evidence_cannot_reuse_the_digest (test_verify_worker.WorkerGuardTests.test_modified_evidence_cannot_reuse_the_digest) ... ok
+test_old_attempt_task_or_worker_cannot_supply_result (test_verify_worker.WorkerGuardTests.test_old_attempt_task_or_worker_cannot_supply_result) ... ok
+test_oversized_record_or_evidence_is_rejected (test_verify_worker.WorkerGuardTests.test_oversized_record_or_evidence_is_rejected) ... ok
+test_snapshot_mismatch_or_missing_raw_response_is_blocked (test_verify_worker.WorkerGuardTests.test_snapshot_mismatch_or_missing_raw_response_is_blocked) ... ok
+test_stalled_progress_and_missing_progress_are_blocked (test_verify_worker.WorkerGuardTests.test_stalled_progress_and_missing_progress_are_blocked) ... ok
+test_unknown_failed_or_blocked_workers_are_rejected (test_verify_worker.WorkerGuardTests.test_unknown_failed_or_blocked_workers_are_rejected) ... ok
+test_unzoned_or_non_utc_timestamp_is_rejected (test_verify_worker.WorkerGuardTests.test_unzoned_or_non_utc_timestamp_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 40 tests in 1.896s
+
+OK

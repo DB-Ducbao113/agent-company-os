@@ -3,3 +3,7 @@ tasks/
 .DS_Store
 dist/*.zip
 dist/chatgpt-skills/
+
+# Python verification caches
+__pycache__/
+*.py[cod]
