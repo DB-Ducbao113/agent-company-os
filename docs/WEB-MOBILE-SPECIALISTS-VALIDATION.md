@@ -45,3 +45,7 @@ Evaluation cases were authored and structurally checked, not benchmark-executed.
 There was no live application, physical-device, accessibility compliance,
 performance-load, incident-recovery, or store-release verification. Official
 source review supports the authored guidance, not an executed app result.
+
+## Publication result
+
+Implementation `15e5502f66917cd933d1f4cfa05e47f0df073846` was pushed to main and matched the remote hash. GitHub CI completed successfully at https://github.com/DB-Ducbao113/agent-company-os/actions/runs/47975866858/job/147172963998, including both content validators and all 40 existing guard tests.

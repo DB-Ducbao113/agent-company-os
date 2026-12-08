@@ -203,4 +203,4 @@ Chỉ task có card và điều kiện W1/W2 đạt mới READY. Các phần cò
 
 - WORKSPACE-INTEGRATION-ENGLISH: English skill translation, Infisical guidance, complete source import, Orchestrator gate policy, and main publication. Evidence: [integration validation](../../../docs/INTEGRATION-VALIDATION.md).
 
-- WEB-MOBILE-SPECIALISTS-008: eight English web/mobile specialist packages, routing and native-aware Mobile QA integrated; technical checks complete, publication pending. [Evidence](../../../docs/WEB-MOBILE-SPECIALISTS-VALIDATION.md).
+- WEB-MOBILE-SPECIALISTS-008: eight English web/mobile specialist packages, routing and native-aware Mobile QA integrated; technical checks complete, published to main with successful GitHub CI. [Evidence](../../../docs/WEB-MOBILE-SPECIALISTS-VALIDATION.md).

@@ -1276,3 +1276,5 @@ User authorized full workspace import, autonomous technical gate decisions, and 
 ### Web and mobile specialists
 
 Authored eight platform-specific specialist packages and 24 evaluation scenarios; integrated routing/catalog and native-aware mobile QA. Independent review corrected a stale native-to-web mapping. Mechanical checks and evidence limits are recorded in [delivery validation](../../../docs/WEB-MOBILE-SPECIALISTS-VALIDATION.md). Publication follows the authorized main workflow.
+
+Publication verified: implementation `15e5502f66917cd933d1f4cfa05e47f0df073846` reached main; GitHub validation job `147172963998` completed successfully, including both repository validators and all 40 guard regression tests.
