@@ -23,6 +23,10 @@ Skill instructions, references, and evaluation prose must be English, including 
 
 Use [UNIFIED-SKILLS.md](workflow/UNIFIED-SKILLS.md) and the [skill registry](skills-index/SKILL-REGISTRY.json) on every user command. Recursively discover every active SKILL.md, read each skill's metadata, reconcile with the registry, and run `python3 scripts/validate-skill-registry.py` before routing. Load selected skills and relevant references in full. The root workflow and single Orchestrator govern every package; specialists contribute to existing gates and Spec Kit commands are tools. ROLE-REFERENCE.md files are retired source material, never independent skills.
 
+### Mandatory maintainability and change isolation
+
+Every code change and readiness review follows [Maintainable Code Standard](workflow/MAINTAINABLE-CODE-STANDARD.md). Favor readable ownership, cohesive modules, stable contracts, minimal coupling and verified deletion of obsolete paths. Source comments use short keywords or concise reasons when needed; no long research citation is required elsewhere. Confirm neighboring feature behavior before declaring a change isolated, and compare exact source revisions before transferring UI from a separate branch.
+
 ## Mandatory worker and handoff guards
 
 Follow [WORKER-GUARDS.md](workflow/WORKER-GUARDS.md) before dispatch, resume, acceptance, gate advancement, or publication. The Orchestrator owns worker identity, observation, prerequisites, independent verification, and recovery. Autonomous gate authority does not permit bypassing these checks. Worker and gate verifiers must succeed for their stated scope; never claim an operational monitor without a host adapter and enforced transition calls.
