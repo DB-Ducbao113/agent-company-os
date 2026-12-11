@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "pack_id": "agent-skills-backend-data",
+  "pack_version": "0.1.0-local",
+  "git_branch": "packs/backend-data",
+  "source_baseline": "f32d96450f27bbc00a0853ac49b1eeccf005075d",
+  "source_state": "working-tree-snapshot (includes uncommitted source files)",
+  "release_status": "LOCAL_UNRELEASED_NOT_GATE_APPROVED",
+  "canonical_orchestrator": "orchestrator-intake (in core only)",
+  "policy": "Import into compatible core; do not replace any Gate or root AGENTS.md",
+  "external_capabilities": [],
+  "skills": [
+    {
+      "id": "backend-developer",
+      "path": "skills-it/skills/backend-developer/SKILL.md",
+      "kind": "specialist",
+      "owner": "developer",
+      "gate": "5",
+      "requires": [],
+      "trigger": "Implement backend and extension platform changes: APIs, persistence, workers, queues, authentication and authorization, jobs, migrations, and observability. Use for server-side or background service, data, and runtime changes; consult backend-system-design for system design."
+    },
+    {
+      "id": "backend-system-design",
+      "path": "skills-it/skills/backend-system-design/SKILL.md",
+      "kind": "specialist",
+      "owner": "solution-architect",
+      "gate": "2",
+      "requires": [],
+      "trigger": "Design and review backend systems around business flows. Use for service architecture, APIs, databases, schemas and permissions, transactions, caches/queues, traffic distribution, media, migrations, replication, backup, and recovery."
+    },
+    {
+      "id": "database-engineer",
+      "path": "skills-it/skills/database-engineer/SKILL.md",
+      "kind": "specialist",
+      "owner": "developer",
+      "gate": "5",
+      "requires": [],
+      "trigger": "Implement and verify application database schemas, query plans, transactional invariants, data migrations, backups and recovery. Use for actual relational or document-store persistence changes, performance, locking, indexing, zero/low-downtime rollout and restoring data; coordinate architecture with backend-system-design and release approval with release-devops."
+    },
+    {
+      "id": "stripe-payments-integration",
+      "path": "skills-it/skills/stripe-payments-integration/SKILL.md",
+      "kind": "specialist",
+      "owner": "integration-engineer",
+      "gate": "6",
+      "requires": [],
+      "trigger": "Integrate and verify Stripe APIs for payment flows, webhooks, subscriptions, billing, refunds and connected accounts. Use for authorized Stripe-backed product features, server-side payment state transitions, idempotent retries, billing portal and production checkout reconciliation under strict security, customer privacy and independent test gates."
+    }
+  ],
+  "files_sha256": {
+    "skills-it/skills/backend-developer/SKILL.md": "231702680f76a645f8bbe5adb5c854560913395f20cab55b2371acc7b32c5927",
+    "skills-it/skills/backend-developer/evals/evals.json": "bb98d5d9a6f03070621538433c99c5623ccddb449ce38c5fcfd522d5f8d2effd",
+    "skills-it/skills/backend-system-design/SKILL.md": "c77fc7785a5032f4f94cba24ccbce757c147e93bd412d5098b1041838aaa3276",
+    "skills-it/skills/backend-system-design/evals/evals.json": "716e03918eaff322ffcde88d18ae2605540246e3276048b79bb3f9e22cef5fcb",
+    "skills-it/skills/backend-system-design/references/architecture-and-contracts.md": "76dd409f7f4d7f2eb2d5b9c7d9887712b8c69116b0ead555fbdb8474cf928809",
+    "skills-it/skills/backend-system-design/references/data-and-concurrency.md": "6fde7b023feb268ab4dae84ebc11bcde3e61d24b76012eb8cb4699ba2afcb05e",
+    "skills-it/skills/backend-system-design/references/database-design-and-recovery.md": "22d0d7d4ed2bda922512aa4c0a2694006f3531e86ada2b9fd34d4f4080334d64",
+    "skills-it/skills/backend-system-design/references/distribution-and-delivery.md": "538f5027e8a6c6557323f4fd64bca42d53ec41ffa80e624bd4d131976348f4dc",
+    "skills-it/skills/backend-system-design/references/operating-and-verification.md": "2d39d2e2360ae235a77dd2e8775561c52cd02589423c90572ae8689fdf7bb15b",
+    "skills-it/skills/backend-system-design/references/video-render-example.md": "aa5a2cd20b648be9dd2f049815aa843937e97906429af551c8bcf969fa381599",
+    "skills-it/skills/database-engineer/SKILL.md": "b5fb695336da3f2f31fe084a82f99edf64b2d6dc3fb2ae9d8aebac6f1659879d",
+    "skills-it/skills/stripe-payments-integration/SKILL.md": "cbf4a8eb0d15b285090fbcb87172480b5a9c2d58beb4148ee3955c6a61065947"
+  }
+}
