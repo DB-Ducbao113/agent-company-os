@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "pack_id": "agent-skills-cloud",
+  "pack_version": "0.1.0-local",
+  "git_branch": "packs/cloud",
+  "source_baseline": "f32d96450f27bbc00a0853ac49b1eeccf005075d",
+  "source_state": "working-tree-snapshot (includes uncommitted source files)",
+  "release_status": "LOCAL_UNRELEASED_NOT_GATE_APPROVED",
+  "canonical_orchestrator": "orchestrator-intake (in core only)",
+  "policy": "Import into compatible core; do not replace any Gate or root AGENTS.md",
+  "external_capabilities": [],
+  "skills": [
+    {
+      "id": "google-cloud-engineering",
+      "path": "skills-it/skills/google-cloud-engineering/SKILL.md",
+      "kind": "specialist",
+      "owner": "developer",
+      "gate": "5",
+      "requires": [],
+      "trigger": "Implement and verify Google Cloud infrastructure, workloads and managed AI integrations using official Google Cloud Skills. Use for Cloud Run/GKE, IAM/service accounts, Gemini on Google Cloud, API gateways, managed data/storage, CI/CD, observability, cost and production hardening, with explicit environment and deployment authorization."
+    },
+    {
+      "id": "microsoft-azure-engineering",
+      "path": "skills-it/skills/microsoft-azure-engineering/SKILL.md",
+      "kind": "specialist",
+      "owner": "developer",
+      "gate": "5",
+      "requires": [],
+      "trigger": "Engineer and verify Azure applications, Microsoft Foundry AI agents, Azure Functions, Durable Task, SDK authentication, Azure observability and cost controls. Use for Microsoft/Azure cloud features, identity, deployment configuration, AI services and agent hosting with official pinned Microsoft Skills and Microsoft Learn references."
+    },
+    {
+      "id": "aws-platform-engineering",
+      "path": "skills-it/skills/aws-platform-engineering/SKILL.md",
+      "kind": "specialist",
+      "owner": "developer",
+      "gate": "5",
+      "requires": [],
+      "trigger": "Build, review and operate AWS applications and cloud workloads using official AWS agent toolkit guides. Use for Bedrock/AgentCore, Lambda, IAM, API Gateway, S3, AWS SDK, cloud security, cost, deployment pipelines, infrastructure as code and agent runtime support with pinned first-party references and environment-specific validation."
+    },
+    {
+      "id": "cloudflare-edge-engineering",
+      "path": "skills-it/skills/cloudflare-edge-engineering/SKILL.md",
+      "kind": "specialist",
+      "owner": "developer",
+      "gate": "5",
+      "requires": [],
+      "trigger": "Build and verify Cloudflare Workers, Agents SDK, Durable Objects, Workflows, D1/R2 storage, caches, authentication, edge security and deployment paths. Use for Cloudflare-hosted apps, distributed state, durable agent runtimes, Wrangler configuration, network behavior and migration with official Cloudflare skills and scoped production tests."
+    },
+    {
+      "id": "site-reliability-engineer",
+      "path": "skills-it/skills/site-reliability-engineer/SKILL.md",
+      "kind": "specialist",
+      "owner": "release-devops",
+      "gate": "8",
+      "requires": [],
+      "trigger": "Design and verify production reliability practices: service level indicators and objectives, error budgets, observability, incident readiness, capacity, load, backups, disaster recovery and safe rollout. Use for running an operational service with reliability requirements; release-devops keeps Gate 8 authority and incident triage stays with the existing Orchestrator responders."
+    }
+  ],
+  "files_sha256": {
+    "skills-it/skills/aws-platform-engineering/SKILL.md": "5d2317242fd82aa6551fe261ee9bbe0bc8f53daa608ce1bfc4e55cb28137f11f",
+    "skills-it/skills/cloudflare-edge-engineering/SKILL.md": "224c4459a286a56b1270d51a3c457276c034ac1b615f51a6f1fe61bef585ffc3",
+    "skills-it/skills/google-cloud-engineering/SKILL.md": "c1fedfdc67b4e2bc9340df59db6047cee25d6ab4c1c38287eb1405c058282a59",
+    "skills-it/skills/microsoft-azure-engineering/SKILL.md": "b928f5e36730d16664619a3bccb39b74fa95804343ee5a20d3e08fd85bc4ac5a",
+    "skills-it/skills/site-reliability-engineer/SKILL.md": "5db2a0c61155c4c274fb236eca1501331c050f73e0c21d7b4993b2e8e0b43ad1"
+  }
+}
