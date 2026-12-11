@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "pack_id": "agent-skills-ai-research",
+  "pack_version": "0.1.0-local",
+  "git_branch": "packs/ai-research",
+  "source_baseline": "f32d96450f27bbc00a0853ac49b1eeccf005075d",
+  "source_state": "working-tree-snapshot (includes uncommitted source files)",
+  "release_status": "LOCAL_UNRELEASED_NOT_GATE_APPROVED",
+  "canonical_orchestrator": "orchestrator-intake (in core only)",
+  "policy": "Import into compatible core; do not replace any Gate or root AGENTS.md",
+  "external_capabilities": [],
+  "skills": [
+    {
+      "id": "scientific-algorithm-engineer",
+      "path": "skills-it/skills/scientific-algorithm-engineer/SKILL.md",
+      "kind": "specialist",
+      "owner": "developer",
+      "gate": "5",
+      "requires": [
+        "scientific-method-reviewer"
+      ],
+      "trigger": "Translates source-backed scientific equations into traceable, explained algorithms and application code. Use after the method variant and assumptions are reviewed; coordinate app/platform work with existing developer roles."
+    },
+    {
+      "id": "scientific-literature-researcher",
+      "path": "skills-it/skills/scientific-literature-researcher/SKILL.md",
+      "kind": "specialist",
+      "owner": "business-analyst",
+      "gate": "1",
+      "requires": [],
+      "trigger": "Finds and compares scientific papers, standards, datasets, and reference implementations for software models. Use when an algorithm name, equation, or scientific claim needs traceable evidence before review or implementation."
+    },
+    {
+      "id": "scientific-method-reviewer",
+      "path": "skills-it/skills/scientific-method-reviewer/SKILL.md",
+      "kind": "specialist",
+      "owner": "solution-architect",
+      "gate": "2",
+      "requires": [
+        "scientific-literature-researcher"
+      ],
+      "trigger": "Reviews scientific methods and mathematical models against cited sources, assumptions, units, evidence, and intended use. Use before implementation when a model's validity or applicability must be assessed."
+    },
+    {
+      "id": "scientific-model-validator",
+      "path": "skills-it/skills/scientific-model-validator/SKILL.md",
+      "kind": "specialist",
+      "owner": "qa-tester",
+      "gate": "7",
+      "requires": [
+        "scientific-algorithm-engineer"
+      ],
+      "trigger": "Independently verifies scientific algorithm implementations using reference values, analytic properties, numerical invariants, and explicitly classified evidence. Use after implementation; do not let code authors certify their own model."
+    },
+    {
+      "id": "academic-publication-standard",
+      "path": "skills-it/skills/academic-publication-standard/SKILL.md",
+      "kind": "specialist",
+      "owner": "qa-tester",
+      "gate": "7",
+      "requires": [],
+      "trigger": "Coordinate evidence-based academic research, scientific writing, technical reports, software-engineering theses, and manuscript preparation from research questions through reproducible evaluation, citations, figures, mathematics, LaTeX, PDF inspection, and submission readiness. Use for academic standards, thesis, capstone, report, research paper, literature review, experiment design, peer review, cross-chapter consistency, or comprehensive manuscript audit. Apply the appropriate modules and companion skills without inventing evidence or overriding the supplied venue template. Distinguish measured, reported, proposed, and unverified work; enforce documented quality checks and disclose incomplete verification."
+    },
+    {
+      "id": "agent-runtime-architecture",
+      "path": "skills-it/skills/agent-runtime-architecture/SKILL.md",
+      "kind": "specialist",
+      "owner": "solution-architect",
+      "gate": "2",
+      "requires": [],
+      "trigger": "Architect durable, observable and permission-bounded AI-agent systems with state, tools, subagents, handoffs, checkpoints and resumable execution. Use when designing agent backends, MCP connectors, autonomous workflows, multi-agent coordination, runtime/hosting choices, long-running tasks or workflow recovery; compare provider platforms using pinned Google, Microsoft, AWS, Cloudflare, OpenAI and Anthropic references before choosing."
+    },
+    {
+      "id": "ai-agent-evaluation",
+      "path": "skills-it/skills/ai-agent-evaluation/SKILL.md",
+      "kind": "specialist",
+      "owner": "qa-tester",
+      "gate": "7",
+      "requires": [],
+      "trigger": "Build reproducible evaluation and regression systems for LLM applications, tools and autonomous agents. Use for golden-case evaluation datasets, multi-turn agent task success, tool-calling correctness, prompt-injection resistance, model comparison, latency/cost/safety measurements, tracing, incident regression and release-quality evidence across Gemini, Claude, OpenAI, Foundry, Bedrock and Cloudflare."
+    },
+    {
+      "id": "gemini-model-development",
+      "path": "skills-it/skills/gemini-model-development/SKILL.md",
+      "kind": "specialist",
+      "owner": "developer",
+      "gate": "5",
+      "requires": [],
+      "trigger": "Build and verify applications using Google's Gemini API, Gemini Live API, structured multimodal generation and Google Gen AI SDK. Use for Gemini model integrations, streaming, tool/function calling, audio/video/image inputs, grounding, caching, safety settings, API migration and Gemini CLI skill-compatible development. Select the correct direct Gemini API or Google Cloud hosted Gemini environment with verified documentation."
+    },
+    {
+      "id": "claude-model-development",
+      "path": "skills-it/skills/claude-model-development/SKILL.md",
+      "kind": "specialist",
+      "owner": "developer",
+      "gate": "5",
+      "requires": [],
+      "trigger": "Implement, migrate and test Anthropic Claude API and Claude Agent SDK integrations, including Messages API, prompt caching, streaming, tool use, structured output, token budgeting and MCP tool servers. Use for Claude-specific model workflows, API compatibility, agent tools and security boundaries with version-checked official documentation."
+    },
+    {
+      "id": "openai-platform-development",
+      "path": "skills-it/skills/openai-platform-development/SKILL.md",
+      "kind": "specialist",
+      "owner": "developer",
+      "gate": "5",
+      "requires": [],
+      "trigger": "Implement production OpenAI API and Codex/ChatGPT application integrations, including Responses API, structured generation, tools/function calling, agents, realtime/media, retrieval, tracing and developer documentation. Use for GPT/OpenAI model-backed features, ChatGPT Apps, SDK upgrades and compatibility verification with version-checked official references."
+    }
+  ],
+  "files_sha256": {
+    "skills-it/skills/academic-publication-standard/PROVENANCE.md": "92c91dafb40643e362ddb2d0b80d4c00936b061fb701ab9f231f8a02f417804d",
+    "skills-it/skills/academic-publication-standard/SKILL.md": "f049f0503441647306f266cff5b31dd02fa8028932a952202a7073ef1f93fb06",
+    "skills-it/skills/academic-publication-standard/agents/openai.yaml": "fc5198d1029c8201a83d1c8282973ece8f386cc72f270c629ed637d3062fdaee",
+    "skills-it/skills/academic-publication-standard/assets/evidence-ledger.md": "554cd6fb041fdb57b6dc0fa59564aad478d52df6ecd6c9212401a5dc6277a589",
+    "skills-it/skills/academic-publication-standard/assets/handoff-checklist.md": "854575ef48d7bdb240467cff70d58cf2212661a510d24b74f6faf90ff8eb02fb",
+    "skills-it/skills/academic-publication-standard/references/evaluation-and-reproducibility.md": "ea44acd95739b3cfe4f7aa17d09ad8b394f8950c38456c75f16ad6d2f10a44c9",
+    "skills-it/skills/academic-publication-standard/references/literature-and-citations.md": "2f6ea0825abbe1c145a448758f6e3949d0c5da853fce73ac75a67c8f767929bf",
+    "skills-it/skills/academic-publication-standard/references/manuscript-and-review.md": "31864bcd946259ff26d9c59c11434ad04403e0f96eccc72d224c294f98aa6ff6",
+    "skills-it/skills/academic-publication-standard/references/quality-gates.md": "f5bb04bb1e751265930f767797e3820432c4fb5bcdcaf395ef02ad1997e9617a",
+    "skills-it/skills/academic-publication-standard/references/research-methodology.md": "ccd416bbf678fb8d3d8edaf4533008cf6a899eb1625a07ad0aa698da0fdb76bb",
+    "skills-it/skills/academic-publication-standard/references/visuals-and-notation.md": "6846d5803c5d930c51c541b1e44c0c6a3759fab231b3d1e513fadefba860d8f4",
+    "skills-it/skills/agent-runtime-architecture/SKILL.md": "6784c213bc0a4922d833e6903ea10b21d687232bd771ea81d8dcb7ea829ed82f",
+    "skills-it/skills/ai-agent-evaluation/SKILL.md": "10eb4cffe63122903fff423a6dfafbdb0f45ed9f172bbfd0d08605bc40e7d939",
+    "skills-it/skills/claude-model-development/SKILL.md": "0c39305e5135e95571071a7a4f51b794e9b6babb56d5e29b9d99dc68b757153f",
+    "skills-it/skills/gemini-model-development/SKILL.md": "971fc6cdbb8b5f479ad8c7f7f196c62465bcd5756c0727f7fc8ea1ee1d6008f3",
+    "skills-it/skills/openai-platform-development/SKILL.md": "04787665a57f86c90694fbbcd4238ce7276680d04cc1ad7974b9ace90050c505",
+    "skills-it/skills/scientific-algorithm-engineer/SKILL.md": "2640dfeafd7dc82896c898b74ade005e54dc603223e65ea2387efe8111eb6f03",
+    "skills-it/skills/scientific-algorithm-engineer/evals/evals.json": "1da05ff2a7b90f73d308eace541ffb67407e9dde032cea6d98c9c89f96c99529",
+    "skills-it/skills/scientific-literature-researcher/SKILL.md": "0b4a3756352817d5fd46debc19306a001777133f95349a44259565e99193f970",
+    "skills-it/skills/scientific-literature-researcher/evals/evals.json": "de95e2e33bfd7e6cf9bd58dd36c5ad8a4ab4fef6eaeb70db347d33c9af47a16a",
+    "skills-it/skills/scientific-method-reviewer/SKILL.md": "44ea14bfe7e502a340661e663c73164e31699e2c52ce94d9c729c97313952ed5",
+    "skills-it/skills/scientific-method-reviewer/evals/evals.json": "82a1233edf3fa83ece49c9a91726ce08a808e07366e810f348d48a9d3e8ed518",
+    "skills-it/skills/scientific-model-validator/SKILL.md": "9b3f749ec536b3246416c0de4401e7129a1af7f931c1c36a82a0806545ae7c26",
+    "skills-it/skills/scientific-model-validator/evals/evals.json": "1c366473dfd95cf7e65fe1e546c51c211707c3b3dcc4678e7bc5654344572ad7"
+  }
+}

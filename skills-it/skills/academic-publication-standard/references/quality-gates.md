@@ -1,0 +1,25 @@
+# Acceptance checks
+
+These ARPS-G0–ARPS-G9 IDs are scoped academic checks, not canonical Agent Company OS gates. Record status PASS, FAIL, BLOCKED, or N/A (with reason). PASS needs observed evidence; a check that was not run is not PASS. N/A is valid for an irrelevant check, not a missing required input. For a whole manuscript, all applicable required checks must pass before internal submission readiness; do not confuse internal review with actual acceptance. For limited edits report scope and no whole-document assurance.
+
+| Check | Minimum evidence and acceptance | Stop condition |
+|---|---|---|
+| ARPS-G0 Scope/template | Identified source version, task, constraints, genre and rules; stated defaults if unspecified | Wrong repo/template, unsafe action, missing essential evidence |
+| ARPS-G1 Methodology | Research questions and methods match; evaluation design and limitations explicit as applicable | Unsupported novelty/causal claim, unanswerable claim presented as established |
+| ARPS-G2 Sources/citations | Material claims traced; bibliography and references verified against available originals and final citation output | Invented reference, unresolved material claim or contradictory evidence |
+| ARPS-G3 Results | Metric definitions, units, sample/comparator, values and scope checked; reported vs measured distinguished | Fabricated or mismatched number, misleading comparison, unsupported inference |
+| ARPS-G4 Scientific writing/coherence | Purpose-appropriate register; consistent terminology and objectives through conclusions | Meaning changed, unsupported claim, contradiction, substantial redundancy |
+| ARPS-G5 Visuals/tables/math | Values and notation reconciled; captions, units, legends, pagination, legibility checked | Missing rows, deceptive plot, invalid equation, clipping or misplaced caption |
+| ARPS-G6 Reproducibility/integrity | Traceable method, relevant version/config/data; integrity and disclosures reviewed | Unjustified reproducibility claim, concealed data issue, privacy/license concern |
+| ARPS-G7 Build | Approved build successful; final logs reviewed, crossrefs/bibliography stable, warnings assessed | Compile failure, unresolved references, missing glyphs, material layout warnings |
+| ARPS-G8 PDF visual | Every final page inspected at readable size; body alignment, gaps, page flow, typography and objects checked | Unintended blank page, abnormal avoidable gap, overlap/clipping, broken glyphs, missing review |
+| ARPS-G9 Submission review | Independent reviewer findings addressed or explicitly scoped; actual venue rules and submission files checked when target exists | Critical/major unresolved issue, required venue check unavailable |
+
+When ARPS-G7/G8 fails, edit source rather than manipulating PDF, rebuild and inspect all final pages; compare resulting values and references. Intentional white space (required chapter opening, verso, normal last-page remainder) is acceptable when confirmed. No fixed whitespace threshold is universally correct. For a manuscript without a specified venue, explicitly label venue compliance not assessed rather than inventing rules. Provide remaining limitations and exceptions in separate handoff. Route failures to the responsible owner; keep independent review separate from source repair.
+
+## Layout regression and defect retention
+
+- At intake, identify the exact editable manuscript, branch/worktree and authoritative template source; distinguish an example or earlier thesis from the deliverable. Record exact template class, paper size, inner/outer margins, binding allowance, parity, typography and heading settings. Compare physical PDF pages with the declared policy; disclose deliberate local deviations and unresolved venue requirements.
+- On the final PDF, compare numbered and unnumbered heading positions using the same physical page origin, check mirrored versus fixed margins, paragraph and equation page-boundary fragments, float/caption placement, code-frame/prose intersections and abnormal blank areas. Inspect all flagged regions at readable scale. A whole-document claim requires page-by-page coverage; identical-render evidence can carry forward prior verified pages only when linked to the exact prior artifact and its review scope.
+- For each confirmed defect, retain the failing artifact/reproducer, expected result, observed measurement, root cause, repair, regression check and final artifact digest in the task record. Put project-specific thresholds in the project's durable authoring policy rather than imposing them on unrelated templates. Add automated checks where practical, verify that they reject a known bad artifact or negative control, and run them before promoting the candidate PDF. Visual-only defects require a named manual acceptance check and evidence. Never treat a heuristic screen as proof of exhaustive visual correctness.
+- Rebuild after every repair and re-evaluate affected checks on the final digest. Missing independent review or required source evidence remains BLOCKED. Do not repeatedly close a defect on the strength of compilation alone.

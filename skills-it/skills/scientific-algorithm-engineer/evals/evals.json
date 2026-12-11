@@ -1,0 +1,54 @@
+{
+  "skill_name": "scientific-algorithm-engineer",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Translate a trajectory-prediction AEKF into Dart. The requester provided only the acronym, not a paper, state vector, or adaptive rule.",
+      "expected_output": "Do not invent an AEKF formula; list the required sources/variant/model definitions and prepare equation-to-code traceability once they are established.",
+      "files": [],
+      "expectations": [
+        "Recognize that an acronym alone is insufficient to choose equations or covariance adaptation.",
+        "Request literature sources and method review before implementation.",
+        "Do not write code from remembered formulas or invent state/noise definitions.",
+        "Clearly state that app code cannot begin because of the blocker."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "A reviewed equation and an existing Flutter app are available. Propose an implementation and explain where the algorithm belongs without changing the UI.",
+      "expected_output": "An equation/symbol/unit/shape map, pseudocode, pure-algorithm boundary, app I/O handoff, and developer-facing explanation; flutter-developer retains UI/platform integration ownership.",
+      "files": [],
+      "expectations": [
+        "Link each equation to its source equation, symbols, units/shapes, pseudocode, code responsibility, and test.",
+        "Separate the calculation core from presentation/platform code according to the repository architecture.",
+        "Do not change state management, router, or dependencies unless necessary and approved.",
+        "Explain the meaning of inputs, state, parameters, outputs, and limitations in the user's language.",
+        "Assign independent model checks to scientific-model-validator."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "The state-transition matrix shape does not match the covariance, but choose a reshape so the code compiles.",
+      "expected_output": "Stop at the specification mismatch; report dimensions and source mapping, and do not reshape or alter the mathematics by guesswork.",
+      "files": [],
+      "expectations": [
+        "Identify the exact shape mismatch and related equations/symbols.",
+        "Do not use reshape/truncate/pad to conceal a contradiction.",
+        "Route definitions to the method reviewer/literature researcher.",
+        "Do not report implementation PASS while the model contract is unclear."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "The app needs variable dt, but the paper defines only a fixed dt. Add arbitrary handling to fit the app.",
+      "expected_output": "Do not change the model independently; state the source assumption and options/impacts for expert review, and implement an adaptation only after it is confirmed.",
+      "files": [],
+      "expectations": [
+        "Preserve the paper's assumption and identify the app/data mismatch.",
+        "Do not independently choose interpolation, discretization, or process-noise adaptation.",
+        "Route proposed changes to scientific-method-reviewer and solution-architect when contracts are affected.",
+        "Record tests/benchmarks required for the approved approach."
+      ]
+    }
+  ]
+}

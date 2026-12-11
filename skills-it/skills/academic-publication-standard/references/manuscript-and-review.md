@@ -1,0 +1,23 @@
+# Manuscript coherence, integrity and peer review
+
+## Genre profiles
+- Thesis/capstone: follow approved outline; typically problem, objectives/scope, related work, foundations/method, system design and implementation, evaluation, discussion/limitations, conclusion. Do not force a chapter layout contrary to the template. Emphasize evidence of implementation and evaluation rather than generic theory or feature catalogues.
+- Original research paper: follow venue structure; IMRaD is a useful default when applicable. Abstract conveys problem, method, actual key result and scoped conclusion. Introduction motivates gap, objective/contributions; methods enable assessment/reproduction; results present observations; discussion interprets and compares with literature, limits and implications; conclusion answers objectives without new evidence.
+- Technical/lab report: task, setup/environment, procedure, observations/evidence, analysis, conclusion; distinguish expected and observed outcomes; preserve reproducible instructions and redact secrets. Avoid unnecessary literature sections when not required.
+- Proposal: future tense or planned status; clearly separate completed pilot evidence and proposed evaluation. Do not describe future experiments as done.
+
+## Academic coherence
+- Maintain a stable terminology and abbreviation ledger (canonical term, approved translation, acronym, definition, symbol). Define once where appropriate, including self-contained abstract conventions. Consistent spelling variant, units, tense and numbering. Do not alternate synonyms for a precise technical term merely for variety.
+- Check title/abstract/objectives/method/results/discussion/conclusion for the same population, method, version, metrics and limits. Each objective maps to evaluation or is explicitly unresolved. Distinguish contributions from features and future work; no new claim first appearing in conclusion.
+- Paragraphs perform a specific rhetorical function; remove duplicated definitions, repeated table values, irrelevant history, generic IELTS openers, conversational fillers, marketing, and vague or inflated claims. Prefer precise plain academic wording. Do not automatically replace "use" with "utilize". Calibrate suggest/indicate/demonstrate/prove and causal verbs to evidence. Use first person/active voice if venue permits and clarifies agency.
+- Review citations, labels, names, numeric values, rounding, units, tables/plots/equations across sections; check cross references resolve to the intended object, not just a number. Keep evidence and author interpretation separate.
+
+## Integrity and compliance
+- Preserve original technical meaning, credit ideas/code/data/graphics, do not fabricate or falsify results, suppress negative findings, invent citations, or rewrite to evade plagiarism detection. Similarity checks, if available and authorized, are diagnostic, not proof of originality. Do not claim a guaranteed similarity or AI-detection score.
+- Verify authorship/contributor statements, funding/conflicts, acknowledgments, ethics/consent, license, data/code availability, AI-use disclosure and anonymity only when applicable and confirmed by author/venue. Never invent these declarations. Do not expose private or deanonymizing metadata during blind review.
+- Obtain actual target template/instructions; verify page/word limits, headings, abstract/keywords, citation style, figure/table specs, required declarations, supplementary files and source package. Use current official instructions when permitted and necessary; date the checked rules. If no venue is named, apply neutral defaults and label compliance unverified. Do not call the internal standard IEEE/ACM/APA/ISO certification.
+
+## Reviewer pass
+- Read as a skeptical independent technical reviewer: importance, gap, novelty relative to sources, correctness, scope, baseline fairness, evidence sufficiency, reproducibility, validity threats, interpretation, presentation and compliance. Compare specific claims against evidence, not plausibility.
+- Record findings as critical (integrity/invalid conclusion), major (method/evidence gap), minor (clarity/layout), or suggestion; cite file/section/line/evidence, consequence, and proposed remedy. Do not call a cosmetic fix a scientific fix. Recheck affected claims and final pages after revision.
+- For reviewer responses use point-by-point comment, response, actual change and location; disagree respectfully with evidence when warranted. Never promise an experiment already completed or claim acceptance. Separate editorial working notes from submission artifacts.

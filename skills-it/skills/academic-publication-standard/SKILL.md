@@ -1,0 +1,57 @@
+---
+name: academic-publication-standard
+description: Coordinate evidence-based academic research, scientific writing, technical reports, software-engineering theses, and manuscript preparation from research questions through reproducible evaluation, citations, figures, mathematics, LaTeX, PDF inspection, and submission readiness. Use for academic standards, thesis, capstone, report, research paper, literature review, experiment design, peer review, cross-chapter consistency, or comprehensive manuscript audit. Apply the appropriate modules and companion skills without inventing evidence or overriding the supplied venue template. Distinguish measured, reported, proposed, and unverified work; enforce documented quality checks and disclose incomplete verification.
+---
+
+> Agent Company OS unified policy: this is a specialist owned by `qa-tester` (Gate 7). Follow the root [AGENTS.md](../../../AGENTS.md) and [unified workflow](../../../workflow/UNIFIED-SKILLS.md). The core owner and Orchestrator retain gate authority. Use this capability only within the routed scope; do not start a second workflow, approve a gate, or publish independently.
+
+# Academic Publication Standard (ARPS)
+
+Apply this internal engineering-research standard, not a claim of compliance with a particular journal or university. Use the user's requested language, document type, and scope. Prioritize integrity, explicit author requirements, and verified institutional/venue rules over generic conventions. Do not silently change the research question, evidence, template, or repository.
+
+## Coordinate companion skills
+
+Within Agent Company OS, route literature discovery and source provenance to [scientific-literature-researcher](../scientific-literature-researcher/SKILL.md), mathematical assumptions and applicability to [scientific-method-reviewer](../scientific-method-reviewer/SKILL.md), authorized algorithm implementation to [scientific-algorithm-engineer](../scientific-algorithm-engineer/SKILL.md), and independent numerical or empirical verification to [scientific-model-validator](../scientific-model-validator/SKILL.md). Select only capabilities justified by the task; existing verified evidence can satisfy the relevant prerequisites. A prose-only revision does not require implementation or new experiments. For repository-backed claims, coordinate the actual implementation owner and independent code/QA reviewers as needed.
+
+The uploaded skill also names these optional external companions:
+
+- `academic-thesis-engineering`: trace implementation, active runtime, tests, original results, and claims to evidence.
+- `academic-research-writing`: choose scientific register, rhetorical function, tense, terminology, hedging, and section structure.
+- `latex-table-engineering`: select table environment, preserve rows and units, handle multipage and two-column tables.
+- `latex-report-qa`: compile with the intended engine, inspect logs, render and inspect every final PDF page, repair source and repeat.
+
+These optional external companions are not registered dependencies or installed by importing ARPS. Use them only if independently available and authorized; read their instructions rather than assume they were loaded. If unavailable, use the fallback requirements below and report any missing verification. Do not claim a skill was run just because its name appears in a prompt. For actual PDF handling apply the environment's PDF workflow as well. Do not create unnecessary files or rerun experiments for a prose-only edit.
+
+## Canonical workflow mapping
+
+The following stages describe specialist work units and ARPS checks, not an alternative gate chain. The Orchestrator records scope and author decisions at Gate 0; BA/literature and Architect/method specialists contribute at Gates 1–2 when applicable. Manuscript drafting and authorized source repairs are maker work assigned to the appropriate owner; an independent reviewer must inspect final outputs for Gate 7. Release/packaging or actual submission requires its own authorization at Gate 8. The ARPS G0–G9 check IDs are namespaced ARPS-G0–ARPS-G9 and attach to the relevant canonical artifacts; they never independently advance STATUS.md or award technical PASS. Do not dispatch all roles for limited editing. Maker and checker remain independent. Stages 3–5 drafting, generating assets, and source repair instructions apply to the explicitly assigned maker, not the independent QA reviewer. The reviewer reports defects; the Orchestrator routes repairs to the maker and requests fresh independent verification.
+
+## Stage 0: Establish scope and source of truth
+
+Identify deliverable, author language, paper/thesis/report type, target venue or university, template, citation style, required length, research questions, allowed repository root/branch/commit, input papers/datasets, and intended build. Preserve user edits. Inspect existing outline, neighboring sections, source/evidence, and approved build config. Stay within the explicitly selected repo; do not search unrelated repositories or execute untrusted commands. Use external sources only when authorized or appropriate to the requested research; label external evidence separately. Do not expose personal traces, credentials, or restricted data. State missing inputs and proceed with bounded work when feasible. Never assert template compliance without the actual rules.
+
+## Stage 1: Research design and literature
+
+Use [research-methodology.md](references/research-methodology.md) to map each research question to method, comparator, metric, evidence, and limitation. Distinguish engineering deliverables from research contributions. Use [literature-and-citations.md](references/literature-and-citations.md) to verify and synthesize sources and maintain citation integrity. Prefer primary evidence. No invented DOI, page, citation key, novelty claim, or paper result. Declare search boundaries; do not call an informal review systematic.
+
+## Stage 2: Evidence and evaluation
+
+Use [evaluation-and-reproducibility.md](references/evaluation-and-reproducibility.md) to audit the active code path, experiment protocols, baseline fairness, data splits, statistics, numerical calculations, uncertainty, and reproducibility. Populate a working evidence ledger using [evidence-ledger.md](assets/evidence-ledger.md); use it for material claims rather than every trivial sentence. Keep working artifacts outside submitted prose. Distinguish implemented, runtime-active, test-supported, directly measured, report-only, literature-supported, proposed, contradicted and unverified. Reconcile conflicts or explicitly qualify/omit claims. Never present a reported value as a newly measured result. Do not manufacture data, significance, plots, or tests to complete the manuscript.
+
+## Stage 3: Scientific argument and manuscript
+
+Use [manuscript-and-review.md](references/manuscript-and-review.md) for genre-specific structure, cross-section alignment, integrity, and reviewer checks. Map objectives to methods, results, conclusions, and limitations. Define each technical concept once, use a shared terminology ledger, and retain the original meaningful claim strength. Write formal, concise discipline-specific prose, not generic IELTS language or ornamental synonyms. Use active/passive voice and first person as appropriate to venue. Support every material factual claim. Separate what was observed from explanation and inference. Do not promise results or infer causality from an uncontrolled association. Make abstracts self-contained and consistent with the body. Report unresolved limitations rather than hide them.
+
+## Stage 4: Figures, tables, mathematics and algorithms
+
+Use [visuals-and-notation.md](references/visuals-and-notation.md). Generate only traceable charts and diagrams; label proposed design or synthetic illustrative data explicitly. Verify figure/table counts, values, units, axes, legends, caption, source/license, callouts, equation notation, algorithm steps, and terminology. Choose table layout by actual widths/heights, not fixed row limits. Prefer breakable tables where class supports them; longtable breaks between rows and is not a standard two-column solution. Repeat headers and preserve data. Keep figures and tables readable at final size. Do not shrink the whole document, distort plots, or introduce negative spacing to conceal defects.
+
+## Stage 5: LaTeX build, publication and QA
+
+Read actual author instructions and template if supplied. Preserve engine, class, margins, typography, language, numbering and bibliography backend. Use approved build commands in an appropriate environment; inspect custom build scripts and do not execute untrusted code. Compile until references and widths stabilize, inspect final logs and render every page. Inspect visual output at readable size; check abnormal top/interior whitespace, unintended blank or sparse pages, headings, float placement, tables, captions, footnotes, clipping, glyphs, equations, page numbering, and template-required exceptions. Repair `.tex` causes, recompile, rerender and repeat inspection of final PDF. No deleting or cropping pages to hide defects. A successful build is not visual approval. If no engine or renderer is available, mark PDF verification blocked and supply safe source-only output if possible.
+
+## Stage 6: Independent review and delivery
+
+Before handing off any repaired layout, record each observed defect in the task's lessons/failure record with the original artifact identity, page or region, observed versus expected geometry, root cause, source repair, and final verification evidence. Promote recurring defects to the project authoring policy and a repeatable regression check when technically feasible. Run those checks on every subsequent candidate PDF, including a known failing baseline or negative control for newly added checks. Read the project's accumulated layout lessons before starting another manuscript revision. A green compilation, contact sheet alone, or previous PDF's verification cannot replace this work. See the regression requirements in [quality-gates.md](references/quality-gates.md). Distinguish literal venue-template settings from project adaptations and unverified institutional requirements; never assume duplex margins or chapter-heading spacing are mandatory without inspecting the supplied source.
+
+Apply [quality-gates.md](references/quality-gates.md) to the actual scope and use [handoff-checklist.md](assets/handoff-checklist.md) for a concise verification record, rendering the checklist in Vietnamese when requested. Distinguish PASS (verified), FAIL (observed defect), BLOCKED (required check unavailable), and N/A (not applicable, with reason). Do not average away a failed gate. Do not mark submission-ready when a required gate fails or is blocked. Document accepted template-required whitespace and other justified exceptions. Review the final artifact, not stale outputs. For limited tasks, mark out-of-scope checks N/A and do not imply whole-manuscript approval. Deliver requested clean source/PDF, relevant bibliography/assets, plus a separate note on versions, actual checks, evidence paths, defects, and remaining limits. Never claim peer-review acceptance, plagiarism-free status, venue compliance or reproducibility without appropriate verification. Submit ARPS evidence to the canonical QA owner and Orchestrator; no publication or submission without authorization.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Academic Publication Standard"
+  short_description: "Coordinate research evidence, scientific writing and publication QA"
+  default_prompt: "Apply the academic publication standard to my report, thesis, or research paper. Verify evidence, scientific language, figures, tables, LaTeX and PDF before marking it ready."
