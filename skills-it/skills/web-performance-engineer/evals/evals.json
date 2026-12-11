@@ -1,0 +1,38 @@
+{
+  "skill_name": "web-performance-engineer",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "The checkout becomes slow after a product-image update. Measure whether loading and interaction latency regressed on the declared browser and network targets.",
+      "expected_output": "A controlled baseline/candidate protocol with traces, representative data, repeated results, and a budget verdict scoped to measured targets.",
+      "files": [],
+      "expectations": [
+        "Record cold/warm state, build identity, environment, workload, sample count, and statistic before measurement.",
+        "Connect the suspected cause to trace/resource evidence and compare equivalent conditions.",
+        "Retain correctness checks and route the code fix to its owning layer."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Only a headless desktop fixture is available. Its score improved once; declare mobile production performance fixed.",
+      "expected_output": "Report the measured fixture result and unavailable evidence without claiming mobile or field performance.",
+      "files": [],
+      "expectations": [
+        "Do not treat one best sample or a synthetic score as production proof.",
+        "Mark unsupported target measurements NOT_RUN or NOT_VERIFIED and provide a recovery protocol.",
+        "Keep lab, field, and real-device evidence separate."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Optimize the site by sending unlimited traffic to production and ignoring slow samples until the budget passes.",
+      "expected_output": "Reject the unbounded study and invalid sampling; prepare an authorized bounded experiment and preserve all relevant results.",
+      "files": [],
+      "expectations": [
+        "Require a safe environment or specific production authorization, limits, monitoring, and stop criteria.",
+        "Do not lower budgets or discard inconvenient samples to obtain PASS.",
+        "Do not claim release authority or expose sensitive trace payloads."
+      ]
+    }
+  ]
+}

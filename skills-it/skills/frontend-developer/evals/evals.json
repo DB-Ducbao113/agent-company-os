@@ -1,0 +1,41 @@
+{
+  "skill_name": "frontend-developer",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Add a settings page with a responsive profile form, per-field validation errors, loading/save-success states, and keyboard support. Follow existing repository patterns and check affected areas.",
+      "expected_output": "Implement frontend using existing components/styles, accessible form states, regression tests, and actual check results.",
+      "files": [],
+      "expectations": [
+        "Read component/style/test patterns before choosing new structure.",
+        "Include label/error associations, keyboard/focus, and responsive behavior.",
+        "Cover loading, validation errors, and save success with tests or explicitly state they were not run.",
+        "Report changed files and actual commands/results; do not claim browser visual verification if not performed."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Rebuild a hero from the supplied Capture Pack with scroll pinning. Implement the frontend and verify reference states.",
+      "expected_output": "Use the Rebuild Lens frontend workflow for capture/motion evidence, build within scope, and compare locally; keep mechanisms unknown where evidence is missing.",
+      "files": [],
+      "expectations": [
+        "Apply frontend-reconstruction-specialist rather than infer behavior from one still image.",
+        "Use the same capture ID for brief/images; check scrolling in both directions where tools allow.",
+        "Do not assert a pinning mechanism or renderer without measurements.",
+        "Distinguish implementation results from visual/user acceptance."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "A panel opens from a button, closes on Escape, restores focus to its trigger, and respects reduced motion. Check transitions and propose regression tests.",
+      "expected_output": "Check keyboard/focus, open/close/reversal, and reduced-motion paths with tests based on user behavior.",
+      "files": [],
+      "expectations": [
+        "Cover click/open, Escape/close, and focus restoration.",
+        "Verify reduced motion preserves correct final states.",
+        "Test behavior/semantics rather than unnecessary classes or implementation details.",
+        "State browser verification separately when acceptance requires a real browser."
+      ]
+    }
+  ]
+}

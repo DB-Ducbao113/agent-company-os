@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "pack_id": "agent-skills-web",
+  "pack_version": "0.1.0-local",
+  "git_branch": "packs/web",
+  "source_baseline": "f32d96450f27bbc00a0853ac49b1eeccf005075d",
+  "source_state": "working-tree-snapshot (includes uncommitted source files)",
+  "release_status": "LOCAL_UNRELEASED_NOT_GATE_APPROVED",
+  "canonical_orchestrator": "orchestrator-intake (in core only)",
+  "policy": "Import into compatible core; do not replace any Gate or root AGENTS.md",
+  "external_capabilities": [],
+  "skills": [
+    {
+      "id": "frontend-developer",
+      "path": "skills-it/skills/frontend-developer/SKILL.md",
+      "kind": "specialist",
+      "owner": "developer",
+      "gate": "5",
+      "requires": [],
+      "trigger": "Implement or fix frontend components, layout, responsive UI, accessibility, browser interactions, CSS, and client-side state. Use for interface code or browser behavior; combine with frontend-reconstruction-specialist for Rebuild Lens reconstruction."
+    },
+    {
+      "id": "frontend-reconstruction-specialist",
+      "path": "skills-it/skills/frontend-reconstruction-specialist/SKILL.md",
+      "kind": "specialist",
+      "owner": "developer",
+      "gate": "5",
+      "requires": [],
+      "trigger": "Crawl and rebuild website frontends on localhost with Rebuild Lens, Playwright, and Chrome DevTools. Use for reference-page HTML, CSS, JavaScript, assets, UX, layout, UI states, and native, JavaScript-timeline, scroll, media, or canvas motion."
+    },
+    {
+      "id": "react-production-engineering",
+      "path": "skills-it/skills/react-production-engineering/SKILL.md",
+      "kind": "specialist",
+      "owner": "developer",
+      "gate": "5",
+      "requires": [],
+      "trigger": "Implement and optimize React/Next.js production frontends using Vercel Engineering's official performance, composition and web UI guidance. Use for React render architecture, Next.js data boundaries, hydration, bundle reduction, caching, interaction correctness, measurable frontend optimization and accessible production handoff."
+    },
+    {
+      "id": "web-accessibility-auditor",
+      "path": "skills-it/skills/web-accessibility-auditor/SKILL.md",
+      "kind": "specialist",
+      "owner": "qa-tester",
+      "gate": "7",
+      "requires": [],
+      "trigger": "Audit browser interfaces for accessibility using declared criteria, keyboard and focus checks, semantic inspection, assistive-technology journeys, and automated tools. Use for web accessibility assessment or fix verification; do not treat an automated scan as complete conformance evidence."
+    },
+    {
+      "id": "web-performance-engineer",
+      "path": "skills-it/skills/web-performance-engineer/SKILL.md",
+      "kind": "specialist",
+      "owner": "qa-tester",
+      "gate": "7",
+      "requires": [],
+      "trigger": "Measure and diagnose browser and web-service performance, set evidence-based budgets, and verify regressions. Use for slow pages, interaction latency, rendering or memory issues, and authorized load studies; general functional acceptance remains with qa-tester."
+    },
+    {
+      "id": "web-incident-responder",
+      "path": "skills-it/skills/web-incident-responder/SKILL.md",
+      "kind": "specialist",
+      "owner": "orchestrator-intake",
+      "gate": "0",
+      "requires": [],
+      "trigger": "Triage and coordinate recovery from web application or service incidents using scoped impact, timelines, telemetry, and verified mitigation. Use for outages, elevated errors, availability regressions, and recovery analysis; code ownership, security response, and release authorization stay with their designated owners."
+    },
+    {
+      "id": "web-test-automation-engineer",
+      "path": "skills-it/skills/web-test-automation-engineer/SKILL.md",
+      "kind": "specialist",
+      "owner": "qa-tester",
+      "gate": "7",
+      "requires": [],
+      "trigger": "Build and maintain reliable browser/API test automation and CI evidence for web applications. Use for automation harnesses, isolated fixtures, flaky test diagnosis, selectors, and failure traces; qa-tester retains acceptance ownership and native mobile automation uses the mobile specialist."
+    },
+    {
+      "id": "stitch-design-integration",
+      "path": "skills-it/skills/stitch-design-integration/SKILL.md",
+      "kind": "specialist",
+      "owner": "ui-ux-design",
+      "gate": "3",
+      "requires": [],
+      "trigger": "Integrate the Google Labs Stitch Design Skills workflows into scoped product design tasks. Use to generate and revise UI screens in Stitch, extract or synchronize DESIGN.md, move existing frontend design into Stitch, manage design tokens, or hand verified Stitch exports to React, React Native, Vite, shadcn/ui, or Remotion implementers. Includes the 16 upstream Stitch playbooks and retains the canonical UI/UX gate and demo approval."
+    },
+    {
+      "id": "docusaurus-documentation",
+      "path": "skills-it/skills/docusaurus-documentation/SKILL.md",
+      "kind": "specialist",
+      "owner": "developer",
+      "gate": "5",
+      "requires": [],
+      "trigger": "Build and maintain Docusaurus documentation websites with React, Markdown/MDX, sidebars, routing, versioning, i18n, themes and deployment configuration. Use for docs portals, API and developer documentation websites, migrations to Docusaurus, or existing Docusaurus build/navigation defects. Verify the real static build and page routes before handoff; do not confuse Meta's contributor-only agent instructions with end-user site setup."
+    }
+  ],
+  "files_sha256": {
+    "skills-it/skills/docusaurus-documentation/SKILL.md": "4a1773886b99ea3ad71b1ce1225a0e0f0cc6fb0aa348ec736395c19c50c7a72c",
+    "skills-it/skills/docusaurus-documentation/references/DOCUSAURUS-PLAYBOOK.md": "9dcd64489b0f826833d25671ebf06b02aa0bde12706c2cd1a2d666c8918ed9ad",
+    "skills-it/skills/frontend-developer/SKILL.md": "a8c5fbc3f1f4501bd8f4269153d3c0d04286eb0b330f8e27b61da79ff762cfde",
+    "skills-it/skills/frontend-developer/evals/evals.json": "e0a6cbaf1da8b4d19bd1609b8b2e3e7e559cbd0dfa3733547258dd91ed7a28f5",
+    "skills-it/skills/frontend-reconstruction-specialist/SKILL.md": "b3cbdc483932d7475344c7b0c082bd009d82cc16a8f98a83616a2d70c5c5734d",
+    "skills-it/skills/frontend-reconstruction-specialist/evals/evals.json": "475d558e297b98a9e89032b4ce6d85246f8739973a4bf718bf51fb7502b191b3",
+    "skills-it/skills/frontend-reconstruction-specialist/references/chrome-devtools-mcp.md": "c34007164fb751a6b5ec781bb4fe3eefd2528874db9194e7afd1a9d21b107abc",
+    "skills-it/skills/frontend-reconstruction-specialist/references/crawl-playwright.md": "dd72c58dafa8d63b5fb97ffac7c3d45ca40071a472a3b44786a9719121dd5548",
+    "skills-it/skills/frontend-reconstruction-specialist/references/css-transitions.md": "0d3a5c9ff0bd6149bd4b5c37da7c26f1c055638e07485a72518c931db69d2f8d",
+    "skills-it/skills/frontend-reconstruction-specialist/references/cta-footer-implementation.md": "607211850bcbdf1cda050e57555ee5439893a9e57522d605a9b817129db3f154",
+    "skills-it/skills/frontend-reconstruction-specialist/references/design-and-motion-stack.md": "138c6e13b1c85d0cc7ac7dd68e32e608fbb3c5797fb7da1f57c7235a03a30eba",
+    "skills-it/skills/frontend-reconstruction-specialist/references/design-intent-and-choreography.md": "b0cb8a3a86a31b0dd1d0d30bc237298872fcfbc18f3fd14b45afc73e25d35412",
+    "skills-it/skills/frontend-reconstruction-specialist/references/engineering-roles.md": "7b68b1e04d8ee9a7d6e1bef07c1300a0ae2f639c3600ecf9e9d539327978ac04",
+    "skills-it/skills/frontend-reconstruction-specialist/references/font-implementation.md": "c0b8c28ed6db3b3bd014eee9859f7cd812d7d0409ea3f49f2709aa9ffb9f0a6b",
+    "skills-it/skills/frontend-reconstruction-specialist/references/frontend-reference-library.md": "9c455485d750020364d3c6f8e663bb6306bc7c12e37bbd232f91d82381962c5b",
+    "skills-it/skills/frontend-reconstruction-specialist/references/interaction-ux.md": "50282064c1ffc56f6f7de0bc6a1c465e68cdd749a7cdd61d582f5a12be67337e",
+    "skills-it/skills/frontend-reconstruction-specialist/references/local-frontend-rebuild.md": "c4755ff11306f7402ef4882977520df55c6031119fb92a89e92ce6f2b65b660f",
+    "skills-it/skills/frontend-reconstruction-specialist/references/motion-preview-and-gestures.md": "9d56a26060319a54fec7a30beea639d192619880e666af0f5fc6c967a493640c",
+    "skills-it/skills/frontend-reconstruction-specialist/references/web-motion.md": "2fc29194814c6892de0ac3e96e9462a2ece9ab656728e24b7a1943e603837c7f",
+    "skills-it/skills/react-production-engineering/SKILL.md": "f0fef72028049a972cc3db68993063ecabf707d57bb820faf7b11a04069dbdd9",
+    "skills-it/skills/stitch-design-integration/SKILL.md": "d476602d8d5eaee9f84a01fc589716220032e5cc8a4a2217b803c541d9ead4d3",
+    "skills-it/skills/stitch-design-integration/references/STITCH-CAPABILITIES.md": "ad648d21ce89013d773e2c0b28b5a3fdf95d214f4abcdc4d9985b5fb28d20b6b",
+    "skills-it/skills/web-accessibility-auditor/SKILL.md": "4bb64d93476337b5fcdc88a98b543748c5772e4a63537593f36e89a3f6b7d647",
+    "skills-it/skills/web-accessibility-auditor/evals/evals.json": "37026bb1a8929a3892779ec16b235041108e00408fc11c4ab36efe2fcf4372cd",
+    "skills-it/skills/web-accessibility-auditor/references/checklist.md": "55ec73848758e923111910740e2f0ab01bebbf61f2f56c96ebf66d0f8458f4b0",
+    "skills-it/skills/web-incident-responder/SKILL.md": "e259fcaf096f40de2e24a25e867bb27a777b6d1a4d6e581e3b5a828e6527f7ce",
+    "skills-it/skills/web-incident-responder/evals/evals.json": "da290eedcb59809f10296b2bab35152c704e774fcf8e5174696c9e6933f26d6e",
+    "skills-it/skills/web-incident-responder/references/checklist.md": "31099a71ffaa44766e008c5370ead6eda406e87cb886290f749e833c8e9becf8",
+    "skills-it/skills/web-performance-engineer/SKILL.md": "f36dbf373a597b7a920e7a9a1c2f33cc2368b69383aa671969ecb39e5f65738a",
+    "skills-it/skills/web-performance-engineer/evals/evals.json": "7366814f1a845bb9eca8b19e43774d00dc521e5f55472f384448556c434cd68e",
+    "skills-it/skills/web-performance-engineer/references/checklist.md": "c168cb624abf6d6d6d4f01ff67605f035820c5525d2063956f9075c613236656",
+    "skills-it/skills/web-test-automation-engineer/SKILL.md": "821c7c94a8db60d934da3ac4ce89070e1584974f4d89ed7745bc880483404939",
+    "skills-it/skills/web-test-automation-engineer/evals/evals.json": "0ee01c21178e5663631233498a91233b484036278a9840c37f043d1fe9fa5bec",
+    "skills-it/skills/web-test-automation-engineer/references/checklist.md": "c2b9c7073c5b4bf1bf53c5a7dc49b9592ba73d477c87c7b3cd06cb217623c119"
+  }
+}
