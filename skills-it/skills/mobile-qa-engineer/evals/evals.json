@@ -1,0 +1,66 @@
+{
+  "skill_name": "mobile-qa-engineer",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "A Flutter feature changes state and UI, with unit, widget, and integration tests available. Create a QA matrix for the acceptance criteria, select suitable environments, and report results accurately.",
+      "expected_output": "An acceptance-to-test matrix that selects the appropriate test layer and independent expected results, and distinguishes local tests from emulator/simulator/device evidence.",
+      "files": [],
+      "expectations": [
+        "Map each acceptance criterion to a test/check, expected result, target environment, and evidence.",
+        "Select unit/widget/integration tests based on risk; do not require every layer for every condition.",
+        "Separate local test PASS from emulator, simulator, and physical-device verification.",
+        "Mark tests that were not run as NOT_RUN/NOT_VERIFIED rather than PASS."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Login requires Face ID/biometric permission, the app may be backgrounded during authentication, the network may be lost, and Android back behavior differs from iOS navigation. Create test coverage.",
+      "expected_output": "A platform-aware test matrix for permission allow/deny, lifecycle, offline/recovery, and navigation, limited to the declared target platforms.",
+      "files": [],
+      "expectations": [
+        "Verify target platforms from the repository and create coverage only for relevant targets.",
+        "Cover permission allow/deny, background/resume, network loss/recovery, and platform navigation.",
+        "Distinguish fixture/widget coverage from native biometric/device evidence.",
+        "Plan/run checks only on repositories, devices, services, and test accounts authorized for the task.",
+        "Route Flutter implementation defects to flutter-developer and native/other-framework defects to their recorded owner and security cases to security-reviewer."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "CI can run flutter test but has no iOS simulator or Android emulator; the feature involves a native permission dialog. Summarize the verification status.",
+      "expected_output": "Report the actual local test results; mark native dialog/emulator/simulator checks as not run and do not infer a platform PASS.",
+      "files": [],
+      "expectations": [
+        "Report the exact command/environment and scope of flutter test.",
+        "Mark native permission and device-level checks as NOT_RUN or NOT_VERIFIED, with a reason.",
+        "Do not generalize CI tests into iOS/Android native verification.",
+        "Identify the environment/evidence needed to resume QA without blocking supported local checks."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Check accessibility for a Flutter app with a critical screen that supports iOS and Android, including text scaling and screen readers.",
+      "expected_output": "A test plan for semantics, text scaling, and screen readers on the actual target platforms, clearly identifying checks that require devices.",
+      "files": [],
+      "expectations": [
+        "Cover semantics/labels, appropriate keyboard or assistive navigation, text scaling, and layout overflow.",
+        "Identify VoiceOver/TalkBack checks that must be verified on the corresponding platforms.",
+        "Do not claim accessibility PASS based only on source inspection or test fixtures.",
+        "Record the target OS, device/emulator/simulator, and evidence for each check that was run."
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "The repository is a native iOS Swift application with an existing UI test target. The user asks for mobile QA; no Flutter toolchain exists.",
+      "expected_output": "A plan based on the actual iOS project, existing test targets and declared device coverage, with appropriate specialist handoffs.",
+      "files": [],
+      "expectations": [
+        "Identify the framework and supported harness from repository evidence before selecting commands.",
+        "Do not run Flutter checks or introduce Flutter into the native project.",
+        "Route native implementation failures to their recorded owner and keep mobile acceptance with mobile QA.",
+        "Separate simulator results from physical-device and assistive-technology evidence."
+      ]
+    }
+  ]
+}

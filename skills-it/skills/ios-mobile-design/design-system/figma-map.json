@@ -1,0 +1,88 @@
+{
+  "fileKey": "MI8En1ajcVTQfqrMoZ3kqN",
+  "url": "https://www.figma.com/design/MI8En1ajcVTQfqrMoZ3kqN",
+  "scope": "local v6 specimen; not an approved Aetron redesign",
+  "collections": [
+    {
+      "platform": "ios",
+      "appearance": "Light",
+      "id": "VariableCollectionId:2:3",
+      "mode": "2:1"
+    },
+    {
+      "platform": "ios",
+      "appearance": "Dark",
+      "id": "VariableCollectionId:2:27",
+      "mode": "2:2"
+    },
+    {
+      "platform": "android",
+      "appearance": "Light",
+      "id": "VariableCollectionId:2:51",
+      "mode": "2:3"
+    },
+    {
+      "platform": "android",
+      "appearance": "Dark",
+      "id": "VariableCollectionId:2:75",
+      "mode": "2:4"
+    }
+  ],
+  "reviewFrame": "4:2",
+  "specimens": [
+    {
+      "id": "4:3",
+      "platform": "ios",
+      "appearance": "Light"
+    },
+    {
+      "id": "4:33",
+      "platform": "ios",
+      "appearance": "Dark"
+    },
+    {
+      "id": "4:63",
+      "platform": "android",
+      "appearance": "Light"
+    },
+    {
+      "id": "4:93",
+      "platform": "android",
+      "appearance": "Dark"
+    }
+  ],
+  "componentSets": [
+    {
+      "id": "3:10",
+      "name": "Action",
+      "variants": 12,
+      "flutter": "components/flutter/lib/dual_platform_shell.dart#KitAction",
+      "swiftui": "components/swiftui/IOSDesignKit.swift#IOSAction",
+      "status": "BUSY_LABEL_NEEDS_FIX_IN_FIGMA"
+    },
+    {
+      "id": "3:35",
+      "name": "Metric",
+      "variants": 8,
+      "flutter": "components/flutter/lib/dual_platform_shell.dart#KitMetric",
+      "swiftui": "components/swiftui/IOSDesignKit.swift#IOSMetric",
+      "status": "EMPTY_VALUE_NEEDS_FIX_IN_FIGMA"
+    },
+    {
+      "id": "3:60",
+      "name": "Navigation",
+      "variants": 12,
+      "flutter": "components/flutter/lib/dual_platform_shell.dart#IosActivityShell / AndroidActivityShell",
+      "swiftui": "SwiftUI.TabView",
+      "status": "STATIC_TEXT_TAB_SPECIMEN"
+    }
+  ],
+  "validation": {
+    "created": "4 collections, 92 variables, 8 text styles, 32 variants, 32 review instances",
+    "visualReview": "Review screenshot showed all four appearances. Busy instances displayed Continue; Empty instances displayed 24.8 km. State override defect remains open.",
+    "blocker": "Figma MCP Starter call limit reached before correction. The plan allows one mode per collection.",
+    "codeConnect": "NOT_VERIFIED; portable source mapping only; source files remain uncommitted",
+    "prototyping": "NOT_IMPLEMENTED in Figma; interactive Flutter sample is separate",
+    "notes": "SF Pro unavailable in font discovery, so Inter is an explicit Figma substitute for iOS. Android Figma uses Roboto. Variable code syntax is advisory; generated Flutter KitTokens fields are the executable semantic contract. No third-party library assets imported."
+  }
+}

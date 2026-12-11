@@ -1,0 +1,710 @@
+{
+  "schema_version": 1,
+  "flows": [
+    {
+      "id": "onboarding",
+      "title": "Onboarding and permissions",
+      "reference_ids": [
+        "app-570060128-01",
+        "app-570060128-02",
+        "store-493145008-03"
+      ],
+      "evidence": "original-proposed-flow; screenshot references establish visual patterns only",
+      "initial": "welcome",
+      "states": [
+        {
+          "id": "welcome",
+          "title": "Welcome",
+          "message": "Choose how to get started.",
+          "terminal": false
+        },
+        {
+          "id": "context",
+          "title": "Location access",
+          "message": "Location helps record your route.",
+          "terminal": false
+        },
+        {
+          "id": "denied",
+          "title": "Permission denied",
+          "message": "You can continue without location or open settings.",
+          "terminal": false
+        },
+        {
+          "id": "ready",
+          "title": "Ready",
+          "message": "Your preferences are saved.",
+          "terminal": true
+        }
+      ],
+      "transitions": [
+        {
+          "from": "welcome",
+          "action": "Continue",
+          "to": "context"
+        },
+        {
+          "from": "welcome",
+          "action": "Skip",
+          "to": "ready"
+        },
+        {
+          "from": "context",
+          "action": "Allow",
+          "to": "ready"
+        },
+        {
+          "from": "context",
+          "action": "Deny",
+          "to": "denied"
+        },
+        {
+          "from": "denied",
+          "action": "Try again",
+          "to": "context"
+        },
+        {
+          "from": "denied",
+          "action": "Continue without location",
+          "to": "ready"
+        }
+      ]
+    },
+    {
+      "id": "workout",
+      "title": "Workout recording and recovery",
+      "reference_ids": [
+        "store-426826309-03",
+        "store-387771637-03",
+        "app-1576857102-05"
+      ],
+      "evidence": "original-proposed-flow; screenshot references establish visual patterns only",
+      "initial": "setup",
+      "states": [
+        {
+          "id": "setup",
+          "title": "Activity setup",
+          "message": "Choose your activity.",
+          "terminal": false
+        },
+        {
+          "id": "blocked",
+          "title": "Location unavailable",
+          "message": "Return to setup after permissions change.",
+          "terminal": false
+        },
+        {
+          "id": "recording",
+          "title": "Recording",
+          "message": "Activity is running.",
+          "terminal": false
+        },
+        {
+          "id": "paused",
+          "title": "Paused",
+          "message": "Resume or finish your activity.",
+          "terminal": false
+        },
+        {
+          "id": "confirm",
+          "title": "Finish activity?",
+          "message": "Confirm before saving.",
+          "terminal": false
+        },
+        {
+          "id": "offline",
+          "title": "Saved locally",
+          "message": "Sync can be retried when connected.",
+          "terminal": false
+        },
+        {
+          "id": "saved",
+          "title": "Activity saved",
+          "message": "Your activity is available in history.",
+          "terminal": true
+        }
+      ],
+      "transitions": [
+        {
+          "from": "setup",
+          "action": "Start",
+          "to": "recording"
+        },
+        {
+          "from": "setup",
+          "action": "Location denied",
+          "to": "blocked"
+        },
+        {
+          "from": "blocked",
+          "action": "Return from settings",
+          "to": "setup"
+        },
+        {
+          "from": "recording",
+          "action": "Pause",
+          "to": "paused"
+        },
+        {
+          "from": "paused",
+          "action": "Resume",
+          "to": "recording"
+        },
+        {
+          "from": "paused",
+          "action": "Finish",
+          "to": "confirm"
+        },
+        {
+          "from": "confirm",
+          "action": "Cancel",
+          "to": "paused"
+        },
+        {
+          "from": "confirm",
+          "action": "Save online",
+          "to": "saved"
+        },
+        {
+          "from": "confirm",
+          "action": "Save offline",
+          "to": "offline"
+        },
+        {
+          "from": "offline",
+          "action": "Retry sync",
+          "to": "saved"
+        }
+      ]
+    },
+    {
+      "id": "search",
+      "title": "Search and discovery",
+      "reference_ids": [
+        "app-401626263-01",
+        "app-405075943-02",
+        "app-585027354-04"
+      ],
+      "evidence": "original-proposed-flow; screenshot references establish visual patterns only",
+      "initial": "search",
+      "states": [
+        {
+          "id": "search",
+          "title": "Search",
+          "message": "Enter a query or browse categories.",
+          "terminal": false
+        },
+        {
+          "id": "loading",
+          "title": "Searching",
+          "message": "Waiting for results.",
+          "terminal": false
+        },
+        {
+          "id": "results",
+          "title": "Results",
+          "message": "Choose a matching item.",
+          "terminal": false
+        },
+        {
+          "id": "empty",
+          "title": "No results",
+          "message": "Try another search.",
+          "terminal": false
+        },
+        {
+          "id": "error",
+          "title": "Search unavailable",
+          "message": "Retry or revise your query.",
+          "terminal": false
+        },
+        {
+          "id": "detail",
+          "title": "Result detail",
+          "message": "Review the selected result.",
+          "terminal": true
+        }
+      ],
+      "transitions": [
+        {
+          "from": "search",
+          "action": "Search now",
+          "to": "loading"
+        },
+        {
+          "from": "loading",
+          "action": "Results received",
+          "to": "results"
+        },
+        {
+          "from": "loading",
+          "action": "No matches",
+          "to": "empty"
+        },
+        {
+          "from": "loading",
+          "action": "Network error",
+          "to": "error"
+        },
+        {
+          "from": "empty",
+          "action": "Change query",
+          "to": "search"
+        },
+        {
+          "from": "error",
+          "action": "Retry",
+          "to": "loading"
+        },
+        {
+          "from": "results",
+          "action": "Open result",
+          "to": "detail"
+        },
+        {
+          "from": "results",
+          "action": "Change query",
+          "to": "search"
+        }
+      ]
+    },
+    {
+      "id": "editing",
+      "title": "Form editing and validation",
+      "reference_ids": [
+        "app-904237743-04",
+        "app-1232780281-06",
+        "store-1511601750-04"
+      ],
+      "evidence": "original-proposed-flow; screenshot references establish visual patterns only",
+      "initial": "edit",
+      "states": [
+        {
+          "id": "edit",
+          "title": "Edit details",
+          "message": "Review the fields before saving.",
+          "terminal": false
+        },
+        {
+          "id": "invalid",
+          "title": "Check your input",
+          "message": "Correct the invalid field.",
+          "terminal": false
+        },
+        {
+          "id": "discard",
+          "title": "Discard changes?",
+          "message": "Unsaved changes will be lost.",
+          "terminal": false
+        },
+        {
+          "id": "saving",
+          "title": "Saving",
+          "message": "Your changes are being saved.",
+          "terminal": false
+        },
+        {
+          "id": "failure",
+          "title": "Save failed",
+          "message": "Your draft remains available.",
+          "terminal": false
+        },
+        {
+          "id": "saved",
+          "title": "Changes saved",
+          "message": "Your edits are saved.",
+          "terminal": true
+        },
+        {
+          "id": "cancelled",
+          "title": "Editing cancelled",
+          "message": "No changes were saved.",
+          "terminal": true
+        }
+      ],
+      "transitions": [
+        {
+          "from": "edit",
+          "action": "Submit invalid",
+          "to": "invalid"
+        },
+        {
+          "from": "invalid",
+          "action": "Correct input",
+          "to": "edit"
+        },
+        {
+          "from": "edit",
+          "action": "Cancel",
+          "to": "discard"
+        },
+        {
+          "from": "discard",
+          "action": "Keep editing",
+          "to": "edit"
+        },
+        {
+          "from": "discard",
+          "action": "Discard",
+          "to": "cancelled"
+        },
+        {
+          "from": "edit",
+          "action": "Save",
+          "to": "saving"
+        },
+        {
+          "from": "saving",
+          "action": "Save succeeds",
+          "to": "saved"
+        },
+        {
+          "from": "saving",
+          "action": "Save fails",
+          "to": "failure"
+        },
+        {
+          "from": "failure",
+          "action": "Retry",
+          "to": "saving"
+        },
+        {
+          "from": "failure",
+          "action": "Keep editing",
+          "to": "edit"
+        }
+      ]
+    },
+    {
+      "id": "analytics",
+      "title": "Analytics and period selection",
+      "reference_ids": [
+        "app-1576857102-04",
+        "store-387771637-02",
+        "store-961390574-01"
+      ],
+      "evidence": "original-proposed-flow; screenshot references establish visual patterns only",
+      "initial": "overview",
+      "states": [
+        {
+          "id": "overview",
+          "title": "Analytics",
+          "message": "Review the current period.",
+          "terminal": false
+        },
+        {
+          "id": "loading",
+          "title": "Updating period",
+          "message": "Loading the selected range.",
+          "terminal": false
+        },
+        {
+          "id": "empty",
+          "title": "No activity",
+          "message": "There is no data for this period.",
+          "terminal": false
+        },
+        {
+          "id": "error",
+          "title": "Unable to load",
+          "message": "Retry the selected period.",
+          "terminal": false
+        },
+        {
+          "id": "detail",
+          "title": "Metric details",
+          "message": "Review the trend and unit.",
+          "terminal": true
+        }
+      ],
+      "transitions": [
+        {
+          "from": "overview",
+          "action": "Change period",
+          "to": "loading"
+        },
+        {
+          "from": "loading",
+          "action": "Data received",
+          "to": "overview"
+        },
+        {
+          "from": "loading",
+          "action": "No data",
+          "to": "empty"
+        },
+        {
+          "from": "loading",
+          "action": "Request failed",
+          "to": "error"
+        },
+        {
+          "from": "empty",
+          "action": "Choose period",
+          "to": "overview"
+        },
+        {
+          "from": "error",
+          "action": "Retry",
+          "to": "loading"
+        },
+        {
+          "from": "overview",
+          "action": "Open metric",
+          "to": "detail"
+        }
+      ]
+    },
+    {
+      "id": "booking",
+      "title": "Booking and confirmation",
+      "reference_ids": [
+        "store-368677368-02",
+        "store-368677368-05",
+        "app-375380948-06"
+      ],
+      "evidence": "original-proposed-flow; screenshot references establish visual patterns only",
+      "initial": "browse",
+      "states": [
+        {
+          "id": "browse",
+          "title": "Choose service",
+          "message": "Select an available service.",
+          "terminal": false
+        },
+        {
+          "id": "schedule",
+          "title": "Schedule",
+          "message": "Choose a date and time.",
+          "terminal": false
+        },
+        {
+          "id": "review",
+          "title": "Review booking",
+          "message": "Check details and price.",
+          "terminal": false
+        },
+        {
+          "id": "unavailable",
+          "title": "Slot unavailable",
+          "message": "Choose another time.",
+          "terminal": false
+        },
+        {
+          "id": "confirmed",
+          "title": "Booking confirmed",
+          "message": "Your reservation is confirmed.",
+          "terminal": true
+        }
+      ],
+      "transitions": [
+        {
+          "from": "browse",
+          "action": "Choose service",
+          "to": "schedule"
+        },
+        {
+          "from": "schedule",
+          "action": "Review",
+          "to": "review"
+        },
+        {
+          "from": "review",
+          "action": "Edit time",
+          "to": "schedule"
+        },
+        {
+          "from": "review",
+          "action": "Slot unavailable",
+          "to": "unavailable"
+        },
+        {
+          "from": "unavailable",
+          "action": "Choose another time",
+          "to": "schedule"
+        },
+        {
+          "from": "review",
+          "action": "Confirm booking",
+          "to": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "settings",
+      "title": "Settings and account preferences",
+      "reference_ids": [
+        "app-572688855-05",
+        "store-1511601750-03",
+        "app-585027354-06"
+      ],
+      "evidence": "original-proposed-flow; screenshot references establish visual patterns only",
+      "initial": "settings",
+      "states": [
+        {
+          "id": "settings",
+          "title": "Settings",
+          "message": "Review your preferences.",
+          "terminal": false
+        },
+        {
+          "id": "preference",
+          "title": "Change preference",
+          "message": "Choose a value.",
+          "terminal": false
+        },
+        {
+          "id": "confirm",
+          "title": "Apply change?",
+          "message": "Confirm the selected value.",
+          "terminal": false
+        },
+        {
+          "id": "failure",
+          "title": "Unable to save",
+          "message": "The previous value is retained.",
+          "terminal": false
+        },
+        {
+          "id": "applied",
+          "title": "Preference updated",
+          "message": "Your change is saved.",
+          "terminal": true
+        }
+      ],
+      "transitions": [
+        {
+          "from": "settings",
+          "action": "Open preference",
+          "to": "preference"
+        },
+        {
+          "from": "preference",
+          "action": "Cancel",
+          "to": "settings"
+        },
+        {
+          "from": "preference",
+          "action": "Apply",
+          "to": "confirm"
+        },
+        {
+          "from": "confirm",
+          "action": "Cancel",
+          "to": "preference"
+        },
+        {
+          "from": "confirm",
+          "action": "Save failed",
+          "to": "failure"
+        },
+        {
+          "from": "failure",
+          "action": "Try again",
+          "to": "preference"
+        },
+        {
+          "from": "confirm",
+          "action": "Confirm",
+          "to": "applied"
+        }
+      ]
+    },
+    {
+      "id": "media",
+      "title": "Media playback and interruption",
+      "reference_ids": [
+        "store-324684580-04",
+        "store-493145008-04",
+        "store-571800810-06"
+      ],
+      "evidence": "original-proposed-flow; screenshot references establish visual patterns only",
+      "initial": "browse",
+      "states": [
+        {
+          "id": "browse",
+          "title": "Browse media",
+          "message": "Choose something to play.",
+          "terminal": false
+        },
+        {
+          "id": "detail",
+          "title": "Media detail",
+          "message": "Review the content.",
+          "terminal": false
+        },
+        {
+          "id": "playing",
+          "title": "Playing",
+          "message": "Playback is active.",
+          "terminal": false
+        },
+        {
+          "id": "paused",
+          "title": "Paused",
+          "message": "Resume when ready.",
+          "terminal": false
+        },
+        {
+          "id": "offline",
+          "title": "Playback unavailable",
+          "message": "Check your connection.",
+          "terminal": false
+        },
+        {
+          "id": "done",
+          "title": "Playback ended",
+          "message": "Return to browsing.",
+          "terminal": true
+        }
+      ],
+      "transitions": [
+        {
+          "from": "browse",
+          "action": "Open media",
+          "to": "detail"
+        },
+        {
+          "from": "detail",
+          "action": "Play",
+          "to": "playing"
+        },
+        {
+          "from": "playing",
+          "action": "Pause",
+          "to": "paused"
+        },
+        {
+          "from": "playing",
+          "action": "Interrupted",
+          "to": "paused"
+        },
+        {
+          "from": "playing",
+          "action": "Connection lost",
+          "to": "offline"
+        },
+        {
+          "from": "offline",
+          "action": "Retry",
+          "to": "playing"
+        },
+        {
+          "from": "paused",
+          "action": "Resume",
+          "to": "playing"
+        },
+        {
+          "from": "paused",
+          "action": "Stop",
+          "to": "done"
+        },
+        {
+          "from": "playing",
+          "action": "Finish",
+          "to": "done"
+        }
+      ]
+    }
+  ]
+}
