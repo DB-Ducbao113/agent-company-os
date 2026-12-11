@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "pack_id": "agent-skills-security",
+  "pack_version": "0.1.0-local",
+  "git_branch": "packs/security",
+  "source_baseline": "f32d96450f27bbc00a0853ac49b1eeccf005075d",
+  "source_state": "working-tree-snapshot (includes uncommitted source files)",
+  "release_status": "LOCAL_UNRELEASED_NOT_GATE_APPROVED",
+  "canonical_orchestrator": "orchestrator-intake (in core only)",
+  "policy": "Import into compatible core; do not replace any Gate or root AGENTS.md",
+  "external_capabilities": [],
+  "skills": [
+    {
+      "id": "source-code-protection-specialist",
+      "path": "skills-it/skills/source-code-protection-specialist/SKILL.md",
+      "kind": "specialist",
+      "owner": "security-engineer",
+      "gate": "4",
+      "requires": [],
+      "trigger": "Protect proprietary source code, algorithms, research assets and design originals across Git repositories, developer endpoints, CI/CD, AI-agent tools and public software distributions. Use for source theft prevention, private repository and branch protection, secret scanning, staged-content/DLP checks, source-map or bundle exposure, compiled app reverse-engineering risk, signed release provenance, leakage incidents and copyright watermarks. Produces evidence-backed SEC-SOURCE controls and fail-closed publication gates without claiming browser-delivered code cannot be copied."
+    },
+    {
+      "id": "web-asset-security-specialist",
+      "path": "skills-it/skills/web-asset-security-specialist/SKILL.md",
+      "kind": "specialist",
+      "owner": "security-engineer",
+      "gate": "4",
+      "requires": [],
+      "trigger": "Design and review defensive security for websites, frontend builds, and assets, including edge and origin controls, sessions, APIs, storage, CDN caching, download authorization, browser headers, source maps, and protected media."
+    },
+    {
+      "id": "enterprise-skill-security",
+      "path": "skills-it/skills/enterprise-skill-security/SKILL.md",
+      "kind": "specialist",
+      "owner": "security-engineer",
+      "gate": "4",
+      "requires": [],
+      "trigger": "Perform security, provenance, licensing, supply-chain and prompt-injection review before importing or updating external AI coding skills, plugins, MCP servers, hooks or agent instructions. Use for official GitHub skill catalogs, enterprise skill onboarding, dependency installation, untrusted SKILL.md scripts, remote server trust, tool permissions, and staged upgrades with SHA-256 evidence."
+    }
+  ],
+  "files_sha256": {
+    "skills-it/skills/enterprise-skill-security/SKILL.md": "2784fa81a6147754c8df89effee8b38f18c63d4acbae5dc18a140ae813f8e19e",
+    "skills-it/skills/source-code-protection-specialist/SKILL.md": "bff71e9c326ff9ec3fa5fad0659e3b493c561636b9faa7e06cbf8019c8f1efa6",
+    "skills-it/skills/source-code-protection-specialist/examples/PUBLISH-CHECKLIST.md": "cd84f03859e06f06a1ee5b71e09dd83874e49e82a68b9c6df08235e0ac8e0879",
+    "skills-it/skills/source-code-protection-specialist/examples/github-source-protection.yml": "7fd4e8b35815f6e98a24432ce128a365c554aae881f5b9f447232d0f824b399e",
+    "skills-it/skills/source-code-protection-specialist/examples/policy.example.json": "62759f16e303094df73bfb56fc9effd92bf77a3f8d812ed42dc480b994e74688",
+    "skills-it/skills/source-code-protection-specialist/examples/review.example.json": "13d40ce3522352c4437bcc04caa2da7d06cb78bcc290a84ecbb3aa1c7b22c42a",
+    "skills-it/skills/source-code-protection-specialist/references/AGENT-EGRESS.md": "284a0f3934882460d2d03978a13c89f0159e60dbf4d653db85e59206feb7b1f8",
+    "skills-it/skills/source-code-protection-specialist/references/BUILD-PROVENANCE.md": "1615f48eee48ee8b0f320b06f878759824b5f36336b30b661a3ed777e329d3b9",
+    "skills-it/skills/source-code-protection-specialist/references/DELIVERY-PLATFORMS.md": "27c4ed8c478d10ea90c76fb8cffd4ad06da0735db013d7fc4b0602c5579693ff",
+    "skills-it/skills/source-code-protection-specialist/references/GIT-CI-ACCESS.md": "70e61e0a81cd37e1ff388014b55cbecce32ef7ada6ccd0e02b1555c374139ab2",
+    "skills-it/skills/source-code-protection-specialist/references/INCIDENT-RESPONSE.md": "6340df8cc3a2675e0253094fe63bb60058fe0044d6c6fdbef60706c8e7dbdade",
+    "skills-it/skills/source-code-protection-specialist/references/THREAT-MODEL.md": "0ce9c02bc16231bae2c9b3f88cdcd63745b83b093edd4bac270e094213a7826a",
+    "skills-it/skills/source-code-protection-specialist/scripts/install_hooks.py": "2259833a2769fb6e24328da3ecf64d52f3bafaaa8267ecabca5012f61129b4a2",
+    "skills-it/skills/source-code-protection-specialist/scripts/source_guard.py": "bb0df1005ddb70cb94fb014134eeb310075f464d591c964e93cd305fd88d0707",
+    "skills-it/skills/source-code-protection-specialist/tests/test_source_guard.py": "14a955ea4bf990b0c026f5f675d606f93c40d3c50a75e1378c8a1f14d9349276",
+    "skills-it/skills/web-asset-security-specialist/SKILL.md": "e7ed8ed5a6f92efc88f2e8f3821bad466584c6d6030d301398388bfcf790b268",
+    "skills-it/skills/web-asset-security-specialist/evals/evals.json": "2d5ee2057bea43135154f6dfa1e74f08fea8c06471c91167376011d72c742f53",
+    "skills-it/skills/web-asset-security-specialist/references/asset-delivery.md": "37989ad12c2acbc4627af9f3165daef4232246c0bca3920e0323f968e0b6cbe0",
+    "skills-it/skills/web-asset-security-specialist/references/infisical-secret-management.md": "bf06455ada60cf83d2b0e88908fc214e2c469f851064186fc6f7936b481faf10",
+    "skills-it/skills/web-asset-security-specialist/references/protected-asset-pipeline.md": "ae853227eb509538e53ff2f1fb2b19e7765134404c63caf4eacc8a7ed7957c8a",
+    "skills-it/skills/web-asset-security-specialist/references/web-defense-layers.md": "f8ef9bd1ee62eafd26d054f0738856356a6634312e166f01c0a2fe3541cc126e"
+  }
+}

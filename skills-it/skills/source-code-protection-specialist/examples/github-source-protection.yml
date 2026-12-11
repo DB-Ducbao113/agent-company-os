@@ -1,0 +1,38 @@
+# Example only — adapt workflow and action pins to the actual repository.
+# This CI job catches tracked issues only AFTER GitHub receives the commit.
+# It does not make a public source repository confidential.
+name: Source protection gate
+on:
+  pull_request:
+  push:
+permissions:
+  contents: read
+jobs:
+  source-protection:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # pinned v4 example
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # pinned v5 example
+        with:
+          python-version: '3.12'
+      - name: Private source must remain private
+        env:
+          REPOSITORY_PRIVATE: ${{ github.event.repository.private }}
+        run: |
+          if [ "$REPOSITORY_PRIVATE" != "true" ]; then
+            echo "::error::Confidential source in a public repository"
+            exit 1
+          fi
+      - name: Scan tracked source and secret indicators
+        run: |
+          python3 skills-it/skills/source-code-protection-specialist/scripts/source_guard.py \
+            --policy security/source-policy.json \
+            --repo . scan-tracked
+      - name: Guard negative tests
+        run: |
+          python3 -m unittest discover -s \
+            skills-it/skills/source-code-protection-specialist/tests -q
+# For PUBLIC_OPEN_SOURCE intentionally-public projects, use a distinct
+# audited license-aware policy. Do not blindly reuse PRIVATE restrictions.
+# Require server-enforced PR/ruleset checks separately; CI is not a
+# preventative server-side push policy for an already public repository.

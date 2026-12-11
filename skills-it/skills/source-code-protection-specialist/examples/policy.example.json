@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "project": "EXAMPLE-PRIVATE-SOURCE",
+  "exposure_mode": "PRIVATE",
+  "require_private_git_remote": true,
+  "git_blocked_archive_extensions": [
+    ".zip", ".tar", ".tar.gz", ".tgz", ".7z", ".rar",
+    ".apk", ".aab", ".ipa", ".jar"
+  ],
+  "confidential_sha256": [],
+  "protected_paths": [
+    ".env",
+    ".env.*",
+    "**/.env",
+    "**/.env.*",
+    "**/.ssh/**",
+    "**/*private*key*",
+    "**/*.pem",
+    "**/*.p12",
+    "**/*.pfx",
+    "**/*.keystore",
+    "**/*.jks",
+    "**/*.map",
+    "**/*.map.json",
+    "**/*.symbols",
+    "**/source-landmarks.json",
+    "private/**",
+    "research/raw/**",
+    "internal-preview/**"
+  ],
+  "public_artifact_allow": [
+    "**/*.html",
+    "**/*.css",
+    "**/*.js",
+    "**/*.png",
+    "**/*.jpg",
+    "**/*.jpeg",
+    "**/*.webp",
+    "**/*.svg",
+    "**/*.json",
+    "*.html",
+    "*.css",
+    "*.js",
+    "*.png",
+    "*.jpg",
+    "*.jpeg",
+    "*.webp",
+    "*.svg",
+    "*.json"
+  ],
+  "deny_content_patterns": [
+    "(?:/Users/|/home/|\\.worktrees/)",
+    "(?:lib/features/|backend/supabase/)",
+    "(?:sourcePrefix|source-landmarks\\.json)",
+    "(?:sourceMappingURL=)"
+  ],
+  "require_preview_notice": false,
+  "preview_notice_marker": "data-ip-watermark=",
+  "limits": {
+    "max_blob_bytes": 12582912,
+    "max_files": 5000,
+    "max_archive_entries": 1200,
+    "max_archive_uncompressed_bytes": 52428800,
+    "max_archive_ratio": 250
+  }
+}

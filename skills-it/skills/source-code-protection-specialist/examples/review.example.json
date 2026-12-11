@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "project": "EXAMPLE-PRIVATE-SOURCE",
+  "scope": "source confidentiality, private Git remote, redacted preview export",
+  "classification": "PRIVATE",
+  "remote": {
+    "provider": "GitHub",
+    "slug": "REPLACE/REPO",
+    "visibility": "UNVERIFIED",
+    "server_rulesets": "UNVERIFIED",
+    "secret_push_protection": "UNVERIFIED"
+  },
+  "controls": {
+    "SEC-SOURCE-01": {"status": "PENDING", "evidence": "", "owner": "security-engineer"},
+    "SEC-SOURCE-02": {"status": "PENDING", "evidence": "", "owner": "security-engineer"},
+    "SEC-SOURCE-03": {"status": "PENDING", "evidence": "", "owner": "security-engineer"},
+    "SEC-SOURCE-04": {"status": "PENDING", "evidence": "", "owner": "security-engineer"},
+    "SEC-SOURCE-05": {"status": "PENDING", "evidence": "", "owner": "security-engineer"},
+    "SEC-SOURCE-06": {"status": "PENDING", "evidence": "", "owner": "security-engineer"},
+    "SEC-SOURCE-07": {"status": "PENDING", "evidence": "", "owner": "security-engineer"}
+  },
+  "negative_tests": [
+    "staged-private-path",
+    "staged-secret-blob",
+    "public-unknown-remote",
+    "archive-private-content",
+    "archive-path-traversal",
+    "archive-bomb-size"
+  ],
+  "approval": {
+    "distribution_authorized": false,
+    "reviewer": "",
+    "scope": ""
+  },
+  "conclusion": "BLOCKED - this is a sample template, not an audit verdict"
+}
