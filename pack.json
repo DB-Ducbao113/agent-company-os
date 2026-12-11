@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "pack_id": "agent-skills-3d",
+  "pack_version": "0.1.0-local",
+  "git_branch": "packs/3d",
+  "source_baseline": "f32d96450f27bbc00a0853ac49b1eeccf005075d",
+  "source_state": "working-tree-snapshot (includes uncommitted source files)",
+  "release_status": "LOCAL_UNRELEASED_NOT_GATE_APPROVED",
+  "canonical_orchestrator": "orchestrator-intake (in core only)",
+  "policy": "Import into compatible core; do not replace any Gate or root AGENTS.md",
+  "external_capabilities": [
+    "direct-video"
+  ],
+  "skills": [
+    {
+      "id": "3d-reconstruction-specialist",
+      "path": "skills-it/skills/3d-reconstruction-specialist/SKILL.md",
+      "kind": "specialist",
+      "owner": "developer",
+      "gate": "5",
+      "requires": [],
+      "trigger": "Extract, build, and refine 3D models from GLB, glTF, source files, images, or WebGL. Use for reference images and livery, geometry, materials, lighting, cameras, and 3D motion with Three.js, Anime.js, or clip rigs."
+    },
+    {
+      "id": "3d-environment-artist",
+      "path": "skills-it/skills/3d-environment-artist/SKILL.md",
+      "kind": "specialist",
+      "owner": "developer",
+      "gate": "5",
+      "requires": [],
+      "trigger": "Create dimensioned, editable 3D rooms, interiors, buildings, exhibitions, garages and procedural environment scenes. Use for real-scale spatial layout, modular architecture, furniture/blocking, materials, lighting and camera-ready Blender scenes or glTF exports; preserve source dimensions, asset licenses and navigation clearance."
+    },
+    {
+      "id": "3d-cinematic-production",
+      "path": "skills-it/skills/3d-cinematic-production/SKILL.md",
+      "kind": "specialist",
+      "owner": "developer",
+      "gate": "5",
+      "requires": [],
+      "trigger": "Produce reproducible camera-animated 3D cinematic sequences, scene flythroughs, product reveal films and rendered video from editable Blender or supported Unreal scenes. Use for shot cameras, keyframes, lighting continuity, frame sequences, encoding, duration, resolution, frame pacing and final video render verification."
+    },
+    {
+      "id": "3d-character-artist",
+      "path": "skills-it/skills/3d-character-artist/SKILL.md",
+      "kind": "specialist",
+      "owner": "developer",
+      "gate": "5",
+      "requires": [],
+      "trigger": "Model and art-direct original editable 3D humanoids or creatures for games, product mascots, cinematics and virtual worlds. Use for character silhouette, proportion/anatomy references, face/eyes, hair and grooming, costumes and props, material/UV design, front-side-back turnaround views and verified model provenance; pair with 3d-character-rigger for skeleton, skin weights and facial movement."
+    },
+    {
+      "id": "3d-character-rigger",
+      "path": "skills-it/skills/3d-character-rigger/SKILL.md",
+      "kind": "specialist",
+      "owner": "developer",
+      "gate": "5",
+      "requires": [],
+      "trigger": "Rig and animate actual 3D characters using deforming armatures, joints, vertex-group skin weights, pose animation, facial shape keys and glTF skin/morph exports. Use for character gestures, walk/idle actions, facial blink, animation handoff and skeletal export/retarget feasibility; assess distortion at elbows/knees, weight normalization, action continuity and game/film runtime parity."
+    },
+    {
+      "id": "3d-scene-qa",
+      "path": "skills-it/skills/3d-scene-qa/SKILL.md",
+      "kind": "specialist",
+      "owner": "qa-tester",
+      "gate": "7",
+      "requires": [],
+      "trigger": "Independently evaluate 3D geometry and environment scenes, interactive models and rendered animations for scale, topology, materials, camera continuity, render correctness, glTF export parity, licensing, accessibility and device performance. Use for release-quality 3D room, product scene, flythrough or cinematic acceptance at QA Gate 7."
+    }
+  ],
+  "files_sha256": {
+    "skills-it/skills/3d-character-artist/SKILL.md": "9e15fc7bc5b5b12370923a591a777759326980cd1fcb1c59086a7f96e0da0889",
+    "skills-it/skills/3d-character-artist/scripts/build_nova.py": "53883d2064338c4a73aae165afc0618ffb0fc206e7111c3593098f82a9eb1cdf",
+    "skills-it/skills/3d-character-artist/scripts/package_nova_review.py": "5b5a1ba7a098f588aca3b56ec7993afbc6fe29fd62e34d96cac154690b1ad0ca",
+    "skills-it/skills/3d-character-artist/scripts/render_nova_review.py": "38b281cdace47b8abd0cad9b3678fa53009fe5710198ce133c72b9e4a4f39e55",
+    "skills-it/skills/3d-character-rigger/SKILL.md": "36cf089939b7357d95d840df30da3f01536a2caac6256154ca7c78bec8fe78dc",
+    "skills-it/skills/3d-character-rigger/scripts/animate_nova.py": "bc9f43150d9916152974adad99e975f60f229137b10093fde3d505f96c469560",
+    "skills-it/skills/3d-cinematic-production/SKILL.md": "f47ecd5bce2d02415af928ac0413824fe89b8de5efcfe861e9ee1ed7b61c39fe",
+    "skills-it/skills/3d-cinematic-production/references/shot-render-brief.md": "9043a40aa10dc532c01e3a65975b7c5f7fc03a0433b283d46c6b5a2420bc6293",
+    "skills-it/skills/3d-cinematic-production/scripts/encode_frames.py": "d9ff502cffe5604fb3f22d90a3ea224810b2293dc77d99563262502798fe27ee",
+    "skills-it/skills/3d-cinematic-production/scripts/encode_frames_macos.swift": "935c4c754cd19142e0e6aa04012e31d5dbd3d3b70604e5f6b9208452850fef1e",
+    "skills-it/skills/3d-cinematic-production/scripts/package_showroom_review.py": "92ccf9c0a887c4fd41bb04546b67fc09addb79e9c846be3b042b6767f9f82dee",
+    "skills-it/skills/3d-cinematic-production/scripts/render_camera.py": "3c783c5124242a02f654dd16a25d3fa8ce12d898d6f4c86680b790390e0c0422",
+    "skills-it/skills/3d-cinematic-production/scripts/render_showroom_review.py": "1b840ac9a91b37c3cdbda5ddf98fb760e4a2c3d3ecc187a535eb5a5b74ac62b0",
+    "skills-it/skills/3d-cinematic-production/scripts/verify_video_macos.swift": "8feb0a60fe12b56a85def5a8d9681199ddf518ec0a4dd771335e1be4d7049474",
+    "skills-it/skills/3d-environment-artist/SKILL.md": "c0465a9b9f1da3fb77879fa370f93e517dc2b2faa20f2a7767a3212c6235848c",
+    "skills-it/skills/3d-environment-artist/references/room-and-realtime-delivery.md": "88d4e6ac87f860161aef522577728c71045c9c75aa84e57118151773c1d4601b",
+    "skills-it/skills/3d-environment-artist/scripts/build_room.py": "255bcd7e2287d550d01f8da5e33964399f9c851d490b0d4a4a97f8a272b223f6",
+    "skills-it/skills/3d-environment-artist/scripts/build_showroom.py": "b9de06ee71432a00f8eaa5bd5f26582098c43518daf4ce9503b46cdd23bd6dad",
+    "skills-it/skills/3d-reconstruction-specialist/SKILL.md": "7012b40c4e159bcb0a67e2239219f1f402d99abb0951c8a84b5f9b88f7d92f56",
+    "skills-it/skills/3d-reconstruction-specialist/evals/evals.json": "88b5f734cf9278894ba64cb776f1a3617ee68ce991d71856197f741dabdf3db7",
+    "skills-it/skills/3d-reconstruction-specialist/references/forma-cad.md": "a7618c00aaddd2a312d1859f23083a3eb615a0d35f1b2e90cb92adb225e1a701",
+    "skills-it/skills/3d-reconstruction-specialist/references/image-references-and-livery.md": "9dcc6360f3261e1f7cb1601340fa0da890d88ae2e40057d1c9610a19006c6704",
+    "skills-it/skills/3d-reconstruction-specialist/references/surface-and-motion.md": "7db19eda9b7f8dcfe1f1f3337298478e8470c28543eb10bf63ac335d92159520",
+    "skills-it/skills/3d-reconstruction-specialist/references/three-animejs.md": "4fd725fe0c751f7e17899dca41d8b7f7b206e36bc2ba39c6f3f1ecabe7a9db27",
+    "skills-it/skills/3d-reconstruction-specialist/references/vehicle-models.md": "3da6c7161def5b33b3b417269f400c5a5ed6aeda0a1065e7949b50f1b82842f5",
+    "skills-it/skills/3d-reconstruction-specialist/references/web-to-model.md": "10aee79fbcf8bf610006d20670e6218a6deff5b42c7f66fca70cc55a0983fe68",
+    "skills-it/skills/3d-reconstruction-specialist/scripts/collect_image_references.py": "059b5a325a20862cd3748f0221cf1ce49ab46e98c2c1738772b4b9d39377d828",
+    "skills-it/skills/3d-reconstruction-specialist/scripts/inspect_gltf.py": "05f40cf93b90f1384dfefd70800ac98e16f69b8285103fc76276e0b79f034297",
+    "skills-it/skills/3d-scene-qa/SKILL.md": "f5f6c82a4b5894877fe9919be276f54b6e37535faa92e2d28361d7367e606581",
+    "skills-it/skills/3d-scene-qa/references/scenario-matrix.md": "843743cbda3d067d72391f4ff0c847d96f7ec0fa94c98fc2c657fe49e4b233cc",
+    "skills-it/skills/3d-scene-qa/scripts/audit_gallery.py": "1224e14f0d3b47881ea5823f24da7aaa308e8a577223f26a685471c5feb88ca3",
+    "skills-it/skills/3d-scene-qa/scripts/audit_nova.py": "1c9cbe3116939d0da0baeadbffe9dad696f3f4c30281103bdb8f18e60b90987f"
+  }
+}
