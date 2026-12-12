@@ -21,12 +21,14 @@
     }
   ],
   "files_sha256": {
-    "skills-it/skills/direct-video/SKILL.md": "fc824472100ee5d11c721a9f8921731a3033571e5dc3d9e10069cd791f50eb25",
-    "skills-it/skills/direct-video/evals/evals.json": "b11adf7b8fa40deca2f30066f10637590899fa9bedd8a705c0b3ffba508dc99b",
+    "skills-it/skills/direct-video/SKILL.md": "fc01ca1ef20c50925674ba8407e501b672d0db16574c2e71d9477da06f539672",
+    "skills-it/skills/direct-video/evals/evals.json": "0434ad10a8f188ec506eb3d305c3d93fd12156a0b472386fcb647477c8b4b665",
     "skills-it/skills/direct-video/references/continuity-contact.md": "4bdc16618ae4bd29aeeacd86496fafe859e07f1e9e5a1d36db3f67dbaf7ac040",
-    "skills-it/skills/direct-video/references/edit-review.md": "4dc2053c2bcfdfefbea67c7b8f4298d2ecd771f41a50d06646ca39135aeeeef3",
+    "skills-it/skills/direct-video/references/edit-review.md": "f48b16047cbc7873ded317f8e4de6aa17afa5e39ee08f7abbc4d1bc8fb2230d0",
+    "skills-it/skills/direct-video/references/illustrated-style-and-voice.md": "31b98c8cbaa03964c617c5669f1cb94bf9461941eee5c28b0cf242becde0ae20",
+    "skills-it/skills/direct-video/references/motion-sound-acceptance.md": "0adbac1c8acc4e3cdc088fe583f19dea885b11b01c757ce7b162b2bda84d84d6",
     "skills-it/skills/direct-video/references/shot-direction.md": "a60c761aacdc36b42ed44a8aea30045634f7bd991bbf3a0ae23ca002db56fd11",
-    "skills-it/skills/direct-video/references/shot-production.md": "9a293c319943a9916c22b27e32f2fb45527c6a4824c0d89b59de52c95049dc03",
+    "skills-it/skills/direct-video/references/shot-production.md": "c8dc9ae2b3f938ab5a2ecaf86ec8f59704f3835e5351d34f3a112653a67c6b88",
     "skills-it/skills/direct-video/scripts/review_frames.py": "4a19af19d70b3bae2abd691fd105f9e2fe489ee2a255e7a26f9156e5999166d8"
   }
 }

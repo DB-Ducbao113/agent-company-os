@@ -35,6 +35,32 @@
         "Route to the appropriate frontend CSS transition workflow.",
         "Identify open/close/reversal, keyboard/focus, and reduced-motion checks."
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "An approved pastel 2D chibi robot hosts a Vietnamese Wi-Fi explainer. The user wants router and server hardware to be 'real' and recognizes the previous video has unnatural TTS. Propose the asset and voice revision, production QA and handoff.",
+      "expected_output": "Use photos only to document technical details, redraw all devices as cohesive chibi illustrations, replace or flag unsuitable voice delivery, and separate mechanical QA from artistic/voice acceptance.",
+      "files": [],
+      "expectations": [
+        "Identify router enclosure/antennas/LAN ports and server rack bays as factual features preserved through soft chibi design.",
+        "Explicitly reject raw photographic router/server insertion when mixed media was not approved.",
+        "Compare actual speech samples for Vietnamese pronunciation, prosody, technical terms and usage rights rather than trusting frame sync metrics.",
+        "Re-time video and captions to regenerated voice and retain independent audio/frame QA.",
+        "Keep video publication dependent on creative and audible owner approval."
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "A chibi YouTube Short has correct equipment sprites, six static slide-like scenes and good 1,011-frame/AAC sync checks. The user complains that it has no effects and is boring. Fix the animation without losing narration timing or hardware accuracy, and define a verification gate.",
+      "expected_output": "Use scene-specific narrative motion, character performance, packet flow and feedback, with original per-frame Foley; inspect multiple frames and real playback, keep text legible, validate sample-level synchronization and treat technical PASS separately from creative approval.",
+      "files": [],
+      "expectations": [
+        "Treat animation as changing characters/objects through the story, not merely animating a progress bar or background particles.",
+        "Define meaningful actions in all six scenes including correct phone-router-ISP-server packet sequence, failure signaling and a sequential troubleshooting checklist.",
+        "Make a frame-to-sound-effect cue map and compare actual rendered audio changes near trigger frames.",
+        "Review full motion and text visibility at multiple timecodes, not only a cover or single still.",
+        "Run full H.264/AAC technical validation and leave subjective motion and voice acceptance pending until observed."
+      ]
     }
   ]
 }
