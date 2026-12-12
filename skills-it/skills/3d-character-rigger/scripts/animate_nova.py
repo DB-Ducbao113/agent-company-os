@@ -85,6 +85,15 @@ def animate(opts):
         arm=rig.pose.bones['forearm.R']
         arm.rotation_euler=tuple(degrees(v) for v in rot)
         arm.keyframe_insert(data_path='rotation_euler',frame=frame,group='forearm.R')
+    is_chibi=scene.get('character_style','').startswith('chibi-')
+    if is_chibi:
+        # Short-armed figures need a small wave next to the ear, not an adult
+        # salute bringing the enlarged mitten in front of the face.
+        for frame,rotation in ((42,(30,0,-180)),(49,(20,0,-170)),
+                               (53,(30,0,-180)),(59,(25,0,-175))):
+            arm=rig.pose.bones['forearm.R']
+            arm.rotation_euler=tuple(degrees(v) for v in rotation)
+            arm.keyframe_insert(data_path='rotation_euler',frame=frame,group='forearm.R')
     for frame, gesture in ((1,0),(19,0),(42,0),(49,24),
                            (53,-15),(59,18),(80,0),(96,0)):
         hand=rig.pose.bones['hand.R']
@@ -104,15 +113,21 @@ def animate(opts):
             morph.keyframe_insert(data_path='value',frame=t)
         expression.append(obj.name)
 
-    # A subtle moving camera for an original two-second preview.
+    # Camera travel is dimensioned for the actual rig variant. Do not reuse
+    # the human-sized travel radius for a 1.1 m chibi character.
     camera=bpy.data.objects.get('CAM_Action')
     if not camera or camera.type!='CAMERA':raise ValueError('Action camera missing')
-    camera_locs=((1,(1.82,-3.00,1.92)),(32,(1.23,-3.10,1.92)),
-                 (65,(.25,-3.24,1.88)),(96,(-.80,-3.12,1.91)))
+    if is_chibi:
+        camera_locs=((1,(1.22,-2.08,1.10)),(32,(.98,-2.15,1.10)),
+                     (65,(.24,-2.20,1.06)),(96,(-.80,-2.16,1.07)))
+        look_target=Vector((0,-.03,.55))
+    else:
+        camera_locs=((1,(1.82,-3.00,1.92)),(32,(1.23,-3.10,1.92)),
+                     (65,(.25,-3.24,1.88)),(96,(-.80,-3.12,1.91)))
+        look_target=Vector((0,-.05,1.12))
     for frame,pos in camera_locs:
         camera.location=pos
-        target=Vector((0,-.05,1.12))
-        camera.rotation_euler=(target-camera.location).to_track_quat('-Z','Y').to_euler()
+        camera.rotation_euler=(look_target-camera.location).to_track_quat('-Z','Y').to_euler()
         camera.keyframe_insert(data_path='location',frame=frame)
         camera.keyframe_insert(data_path='rotation_euler',frame=frame)
     scene.camera=camera
@@ -131,7 +146,10 @@ def animate(opts):
             elif obj.type=='MESH' and obj.name.startswith((
                 'BODY_','FACE_','HAIR_','CLOTH_','SUIT_','EQUIP_')):
                 obj.select_set(True);selections.append(obj.name)
-        if len(selections)<100:raise ValueError('Not enough skinned mesh objects selected')
+        min_exported=(26 if scene.get('character_style')=='chibi-sculpt'
+                      else 60 if is_chibi else 100)
+        if len(selections)<min_exported:
+            raise ValueError('Not enough skinned mesh objects selected')
         bpy.context.view_layer.objects.active=rig
         bpy.ops.export_scene.gltf(filepath=str(opts.glb),export_format='GLB',
                                   use_selection=True,export_animations=True,

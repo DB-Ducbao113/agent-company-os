@@ -65,6 +65,15 @@ to assert the removed cheek spheres, earpiece alignment to the ear center,
 angular right elbow, and Blink closed at frame 14 / reopened at 17 and 96.
 `--revision v3` continues to validate the archived original artifacts.
 
+For the softer chibi character alternatives, run
+[`scripts/audit_chibi.py`](scripts/audit_chibi.py) with `--style plush` or
+`--style collectible`. It validates the actual Blender-evaluated shape-key
+geometry (not potentially stale `mesh.vertices`), every weight group, the
+23-bone deforming armature, a non-occluding wave, reopened Blink, eight
+checksummed EEVEE views and the exported GLB skin/animation channels. The
+macOS H.264 decoder independently verifies an encoded movie. Passing this
+check does **not** grant visual art approval or establish mobile WebGL FPS.
+
 Use the existing `3d-reconstruction-specialist/scripts/inspect_gltf.py` for
 structural inventory when appropriate. For browser loading use Three.js
 `GLTFLoader` in the actual target application and the official Khronos glTF

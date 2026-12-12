@@ -64,6 +64,13 @@ simple FK wave/salute does **not** demonstrate a universal retargetable game
 locomotion set, dynamic hair/collision, correct root motion or IK foot locking.
 Treat it as a rigging capability baseline for owner review, not production.
 
+For `character_style=chibi-plush` or `chibi-collectible`, the same original
+23-bone deforming rig automatically uses a short action-camera path and a
+small wave beside the face. The human-scale salute would put a newly enlarged
+mitten across the face. The chibi gesture keeps the glTF `skins` and 10 Blink
+morph channels; QA tests actual hand position and elbow angle. This remains
+FK prototype motion, not production IK foot contact or mocap retargeting.
+
 ## Source manuals
 
 - [Blender rig skinning and weight-parent caveats](https://docs.blender.org/manual/en/5.0/animation/armatures/skinning/parenting.html)

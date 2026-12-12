@@ -68,12 +68,17 @@
     }
   ],
   "files_sha256": {
-    "skills-it/skills/3d-character-artist/SKILL.md": "9e15fc7bc5b5b12370923a591a777759326980cd1fcb1c59086a7f96e0da0889",
+    "skills-it/skills/3d-character-artist/SKILL.md": "b46cad338d06a53fe1ab28c2169fae6bc04429b01ff54904577d7353772fe038",
     "skills-it/skills/3d-character-artist/scripts/build_nova.py": "53883d2064338c4a73aae165afc0618ffb0fc206e7111c3593098f82a9eb1cdf",
+    "skills-it/skills/3d-character-artist/scripts/make_chibi_comparison.py": "072b58608d889f0f2f9a3fdf3028f7a30ff3cee88498c9ce8f3bbdebf6703caf",
+    "skills-it/skills/3d-character-artist/scripts/package_chibi_review.py": "21fcfa40ff837ca5c4023465089a1b4803e87a07f834a4f9adb221016f2ba58d",
     "skills-it/skills/3d-character-artist/scripts/package_nova_review.py": "5b5a1ba7a098f588aca3b56ec7993afbc6fe29fd62e34d96cac154690b1ad0ca",
+    "skills-it/skills/3d-character-artist/scripts/package_organic_review.py": "4b236530b47fcb34714f7cbc61404e9e0a67d7c7a9b41b7f9282b6750a6a08ba",
     "skills-it/skills/3d-character-artist/scripts/render_nova_review.py": "38b281cdace47b8abd0cad9b3678fa53009fe5710198ce133c72b9e4a4f39e55",
-    "skills-it/skills/3d-character-rigger/SKILL.md": "36cf089939b7357d95d840df30da3f01536a2caac6256154ca7c78bec8fe78dc",
-    "skills-it/skills/3d-character-rigger/scripts/animate_nova.py": "bc9f43150d9916152974adad99e975f60f229137b10093fde3d505f96c469560",
+    "skills-it/skills/3d-character-artist/scripts/sculpt_nova_chibi.py": "394db380a931172d6215dea67f4241fd6ad445a2a3fa066d1ad5eac5849a5ab2",
+    "skills-it/skills/3d-character-artist/scripts/stylize_nova_chibi.py": "71d41bf97faccea3f35e8c5c56668259d73c19906533c1c1bdbe29686b42c1e5",
+    "skills-it/skills/3d-character-rigger/SKILL.md": "6fff8052c5a7cc5b1c00e1fe090e90ab3361efe027c9c3afcb287fa9ad1a198f",
+    "skills-it/skills/3d-character-rigger/scripts/animate_nova.py": "8368e31b9ded2d0a92941db87ab614e6314f413c17fee7fc4332c2ff5cda0b32",
     "skills-it/skills/3d-cinematic-production/SKILL.md": "f47ecd5bce2d02415af928ac0413824fe89b8de5efcfe861e9ee1ed7b61c39fe",
     "skills-it/skills/3d-cinematic-production/references/shot-render-brief.md": "9043a40aa10dc532c01e3a65975b7c5f7fc03a0433b283d46c6b5a2420bc6293",
     "skills-it/skills/3d-cinematic-production/scripts/encode_frames.py": "d9ff502cffe5604fb3f22d90a3ea224810b2293dc77d99563262502798fe27ee",
@@ -96,9 +101,11 @@
     "skills-it/skills/3d-reconstruction-specialist/references/web-to-model.md": "10aee79fbcf8bf610006d20670e6218a6deff5b42c7f66fca70cc55a0983fe68",
     "skills-it/skills/3d-reconstruction-specialist/scripts/collect_image_references.py": "059b5a325a20862cd3748f0221cf1ce49ab46e98c2c1738772b4b9d39377d828",
     "skills-it/skills/3d-reconstruction-specialist/scripts/inspect_gltf.py": "05f40cf93b90f1384dfefd70800ac98e16f69b8285103fc76276e0b79f034297",
-    "skills-it/skills/3d-scene-qa/SKILL.md": "f5f6c82a4b5894877fe9919be276f54b6e37535faa92e2d28361d7367e606581",
+    "skills-it/skills/3d-scene-qa/SKILL.md": "f773e86d88f44f201c1c70467f873a5c9e6712a752617b36c20a61b049bfa5a5",
     "skills-it/skills/3d-scene-qa/references/scenario-matrix.md": "843743cbda3d067d72391f4ff0c847d96f7ec0fa94c98fc2c657fe49e4b233cc",
+    "skills-it/skills/3d-scene-qa/scripts/audit_chibi.py": "74c5f41f534aad526d50e4387a76d5ea9cb87b50c9fa0755ddd2416c2bf8f3d7",
     "skills-it/skills/3d-scene-qa/scripts/audit_gallery.py": "1224e14f0d3b47881ea5823f24da7aaa308e8a577223f26a685471c5feb88ca3",
-    "skills-it/skills/3d-scene-qa/scripts/audit_nova.py": "1c9cbe3116939d0da0baeadbffe9dad696f3f4c30281103bdb8f18e60b90987f"
+    "skills-it/skills/3d-scene-qa/scripts/audit_nova.py": "1c9cbe3116939d0da0baeadbffe9dad696f3f4c30281103bdb8f18e60b90987f",
+    "skills-it/skills/3d-scene-qa/scripts/audit_organic_sculpt.py": "ea3c8a1e5b3f2bd902f499cd7209a509211885f2d04732e959a8df634eadc1e3"
   }
 }
