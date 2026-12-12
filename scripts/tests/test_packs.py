@@ -36,6 +36,10 @@ class PackInstallTests(unittest.TestCase):
             "git", "fetch", "-q", "--no-tags", str(SOURCE),
             "refs/heads/packs/3d:refs/heads/packs/3d",
         ], cwd=self.root, check=True)
+        subprocess.run([
+            "git", "fetch", "-q", "--no-tags", str(SOURCE),
+            "refs/heads/packs/dev:refs/heads/packs/dev",
+        ], cwd=self.root, check=True)
         original = {
             key: getattr(packs, key)
             for key in ("ROOT", "CATALOG", "REGISTRY", "MARKETPLACE")
@@ -53,6 +57,18 @@ class PackInstallTests(unittest.TestCase):
         self.assertTrue((self.root / "skills-it/skills/3d-character-artist/SKILL.md").exists())
         self.assertEqual(packs.install("3d", offline=True), 0)
         self.assertEqual(len(json.loads(packs.REGISTRY.read_text())["skills"]), 25)
+
+    def test_dev_pack_installs_archify_under_architect_gate(self):
+        self.assertEqual(packs.install("dev", offline=True), 0)
+        registry = json.loads(packs.REGISTRY.read_text())
+        skills = {item["id"]: item for item in registry["skills"]}
+        self.assertEqual(len(skills), 22)
+        self.assertEqual(skills["archify"]["owner"], "solution-architect")
+        self.assertEqual(skills["archify"]["gate"], "2")
+        self.assertTrue((self.root / "skills-it/skills/archify/SKILL.md").is_file())
+        self.assertTrue((self.root / "skills-it/skills/archify/scripts/bootstrap_archify.py").is_file())
+        self.assertEqual(packs.install("dev", offline=True), 0)
+        self.assertEqual(len(json.loads(packs.REGISTRY.read_text())["skills"]), 22)
 
     def test_pack_never_overwrites_different_existing_file(self):
         target = self.root / "skills-it/skills/3d-scene-qa/SKILL.md"

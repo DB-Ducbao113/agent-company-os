@@ -30,7 +30,7 @@ The installer fetches the pinned branch, checks every file against its SHA-256 m
 
 | Branch | Scope | Skills |
 | --- | --- | ---: |
-| [`packs/dev`](https://github.com/DB-Ducbao113/agent-company-os/tree/packs/dev) | Codebase navigation, developer integrations | 2 |
+| [`packs/dev`](https://github.com/DB-Ducbao113/agent-company-os/tree/packs/dev) | Graphify codebase graph, Archify diagrams and developer integrations | 3 |
 | [`packs/3d`](https://github.com/DB-Ducbao113/agent-company-os/tree/packs/3d) | Characters, chibi, environments, rigging, cinematics, 3D QA | 6 |
 | [`packs/design-media`](https://github.com/DB-Ducbao113/agent-company-os/tree/packs/design-media) | Video scripts, storyboards, animation direction, voice and edit review | 1 |
 | [`packs/web`](https://github.com/DB-Ducbao113/agent-company-os/tree/packs/web) | Web, frontend, performance, accessibility | 9 |
@@ -41,7 +41,9 @@ The installer fetches the pinned branch, checks every file against its SHA-256 m
 | [`packs/ai-research`](https://github.com/DB-Ducbao113/agent-company-os/tree/packs/ai-research) | Scientific verification and AI engineering | 10 |
 | [`packs/hackathon`](https://github.com/DB-Ducbao113/agent-company-os/tree/packs/hackathon) | Time-limited challenge delivery | 1 |
 
-**48 domain specialists** are distributed across these branches. Every skill has exactly one domain owner. The `packs/CATALOG.json` file pins the reviewed commits. Pack branches are source distributions, not independent Agent Company OS applications.
+**49 domain specialists** are distributed across these branches. Every skill has exactly one domain owner. The `packs/CATALOG.json` file pins the reviewed commits. Pack branches are source distributions, not independent Agent Company OS applications.
+
+Archify is available through `python3 scripts/packs.py install dev`. Its rendering CLI is a separate pinned Apache-2.0 upstream runtime; read the installed `skills-it/skills/archify/SKILL.md` for the verified bootstrap procedure and Node.js prerequisites.
 
 ## Core responsibilities
 

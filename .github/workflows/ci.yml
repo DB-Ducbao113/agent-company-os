@@ -13,8 +13,31 @@ jobs:
         with:
           python-version: '3.12'
       - name: Fetch published pack test fixture
-        run: git fetch --no-tags origin refs/heads/packs/3d:refs/heads/packs/3d
+        run: git fetch --no-tags origin refs/heads/packs/3d:refs/heads/packs/3d refs/heads/packs/dev:refs/heads/packs/dev
       - run: python scripts/validate-repo.py
       - run: python scripts/validate-skill-registry.py
       - run: python scripts/validate-core-links.py
       - run: python -m unittest discover -s scripts/tests -v
+  archify-runtime-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned development skills
+        run: python scripts/packs.py install dev
+      - name: Verify pinned upstream Archify source
+        run: python skills-it/skills/archify/scripts/bootstrap_archify.py --destination "$RUNNER_TEMP/archify-src"
+      - name: Verify Archify CLI and schema execution
+        env:
+          ARCHIFY_UPDATE_CHECK_DISABLED: '1'
+          ARCHIFY_UPDATE_NOTICE_DISABLED: '1'
+        run: |
+          node "$RUNNER_TEMP/archify-src/archify/bin/archify.mjs" guide "API gateway and database architecture" --json > "$RUNNER_TEMP/archify-guide.json"
+          node "$RUNNER_TEMP/archify-src/archify/bin/archify.mjs" validate architecture "$RUNNER_TEMP/archify-src/archify/examples/web-app.architecture.json" --quality showcase --json > "$RUNNER_TEMP/archify-validate.json"

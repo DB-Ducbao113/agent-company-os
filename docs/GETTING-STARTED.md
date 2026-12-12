@@ -28,6 +28,16 @@ python3 scripts/validate-skill-registry.py
 
 For a 3D cinematic sequence, install `3d`. For video scripts, sound and illustrated narration, install `design-media` as well. For a web product, select `web`, and add `security` only if its specific expertise is needed. The pack manager verifies the exact commit in `packs/CATALOG.json` and checks each file's SHA-256 before copying it.
 
+For a source-backed interactive architecture map, install `dev`:
+
+```bash
+python3 scripts/packs.py install dev
+python3 scripts/validate-skill-registry.py
+python3 skills-it/skills/archify/scripts/bootstrap_archify.py --destination /absolute/cache/archify
+```
+
+`graphify-codebase` provides a persistent symbol/dependency graph. `archify` authors interactive diagrams and architecture explanations. Archify's renderer requires Node.js 18+ and an upstream source checkout. The bootstrap pins and checks the source before use; it does not automatically install Node or execute downloaded code. See `skills-it/skills/archify/references/upstream.md` after installing `dev`.
+
 **Install location:** `skills-it/skills/<skill-id>/SKILL.md`. The active registry and local plugin skill list are updated to include the installed skill. Newly installed skills require your host to reload or re-discover them. Running the command does not automatically install or activate tools in a separate ChatGPT or Claude account.
 
 **Uncommitted files:** local pack installation modifies the registry and plugin configuration. Keep installed domain sources out of a clean core commit. For shared deployments, create a dedicated checkout for the desired pack combination.

@@ -71,11 +71,12 @@
     {
       "name": "dev",
       "branch": "packs/dev",
-      "commit": "49849dc7273900af25f8771a7ce0916a79d8536d",
-      "purpose": "Developer tools and integrations",
+      "commit": "27f70dae158060b83e1209ebe0ff904c63148e00",
+      "purpose": "Codebase knowledge graphs, interactive Archify diagrams and developer integrations",
       "skills": [
         "graphify-codebase",
-        "meta-developer-platform"
+        "meta-developer-platform",
+        "archify"
       ]
     },
     {
