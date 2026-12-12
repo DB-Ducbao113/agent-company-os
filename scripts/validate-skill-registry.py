@@ -107,7 +107,10 @@ def validate(root, registry, marketplace):
     by_id = {x["id"]: x for x in entries}
     for name, dependencies in REQUIRED_EDGES.items():
         if name not in by_id:
-            errors.append(f"missing mandatory capability: {name}")
+            # Domain packs are installed on demand. The scientific group is
+            # optional, but the nine built-in Spec Kit commands remain core.
+            if name.startswith("speckit-"):
+                errors.append(f"missing mandatory capability: {name}")
         elif not dependencies.issubset(by_id[name]["requires"]):
             errors.append(f"missing mandatory dependency: {name}")
     if {x["id"] for x in entries if x["kind"] == "core"} != set(CORE):

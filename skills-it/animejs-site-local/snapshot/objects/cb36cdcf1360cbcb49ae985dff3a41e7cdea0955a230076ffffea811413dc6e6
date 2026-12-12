@@ -1,1 +1,0 @@
-function n(r,e){return new Intl.NumberFormat("en",{style:"currency",currency:e,...Number.isInteger(r)?{maximumFractionDigits:0}:{}}).format(r)}export{n as a};

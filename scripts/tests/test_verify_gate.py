@@ -183,11 +183,23 @@ Additional checks:
         content = self.content().replace("None.", "None.\n[ACCEPTED GAP] Missing test.")
         self.assert_rejected(content, "[ACCEPTED GAP] cannot authorize technical PASS")
 
-    def test_legitimate_existing_security_report(self):
-        report = ROOT / "tasks/2026-03-16-skills-it-integration/04-security.md"
-        result = subprocess.run([sys.executable, str(SCRIPT), str(report), "--gate", "security-engineer"],
-                                cwd=ROOT, capture_output=True, text=True, encoding="utf-8",
-                                env=dict(os.environ, PYTHONIOENCODING="utf-8"))
+    def test_real_security_gate_checklist_with_self_contained_evidence(self):
+        gate = json.loads((ROOT / "workflow/gate-checklists.json").read_text())["gates"]["security-engineer"]
+        self.checklist.write_text(json.dumps({"gates": {"security-engineer": gate}}), encoding="utf-8")
+        items = gate["required"]
+        cases = [f"TC-SEC-{n:02d}" for n in range(1, len(items) + 1)]
+        content = (
+            "# Security gate example\n\n## 3. Verification results\n"
+            f"Gate test cases: Total: {len(cases)} · PASS: {len(cases)} · FAIL: 0 · BLOCKED: 0\n\n"
+            "| ID | Result | Evidence |\n|---|---|---|\n"
+            + "".join(f"| {case} | PASS | evidence.txt |\n" for case in cases)
+            + "\n## 4. Coverage matrix\n\n"
+            "| Mandatory item | Test case(s) | Evidence | Result |\n|---|---|---|---|\n"
+            + "".join(f"| {item['label']} | {case} | evidence.txt | PASS |\n"
+                      for item, case in zip(items, cases))
+            + "\n## 5. Not tested / not covered\nNone.\n"
+        )
+        result = self.run_report(content, gate="security-engineer")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
 

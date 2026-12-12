@@ -9,7 +9,7 @@
   },
   "plugins": [
     {
-      "description": "Unified Agent Company OS: core roles, domain specialists and Spec Kit tools under one workflow.",
+      "description": "Core orchestration: ten roles and nine Spec Kit tools. Optional specialists install from packs/* branches.",
       "name": "agent-company-os",
       "skills": [
         "./skills/business-analyst",
@@ -30,28 +30,7 @@
         "./skills-it/.github/skills/speckit-implement",
         "./skills-it/.github/skills/speckit-plan",
         "./skills-it/.github/skills/speckit-specify",
-        "./skills-it/.github/skills/speckit-tasks",
-        "./skills-it/skills/3d-reconstruction-specialist",
-        "./skills-it/skills/backend-developer",
-        "./skills-it/skills/backend-system-design",
-        "./skills-it/skills/direct-video",
-        "./skills-it/skills/flutter-developer",
-        "./skills-it/skills/frontend-developer",
-        "./skills-it/skills/frontend-reconstruction-specialist",
-        "./skills-it/skills/mobile-accessibility-auditor",
-        "./skills-it/skills/mobile-incident-responder",
-        "./skills-it/skills/mobile-performance-engineer",
-        "./skills-it/skills/mobile-qa-engineer",
-        "./skills-it/skills/mobile-test-automation-engineer",
-        "./skills-it/skills/scientific-algorithm-engineer",
-        "./skills-it/skills/scientific-literature-researcher",
-        "./skills-it/skills/scientific-method-reviewer",
-        "./skills-it/skills/scientific-model-validator",
-        "./skills-it/skills/web-accessibility-auditor",
-        "./skills-it/skills/web-asset-security-specialist",
-        "./skills-it/skills/web-incident-responder",
-        "./skills-it/skills/web-performance-engineer",
-        "./skills-it/skills/web-test-automation-engineer"
+        "./skills-it/.github/skills/speckit-tasks"
       ],
       "source": "./",
       "strict": false,

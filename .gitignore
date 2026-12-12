@@ -7,3 +7,5 @@ dist/chatgpt-skills/
 # Python verification caches
 __pycache__/
 *.py[cod]
+# Domain packs are optional local installations, not main-branch sources.
+skills-it/skills/

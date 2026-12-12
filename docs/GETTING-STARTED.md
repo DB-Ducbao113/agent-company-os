@@ -1,0 +1,65 @@
+# Getting started with Agent Company OS
+
+## 1. Install the core
+
+```bash
+git clone https://github.com/DB-Ducbao113/agent-company-os.git
+cd agent-company-os
+python3 scripts/validate-skill-registry.py
+```
+
+This installs no specialist pack by default. The core includes ten role skills and the nine Spec Kit command skills.
+
+## 2. Start a task
+
+In your coding agent, use:
+
+> Read `AGENTS.md`, then `skills/orchestrator-intake/SKILL.md`. Review the actual project and route my task through only the required gates. Preserve uncommitted work. My request: improve the settings screen without modifying authentication.
+
+The Orchestrator loads additional core roles when the task requires them. Keep the target project's own source and evidence separate from this framework repository.
+
+## 3. Select a pack
+
+```bash
+python3 scripts/packs.py list
+python3 scripts/packs.py install web
+python3 scripts/validate-skill-registry.py
+```
+
+For a 3D cinematic sequence, install `3d`. For video scripts, sound and illustrated narration, install `design-media` as well. For a web product, select `web`, and add `security` only if its specific expertise is needed. The pack manager verifies the exact commit in `packs/CATALOG.json` and checks each file's SHA-256 before copying it.
+
+**Install location:** `skills-it/skills/<skill-id>/SKILL.md`. The active registry and local plugin skill list are updated to include the installed skill. Newly installed skills require your host to reload or re-discover them. Running the command does not automatically install or activate tools in a separate ChatGPT or Claude account.
+
+**Uncommitted files:** local pack installation modifies the registry and plugin configuration. Keep installed domain sources out of a clean core commit. For shared deployments, create a dedicated checkout for the desired pack combination.
+
+**Conflicts:** the installer refuses files that differ from the pinned published source. It does not reset or silently overwrite them. When upstream branch commits change, the catalog pin must first be reviewed and updated in a core version.
+
+## 4. Use as a Claude Code plugin
+
+From Claude Code:
+
+```text
+/plugin marketplace add DB-Ducbao113/agent-company-os
+/plugin install agent-company-os@agent-company-os
+```
+
+This installs the core plugin published on `main`. Optional pack specialists require separate installation and host re-discovery. The GitHub skill branches are source snapshots, so using them requires a compatible core workflow.
+
+## 5. Verify a task
+
+Use the actual gates the Orchestrator selected. The repository includes validators for specs, gate reports, worker evidence and skill metadata:
+
+```bash
+python3 scripts/validate-repo.py
+python3 scripts/validate-skill-registry.py
+python3 scripts/verify-spec.py --help
+python3 scripts/verify-gate.py --help
+```
+
+A correct file structure does not substitute for independent functional, visual, security and integration tests of the actual application. Approval for a design decision does not certify the associated implementation.
+
+## 6. Maintain or contribute
+
+Develop new domain skill content in its own `packs/<domain>` branch. The branches are separate source histories and must **not** be merged directly into the core. Include `SKILL.md`, optional references/tests and the refreshed `pack.json`. Review, pin and validate the new branch revision in `packs/CATALOG.json`. Only core orchestration, shared policy, templates, and installation logic belong on `main`.
+
+Run the repository checks before proposing changes and retain exact file and commit evidence.

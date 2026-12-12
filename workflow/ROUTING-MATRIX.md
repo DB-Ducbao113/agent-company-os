@@ -44,7 +44,7 @@
 ## Web and mobile domain specialists
 
 For performance, incidents, accessibility, and test automation, use the
-[web/mobile specialist routing table](../skills-it/docs/workflow/WEB-MOBILE-SPECIALISTS.md).
+installed specialist IDs from the [domain pack catalog](../packs/CATALOG.json).
 These roles supplement the selected development, QA, security, and release owners.
 Choose browser versus Android/iOS application scope from repository evidence;
 route both only when both are affected. Each specialist attaches evidence to the

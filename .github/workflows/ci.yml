@@ -1,17 +1,20 @@
-name: Validate integrated skills
+name: Validate Agent Company OS core
 on:
   push:
   pull_request:
 jobs:
-  validate:
+  core:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Fetch published pack test fixture
+        run: git fetch --no-tags origin refs/heads/packs/3d:refs/heads/packs/3d
       - run: python scripts/validate-repo.py
-      - run: python scripts/validate-integration.py
       - run: python scripts/validate-skill-registry.py
+      - run: python scripts/validate-core-links.py
       - run: python -m unittest discover -s scripts/tests -v
-      - run: python scripts/build-chatgpt-packages.py

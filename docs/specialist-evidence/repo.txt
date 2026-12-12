@@ -1,4 +1,0 @@
-  OK   10 skills valid at version 3.6.4.
-  OK   gate-checklists.json covers every skill.
-  OK   English policy satisfied for canonical OS and all imported skill packages.
-VALIDATE-REPO: PASS — structure, versions, checklists and language all consistent.

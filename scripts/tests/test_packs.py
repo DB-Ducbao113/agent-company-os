@@ -1,0 +1,76 @@
+"""Pinned specialist packs: real Git objects, integrity and safe registration."""
+import importlib.util
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+import unittest
+
+
+SOURCE = Path(__file__).resolve().parents[2]
+SPEC = importlib.util.spec_from_file_location("pack_manager", SOURCE / "scripts/packs.py")
+packs = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(packs)
+
+
+class PackInstallTests(unittest.TestCase):
+    def setUp(self):
+        scratch = tempfile.TemporaryDirectory(prefix="aco-pack-install-")
+        self.addCleanup(scratch.cleanup)
+        self.root = Path(scratch.name)
+        for path in (
+            "skills", "skills-it/.github/skills", ".claude-plugin",
+            "skills-index", "packs",
+        ):
+            shutil.copytree(SOURCE / path, self.root / path)
+        for path in (
+            "workflow/MASTER-WORKFLOW.md", "workflow/UNIFIED-SKILLS.md",
+            "scripts/validate-skill-registry.py",
+        ):
+            target = self.root / path
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(SOURCE / path, target)
+        subprocess.run(["git", "init", "-q", str(self.root)], check=True)
+        subprocess.run([
+            "git", "fetch", "-q", "--no-tags", str(SOURCE),
+            "refs/heads/packs/3d:refs/heads/packs/3d",
+        ], cwd=self.root, check=True)
+        original = {
+            key: getattr(packs, key)
+            for key in ("ROOT", "CATALOG", "REGISTRY", "MARKETPLACE")
+        }
+        self.addCleanup(lambda: [setattr(packs, key, value) for key, value in original.items()])
+        packs.ROOT = self.root
+        packs.CATALOG = self.root / "packs/CATALOG.json"
+        packs.REGISTRY = self.root / "skills-index/SKILL-REGISTRY.json"
+        packs.MARKETPLACE = self.root / ".claude-plugin/marketplace.json"
+
+    def test_pack_3d_install_is_verified_and_registered(self):
+        self.assertEqual(packs.install("3d", offline=True), 0)
+        current = json.loads(packs.REGISTRY.read_text())
+        self.assertEqual(len(current["skills"]), 25)
+        self.assertTrue((self.root / "skills-it/skills/3d-character-artist/SKILL.md").exists())
+        self.assertEqual(packs.install("3d", offline=True), 0)
+        self.assertEqual(len(json.loads(packs.REGISTRY.read_text())["skills"]), 25)
+
+    def test_pack_never_overwrites_different_existing_file(self):
+        target = self.root / "skills-it/skills/3d-scene-qa/SKILL.md"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text("local work in progress\n")
+        before = packs.REGISTRY.read_bytes()
+        with self.assertRaisesRegex(packs.PackError, "refusing overwrite"):
+            packs.install("3d", offline=True)
+        self.assertEqual(before, packs.REGISTRY.read_bytes())
+        self.assertEqual(target.read_text(), "local work in progress\n")
+
+    def test_wrong_catalog_revision_is_rejected(self):
+        catalog = json.loads(packs.CATALOG.read_text())
+        next(item for item in catalog["packs"] if item["name"] == "3d")["commit"] = "0" * 40
+        packs.CATALOG.write_text(json.dumps(catalog))
+        with self.assertRaisesRegex(packs.PackError, "does not match its catalog pin"):
+            packs.install("3d", offline=True)
+
+
+if __name__ == "__main__":
+    unittest.main()

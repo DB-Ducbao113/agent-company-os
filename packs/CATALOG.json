@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "repository": "DB-Ducbao113/agent-company-os",
+  "packs": [
+    {
+      "name": "3d",
+      "branch": "packs/3d",
+      "commit": "a98fa378021c58d603f1902f832e61b124d58322",
+      "purpose": "3D characters, chibi, modeling, animation, scene QA",
+      "skills": [
+        "3d-reconstruction-specialist",
+        "3d-environment-artist",
+        "3d-cinematic-production",
+        "3d-character-artist",
+        "3d-character-rigger",
+        "3d-scene-qa"
+      ]
+    },
+    {
+      "name": "ai-research",
+      "branch": "packs/ai-research",
+      "commit": "d0b4881520bc3969100752e7147b118f49fb1d24",
+      "purpose": "Scientific validation and AI engineering",
+      "skills": [
+        "scientific-algorithm-engineer",
+        "scientific-literature-researcher",
+        "scientific-method-reviewer",
+        "scientific-model-validator",
+        "academic-publication-standard",
+        "agent-runtime-architecture",
+        "ai-agent-evaluation",
+        "gemini-model-development",
+        "claude-model-development",
+        "openai-platform-development"
+      ]
+    },
+    {
+      "name": "backend-data",
+      "branch": "packs/backend-data",
+      "commit": "03fa2e555f385375bec3b6b41880eab726170fca",
+      "purpose": "Backend, APIs and data",
+      "skills": [
+        "backend-developer",
+        "backend-system-design",
+        "database-engineer",
+        "stripe-payments-integration"
+      ]
+    },
+    {
+      "name": "cloud",
+      "branch": "packs/cloud",
+      "commit": "47676ba93f02a489418cd1e11258d79eabb6bc13",
+      "purpose": "Cloud platforms and SRE",
+      "skills": [
+        "google-cloud-engineering",
+        "microsoft-azure-engineering",
+        "aws-platform-engineering",
+        "cloudflare-edge-engineering",
+        "site-reliability-engineer"
+      ]
+    },
+    {
+      "name": "design-media",
+      "branch": "packs/design-media",
+      "commit": "1f8923759f48bcafdc80f7f002f283e652682ce5",
+      "purpose": "Video scripting, storyboarding, direction and sound",
+      "skills": [
+        "direct-video"
+      ]
+    },
+    {
+      "name": "dev",
+      "branch": "packs/dev",
+      "commit": "49849dc7273900af25f8771a7ce0916a79d8536d",
+      "purpose": "Developer tools and integrations",
+      "skills": [
+        "graphify-codebase",
+        "meta-developer-platform"
+      ]
+    },
+    {
+      "name": "hackathon",
+      "branch": "packs/hackathon",
+      "commit": "f8bb3e08dba5ef466d6275fe448a3e42b8cf510c",
+      "purpose": "Hackathon delivery",
+      "skills": [
+        "hackathon-delivery"
+      ]
+    },
+    {
+      "name": "mobile",
+      "branch": "packs/mobile",
+      "commit": "2b5e9136ca0d77f15f2f030de13db48dfbd1bb28",
+      "purpose": "Mobile, Flutter and iOS",
+      "skills": [
+        "flutter-developer",
+        "ios-mobile-design",
+        "mobile-accessibility-auditor",
+        "mobile-incident-responder",
+        "mobile-performance-engineer",
+        "mobile-qa-engineer",
+        "mobile-test-automation-engineer"
+      ]
+    },
+    {
+      "name": "security",
+      "branch": "packs/security",
+      "commit": "7f5ad975ba5680a88426c528a4e41c1ae2a5807c",
+      "purpose": "Source and application security",
+      "skills": [
+        "source-code-protection-specialist",
+        "web-asset-security-specialist",
+        "enterprise-skill-security"
+      ]
+    },
+    {
+      "name": "web",
+      "branch": "packs/web",
+      "commit": "bafc5640f0d651ca37a789781cb8c01b40daf978",
+      "purpose": "Frontend and web quality",
+      "skills": [
+        "frontend-developer",
+        "frontend-reconstruction-specialist",
+        "react-production-engineering",
+        "web-accessibility-auditor",
+        "web-performance-engineer",
+        "web-incident-responder",
+        "web-test-automation-engineer",
+        "stitch-design-integration",
+        "docusaurus-documentation"
+      ]
+    }
+  ]
+}
