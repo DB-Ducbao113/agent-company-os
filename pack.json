@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "pack_id": "agent-skills-dev",
+  "pack_version": "0.1.0-local",
+  "git_branch": "packs/dev",
+  "source_baseline": "f32d96450f27bbc00a0853ac49b1eeccf005075d",
+  "source_state": "working-tree-snapshot (includes uncommitted source files)",
+  "release_status": "LOCAL_UNRELEASED_NOT_GATE_APPROVED",
+  "canonical_orchestrator": "orchestrator-intake (in core only)",
+  "policy": "Import into compatible core; do not replace any Gate or root AGENTS.md",
+  "external_capabilities": [],
+  "skills": [
+    {
+      "id": "graphify-codebase",
+      "path": "skills-it/skills/graphify-codebase/SKILL.md",
+      "kind": "specialist",
+      "owner": "solution-architect",
+      "gate": "2",
+      "requires": [],
+      "trigger": "Build and query a local, persistent code knowledge graph so agents can find symbols, imports, callers, dependency paths, subsystem boundaries, and change impact without scanning the entire repository. Use for onboarding, code navigation, architecture inspection, refactoring, debugging, and impact analysis in an existing codebase."
+    },
+    {
+      "id": "meta-developer-platform",
+      "path": "skills-it/skills/meta-developer-platform/SKILL.md",
+      "kind": "specialist",
+      "owner": "integration-engineer",
+      "gate": "6",
+      "requires": [],
+      "trigger": "Integrate, verify and troubleshoot Meta developer APIs including WhatsApp Business Platform, Facebook/Instagram Graph API, Messenger, app review, webhook delivery, token scopes and rate limits. Use for actual Meta-connected applications, account/API permissions and integration defects, following Meta's official agentic tools without assuming authenticated access."
+    }
+  ],
+  "files_sha256": {
+    "skills-it/skills/graphify-codebase/SKILL.md": "89d908723a5e891f7a54f977aeaca519d7004f00df9b23f7d00019d07c1bea42",
+    "skills-it/skills/meta-developer-platform/SKILL.md": "ac714dbba5a2b646df3c83797b346224acc3a0f0e1ebe904f653b66645cd63cd"
+  }
+}
