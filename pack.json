@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "pack_id": "agent-skills-hackathon",
+  "pack_version": "0.1.0-local",
+  "git_branch": "packs/hackathon",
+  "source_baseline": "f32d96450f27bbc00a0853ac49b1eeccf005075d",
+  "source_state": "working-tree-snapshot (includes uncommitted source files)",
+  "release_status": "SOURCE_ONLY_NOT_GATE_APPROVED",
+  "canonical_orchestrator": "orchestrator-intake (in core only)",
+  "policy": "Import into compatible core; do not replace any Gate or root AGENTS.md",
+  "external_capabilities": [],
+  "skills": [
+    {
+      "id": "hackathon-delivery",
+      "path": "skills-it/skills/hackathon-delivery/SKILL.md",
+      "kind": "specialist",
+      "owner": "orchestrator-intake",
+      "gate": "0",
+      "requires": [],
+      "trigger": "Prepare and execute a bounded 24-hour team hackathon as a production-quality MVP sprint under Agent Company OS. Use when the owner is entering a 24-hour hackathon, adapting to an unreleased sponsor challenge, staffing 3-5 students, designing a minimal demo, coordinating UI/backend/AI specialists, testing acceptance requirements, recording demo proof, producing pitch and submission artifacts, or rehearsing an end-to-end sprint. Preserve the one-Orchestrator architecture and all applicable technical gates."
+    }
+  ],
+  "files_sha256": {
+    "skills-it/skills/hackathon-delivery/SKILL.md": "fa9cd9e131b807640b5f1e69caa69b660745aaf62c07b1c0a432f14613a8eda4"
+  }
+}
