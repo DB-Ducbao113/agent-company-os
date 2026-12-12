@@ -1,14 +1,23 @@
-# agent-skills-3d — source-only local branch
+# agent-skills-3d — source-only skill branch
 
-This is a domain snapshot for Agent Company OS. It is NOT a second
-Orchestrator, not an independent workflow, not published, and not
-an authenticated QA-approved release.
+**Purpose:** 3D geometry, environments, characters, rigging, cinematics and independent scene QA.
 
-To use it, integrate these source skills into a compatible core
-checkout, keep their original IDs/owners/Gates and verify the
-assembled registry, policy links, scripts and tests. Current
-relative links to core AGENTS.md / workflow may be unresolved
-inside this isolated Git branch by design. `pack.json` pins all
-exported file SHA-256 hashes. Core remains the only source of
-workflow authority. A Git branch is not a simultaneously loaded
-module; use separate worktrees or a verified pack assembler.
+## Included skills
+
+- [`3d-reconstruction-specialist`](skills-it/skills/3d-reconstruction-specialist/SKILL.md) — owner `developer`, Gate 5
+- [`3d-environment-artist`](skills-it/skills/3d-environment-artist/SKILL.md) — owner `developer`, Gate 5
+- [`3d-cinematic-production`](skills-it/skills/3d-cinematic-production/SKILL.md) — owner `developer`, Gate 5
+- [`3d-character-artist`](skills-it/skills/3d-character-artist/SKILL.md) — owner `developer`, Gate 5
+- [`3d-character-rigger`](skills-it/skills/3d-character-rigger/SKILL.md) — owner `developer`, Gate 5
+- [`3d-scene-qa`](skills-it/skills/3d-scene-qa/SKILL.md) — owner `qa-tester`, Gate 7
+
+These are source snapshots for Agent Company OS, not a separate
+Orchestrator or a QA-approved release. Publishing a Git branch does
+not establish production readiness.
+
+Import into a compatible core checkout, preserving original skill
+IDs, owners and Gates. Verify the assembled registry, policy links,
+scripts and tests. Relative links to core AGENTS.md / workflow can
+be unresolved here by design. `pack.json` pins each exported file's
+SHA-256 hash. The core remains the only workflow authority. A Git
+branch is not an automatically loaded skill module.
