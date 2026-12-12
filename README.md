@@ -1,19 +1,13 @@
-# agent-skills-dev — source-only skill branch
+# agent-skills-dev — specialist source pack
 
-**Purpose:** Cross-cutting codebase navigation and developer-platform integrations.
+Purpose: codebase navigation, architecture visualization and developer-platform integrations.
 
 ## Included skills
 
-- [`graphify-codebase`](skills-it/skills/graphify-codebase/SKILL.md) — owner `solution-architect`, Gate 2
-- [`meta-developer-platform`](skills-it/skills/meta-developer-platform/SKILL.md) — owner `integration-engineer`, Gate 6
+- [Graphify](skills-it/skills/graphify-codebase/SKILL.md): persistent code knowledge graph; Architect Gate 2.
+- [Archify](skills-it/skills/archify/SKILL.md): evidence-based interactive architecture diagrams, diagnosis and export; Architect Gate 2.
+- [Meta developer platform](skills-it/skills/meta-developer-platform/SKILL.md): Meta API integration; Integration Gate 6.
 
-These are source snapshots for Agent Company OS, not a separate
-Orchestrator or a QA-approved release. Publishing a Git branch does
-not establish production readiness.
+Archify requires a pinned upstream runtime, Node.js 18+ and the locally invoked bootstrap script. The full rendering engine is not embedded in this small pack. See [upstream provenance](skills-it/skills/archify/references/upstream.md).
 
-Import into a compatible core checkout, preserving original skill
-IDs, owners and Gates. Verify the assembled registry, policy links,
-scripts and tests. Relative links to core AGENTS.md / workflow can
-be unresolved here by design. `pack.json` pins each exported file's
-SHA-256 hash. The core remains the only workflow authority. A Git
-branch is not an automatically loaded skill module.
+This is a source-only specialist pack, not an independent Agent Company OS installation or a QA-certified release. Integrate with the compatible core on `main`; the Orchestrator and existing gate owners remain authoritative. `pack.json` fixes every file's SHA-256 for the core installer.

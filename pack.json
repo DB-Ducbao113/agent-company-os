@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "pack_id": "agent-skills-dev",
-  "pack_version": "0.1.0-local",
+  "pack_version": "0.2.0",
   "git_branch": "packs/dev",
   "source_baseline": "f32d96450f27bbc00a0853ac49b1eeccf005075d",
-  "source_state": "working-tree-snapshot (includes uncommitted source files)",
+  "source_state": "maintained-pinned-specialist-pack",
   "release_status": "SOURCE_ONLY_NOT_GATE_APPROVED",
   "canonical_orchestrator": "orchestrator-intake (in core only)",
   "policy": "Import into compatible core; do not replace any Gate or root AGENTS.md",
@@ -27,9 +27,21 @@
       "gate": "6",
       "requires": [],
       "trigger": "Integrate, verify and troubleshoot Meta developer APIs including WhatsApp Business Platform, Facebook/Instagram Graph API, Messenger, app review, webhook delivery, token scopes and rate limits. Use for actual Meta-connected applications, account/API permissions and integration defects, following Meta's official agentic tools without assuming authenticated access."
+    },
+    {
+      "id": "archify",
+      "path": "skills-it/skills/archify/SKILL.md",
+      "kind": "specialist",
+      "owner": "solution-architect",
+      "gate": "2",
+      "requires": [],
+      "trigger": "Create source-backed interactive architecture, workflow, sequence, data-flow, lifecycle, ERD, class, tree, timeline and waterfall diagrams with the pinned Archify runtime. Use when an approved task needs an explorable system map, code architecture diagnosis or diagram export, with evidence linking actual repository components and relationships."
     }
   ],
   "files_sha256": {
+    "skills-it/skills/archify/SKILL.md": "be97f1d8e0ea70ce3b1352289ece11e584747714e3c826fe8823acb9da75aed2",
+    "skills-it/skills/archify/references/upstream.md": "428b4838e4eafe5b85f9370aae01a517ad6addc1a42286a8fdbbe80ce618d9fe",
+    "skills-it/skills/archify/scripts/bootstrap_archify.py": "6658dbace34905a99bb1f3b34eff947b6b1a79f668c3d6c1740fe273133e0e43",
     "skills-it/skills/graphify-codebase/SKILL.md": "89d908723a5e891f7a54f977aeaca519d7004f00df9b23f7d00019d07c1bea42",
     "skills-it/skills/meta-developer-platform/SKILL.md": "ac714dbba5a2b646df3c83797b346224acc3a0f0e1ebe904f653b66645cd63cd"
   }
